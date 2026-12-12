@@ -1,7 +1,7 @@
 name: Deploy (GitHub Pages)
 
-# Gesperrt, bis das Hosting freigeschaltet ist. Freischalten:
-#   1. Settings → Pages → Source: „GitHub Actions“ (privates Repo: braucht GitHub Pro)
+# Läuft nur, wenn die Repository-Variable DEPLOY_PAGES gesetzt ist. Einrichtung:
+#   1. Settings → Pages → Source: „GitHub Actions“
 #   2. Settings → Secrets and variables → Actions → Variables: DEPLOY_PAGES = true
 # Danach deployt jeder Push auf main; manuell über „Run workflow“.
 

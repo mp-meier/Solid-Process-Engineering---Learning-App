@@ -12,6 +12,10 @@ Offline-fähige Lern-App (PWA) zur Vorbereitung auf die mündliche Promotionspr�
 
 Der Lernstand liegt nur auf dem Gerät (IndexedDB). Unter **Einstellungen & Backup → Backup exportieren** entsteht eine JSON-Datei (Lernstand, Antworten, Einstellungen, gemeldete Fragen). Auf dem iPhone öffnet sich das Teilen-Menü, z. B. „In Dateien sichern“. Über **Backup importieren** wird der Stand auf einem anderen Gerät wiederhergestellt; der dortige Stand wird ersetzt. Die Startseite erinnert, wenn das letzte Backup älter als 7 Tage ist.
 
+## Feedback
+
+Unter jeder Frage öffnet **Melden → An GitHub senden** ein vorausgefülltes Issue mit dem Label `feedback` (Frage-ID, Modul, Abschnitt, Fragetext). Wünsche zur App selbst gehen über **Einstellungen → Feedback zur App**. Ein geplanter Claude-Task arbeitet offene `feedback`-Issues des Repo-Inhabers abends ein und legt einen Pull Request an; nach dem Merge deployt GitHub Pages, und die App bietet das Update an. Issues anderer Personen werden nicht automatisch umgesetzt.
+
 ## Inhalte ergänzen
 
 - Fragen liegen in `content/questions/<Modul>.json` (ein Array pro Modul), Module in `content/topics.json`.
@@ -19,7 +23,7 @@ Der Lernstand liegt nur auf dem Gerät (IndexedDB). Unter **Einstellungen & Back
 - Neue Fragen bekommen `"review": "draft"`, nach Freigabe `"ok"`.
 - Prüfen: `npm run validate`. Geprüft werden Schema, eindeutige IDs, Anker im Lernblatt (`section_ref`), Lücken im Template und dass jede Formel mit KaTeX kompiliert.
 
-In Phase 1 zeigt die App die Typen `mc`, `cloze_formula` und `oral`. Die übrigen Typen sind im Schema schon definiert und werden bis Phase 2 übersprungen.
+Die App zeigt alle sieben Typen: `mc`, `cloze_formula`, `match`, `order`, `numeric`, `graph` und `oral`.
 
 ## Entwicklung
 
@@ -39,4 +43,4 @@ npm run check
 
 ## Deployment
 
-`.github/workflows/deploy.yml` baut und deployt auf GitHub Pages. Er ist gesperrt, bis das Hosting feststeht: In Settings → Pages die Quelle „GitHub Actions“ wählen (privates Repo: GitHub Pro nötig) und die Repository-Variable `DEPLOY_PAGES=true` setzen. Der Build nutzt relative Pfade und läuft daher auch auf Cloudflare Pages oder Netlify (Ausgabeordner `dist`).
+`.github/workflows/deploy.yml` baut bei jedem Push auf `main` und deployt auf GitHub Pages: https://mp-meier.github.io/Solid-Process-Engineering---Learning-App/ (Voraussetzung: Pages-Quelle „GitHub Actions“ und Repository-Variable `DEPLOY_PAGES=true`).
