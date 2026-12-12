@@ -1,0 +1,477 @@
+[
+  {
+    "id": "E01-001",
+    "module": "E",
+    "concept": "ruth-gleichung",
+    "type": "cloze_formula",
+    "section_ref": "e01",
+    "difficulty": 1,
+    "tags": [
+      "formel",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die Ruth-Gleichung für Filtration bei konstantem Druck.",
+    "template": "\\frac{t}{V} = \\frac{\\eta \\, r_c \\cdot {{3}} }{ {{1}} \\cdot A^2 \\cdot \\Delta p} \\cdot V + \\frac{\\eta \\cdot {{2}} }{A \\cdot \\Delta p}",
+    "gaps": {
+      "1": "2",
+      "2": "R_m",
+      "3": "\\kappa"
+    },
+    "distractors": [
+      "4",
+      "R_c",
+      "\\varepsilon",
+      "1"
+    ],
+    "explanation": "Die Steigung enthält den Kuchenwiderstand, der Achsenabschnitt den Mediumwiderstand. Die 2 kommt aus der Integration von $V\\,dV$.",
+    "source": "Lernblatt E·01; Ullmann, Filtration 1. Fundamentals; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E01-002",
+    "module": "E",
+    "concept": "ruth-gleichung",
+    "type": "oral",
+    "section_ref": "e01",
+    "difficulty": 2,
+    "tags": [
+      "herleitung",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Leiten Sie die Filtergleichung für konstanten Druck aus dem Gesetz von Darcy her.",
+    "key_points": [
+      "Darcy in Widerstandsform: $dV/dt = A\\,\\Delta p / (\\eta (R_c + R_m))$",
+      "Kuchenwiderstand wächst mit dem Filtrat: $R_c = r_c h_c$, $h_c = \\kappa V / A$",
+      "Variablen trennen, bei konstantem $\\Delta p$ von 0 bis $V$ integrieren",
+      "Durch $V$ teilen: $t/V$ linear in $V$, Steigung mit $r_c$, Achsenabschnitt mit $R_m$"
+    ],
+    "model_answer": "Darcy in Widerstandsform verknüpft den Filtratstrom mit Δp und der Summe aus Kuchen- und Mediumwiderstand. Der Kuchenwiderstand ist r_c mal Kuchenhöhe, und die Kuchenhöhe ist κV/A, wächst also mit dem Filtratvolumen. Damit ist dt/dV linear in V. Bei konstantem Druck und inkompressiblem Kuchen integriert man von 0 bis V und teilt durch V: t/V = ηr_cκ/(2A²Δp)·V + ηR_m/(AΔp). Aus der Steigung folgt der Kuchenwiderstand, aus dem Achsenabschnitt der Mediumwiderstand.",
+    "followups": [
+      "Welche Annahmen stecken in der Integration?",
+      "Was ändert sich bei konstantem Volumenstrom?"
+    ],
+    "explanation": "Die Herleitung ist eine Zeile Darcy, eine Zeile Volumenbilanz und eine Integration.",
+    "source": "Lernblatt E·01; Ullmann, Filtration 1. Fundamentals; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E01-003",
+    "module": "E",
+    "concept": "ruth-gleichung",
+    "type": "mc",
+    "section_ref": "e01",
+    "difficulty": 1,
+    "tags": [
+      "herleitung",
+      "recherche"
+    ],
+    "prompt": "Woher kommt der Faktor 2 im Nenner der Steigung der Ruth-Gleichung?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Aus der Integration von $V\\,dV$ zu $V^2/2$",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Aus dem Kanalformfaktor $k_0 \\approx 2$ nach Hagen-Poiseuille",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Aus der Mittelung über Kuchen- und Mediumwiderstand",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Weil der Kuchen beidseitig durchströmt wird",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Der Kuchenwiderstand ist proportional zu $V$; integriert man $dt = (\\dots)\\,V\\,dV$, entsteht $V^2/2$. Mit dem $k_0$ aus Teil A hat das nichts zu tun.",
+    "source": "Lernblatt E·01; Ullmann, Filtration 1. Fundamentals; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E01-004",
+    "module": "E",
+    "concept": "ruth-gleichung",
+    "type": "order",
+    "section_ref": "e01",
+    "difficulty": 2,
+    "tags": [
+      "herleitung",
+      "recherche"
+    ],
+    "prompt": "Bringe die Herleitung der Ruth-Gleichung in die richtige Reihenfolge.",
+    "steps": [
+      "Darcy in Widerstandsform mit $R_c + R_m$",
+      "Kuchenwiderstand $R_c = r_c \\cdot h_c$",
+      "Volumenbilanz $h_c = \\kappa V / A$",
+      "Variablen trennen: $dt/dV$ linear in $V$",
+      "Bei konstantem $\\Delta p$ von 0 bis $V$ integrieren",
+      "Durch $V$ teilen: Gerade $t/V$ über $V$"
+    ],
+    "explanation": "Erst den Widerstand ausdrücken, dann über die Volumenbilanz an das Filtratvolumen koppeln, dann integrieren.",
+    "source": "Lernblatt E·01; Ullmann, Filtration 1. Fundamentals; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E01-005",
+    "module": "E",
+    "concept": "ruth-annahmen",
+    "type": "mc",
+    "section_ref": "e01",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Welche Annahmen setzt die lineare Auswertung $t/V$ über $V$ voraus?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Konstanter Druck",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Inkompressibler Kuchen",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Konstante Suspensionskonzentration, keine Sedimentation vorab",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Vernachlässigbarer Mediumwiderstand",
+        "correct": false
+      },
+      {
+        "id": "e",
+        "text": "Turbulente Durchströmung des Kuchens",
+        "correct": false
+      }
+    ],
+    "multi": true,
+    "explanation": "Der Mediumwiderstand ist in der Ruth-Gleichung enthalten (Achsenabschnitt). Die Durchströmung muss laminar sein, sonst gilt Darcy nicht.",
+    "source": "Lernblatt E·01; Ullmann, Filtration 1. Fundamentals; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E02-001",
+    "module": "E",
+    "concept": "vdi-auswertung",
+    "type": "numeric",
+    "section_ref": "e02",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Nutschenversuch: $A = 20\\ \\mathrm{cm^2}$, $\\Delta p = 0{,}8$ bar, Wasser ($\\eta = 1$ mPa s), $\\kappa = 0{,}05$. Steigung $s = 8 \\cdot 10^8\\ \\mathrm{s\\,m^{-6}}$. Wie groß ist $r_c$ in $\\mathrm{m^{-2}}$?",
+    "answer": 10240000000000.0,
+    "tolerance_rel": 0.05,
+    "unit": "m⁻²",
+    "solution_steps": [
+      "$r_c = 2 A^2 \\Delta p \\, s / (\\eta \\kappa)$",
+      "$= 2 \\cdot (2 \\cdot 10^{-3})^2 \\cdot 8 \\cdot 10^4 \\cdot 8 \\cdot 10^8 / (10^{-3} \\cdot 0{,}05)$",
+      "$\\approx 1{,}0 \\cdot 10^{13}\\ \\mathrm{m^{-2}}$"
+    ],
+    "explanation": "Fläche in m² umrechnen: 20 cm² = 2·10⁻³ m². Der Wert liegt im Bereich feiner Kuchen.",
+    "source": "Lernblatt E·02; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E02-002",
+    "module": "E",
+    "concept": "vdi-auswertung",
+    "type": "numeric",
+    "section_ref": "e02",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Gleicher Versuch ($A = 20\\ \\mathrm{cm^2}$, $\\Delta p = 0{,}8$ bar, $\\eta = 1$ mPa s). Achsenabschnitt $b = 1 \\cdot 10^5\\ \\mathrm{s\\,m^{-3}}$. Wie groß ist $R_m$ in $\\mathrm{m^{-1}}$?",
+    "answer": 16000000000.0,
+    "tolerance_rel": 0.05,
+    "unit": "m⁻¹",
+    "solution_steps": [
+      "$R_m = A \\, \\Delta p \\, b / \\eta$",
+      "$= 2 \\cdot 10^{-3} \\cdot 8 \\cdot 10^4 \\cdot 10^5 / 10^{-3} = 1{,}6 \\cdot 10^{10}\\ \\mathrm{m^{-1}}$"
+    ],
+    "explanation": "Größenordnung einer Mikrofiltrationsmembran (vgl. B·04).",
+    "source": "Lernblatt E·02; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E02-003",
+    "module": "E",
+    "concept": "vdi-auswertung",
+    "type": "mc",
+    "section_ref": "e02",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Die Regressionsgerade $t/V$ über $V$ hat einen negativen Achsenabschnitt. Was folgt daraus?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Anfangseffekte (Füllen, Verblockung, Totvolumen) verfälschen den Achsenabschnitt; der Mediumwiderstand ist so nicht bestimmbar.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Das Filtermedium hat einen negativen Widerstand und beschleunigt die Strömung.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Der Kuchen ist kompressibel.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Die Suspension war zu verdünnt.",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Ein negativer Widerstand ist physikalisch sinnlos. Nur den linearen Bereich der Kuchenfiltration auswerten, vorher mit der Hermia-Auftragung prüfen.",
+    "source": "Lernblatt E·02",
+    "review": "draft"
+  },
+  {
+    "id": "E02-004",
+    "module": "E",
+    "concept": "vdi-auswertung",
+    "type": "match",
+    "section_ref": "e02",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Ordne jedem Merkmal der Auftragung $t/V$ über $V$ seine Bedeutung zu.",
+    "pairs": [
+      {
+        "left": "Steigung",
+        "right": "spezifischer Kuchenwiderstand"
+      },
+      {
+        "left": "Achsenabschnitt",
+        "right": "Filtermediumwiderstand"
+      },
+      {
+        "left": "Abweichung am Anfang",
+        "right": "Anfangseffekte, Verblockung, Füllen"
+      },
+      {
+        "left": "Abknicken nach oben am Ende",
+        "right": "Suspension aufgebraucht, Kuchen geschlossen"
+      }
+    ],
+    "explanation": "Nur der gerade Mittelteil ist Kuchenfiltration nach Ruth.",
+    "source": "Lernblatt E·02; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E03-001",
+    "module": "E",
+    "concept": "alpha-rc",
+    "type": "match",
+    "section_ref": "e03",
+    "difficulty": 1,
+    "tags": [
+      "definition",
+      "recherche"
+    ],
+    "prompt": "Ordne jedem Formelzeichen der Filtergleichung seine Bedeutung zu.",
+    "pairs": [
+      {
+        "left": "$r_c$",
+        "right": "volumenbezogener Kuchenwiderstand in m⁻²"
+      },
+      {
+        "left": "$\\alpha$",
+        "right": "massenbezogener Kuchenwiderstand in m/kg"
+      },
+      {
+        "left": "$\\kappa$",
+        "right": "Kuchenvolumen je Filtratvolumen"
+      },
+      {
+        "left": "$c$",
+        "right": "Feststoffmasse je Filtratvolumen"
+      },
+      {
+        "left": "$R_m$",
+        "right": "Filtermediumwiderstand in m⁻¹"
+      }
+    ],
+    "explanation": "$r_c \\kappa = \\alpha c$: Beide Paare beschreiben denselben Widerstandszuwachs je Filtratvolumen.",
+    "source": "Lernblatt E·03; Ullmann, Filtration 1. Fundamentals; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E03-002",
+    "module": "E",
+    "concept": "alpha-rc",
+    "type": "cloze_formula",
+    "section_ref": "e03",
+    "difficulty": 1,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die Umrechnung zwischen massen- und volumenbezogenem Kuchenwiderstand.",
+    "template": "\\alpha = \\frac{ {{1}} }{ {{2}} \\cdot ( {{3}} )}",
+    "gaps": {
+      "1": "r_c",
+      "2": "\\rho_S",
+      "3": "1-\\varepsilon"
+    },
+    "distractors": [
+      "\\varepsilon^3",
+      "\\eta",
+      "R_m"
+    ],
+    "explanation": "$\\rho_S(1-\\varepsilon)$ ist die Feststoffmasse je Kuchenvolumen.",
+    "source": "Lernblatt E·03; Ullmann, Filtration 1. Fundamentals; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E04-001",
+    "module": "E",
+    "concept": "kompressibilitaet",
+    "type": "mc",
+    "section_ref": "e04",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Ein Kuchen hat den Kompressibilitätsindex $n = 1$ ($r_c \\propto \\Delta p^n$). Was bringt die Verdopplung des Filtrationsdrucks?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Praktisch keinen höheren Filtratfluss, weil $v \\propto \\Delta p^{1-n} = \\Delta p^0$",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Den doppelten Fluss, wie bei jedem Kuchen",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Den vierfachen Fluss",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Den halben Fluss",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Der Widerstand steigt im selben Maß wie die Triebkraft. Mehr Druck verdichtet nur den Kuchen.",
+    "source": "Lernblatt E·04; Ullmann, Filtration 1. Fundamentals; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E04-002",
+    "module": "E",
+    "concept": "kompressibilitaet",
+    "type": "numeric",
+    "section_ref": "e04",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Ein Kuchen hat $n = 0{,}5$. Um welchen Faktor steigt der Filtratfluss (bei gleicher Kuchenhöhe), wenn der Druck verdoppelt wird?",
+    "answer": 1.414,
+    "tolerance_rel": 0.03,
+    "unit": "–",
+    "solution_steps": [
+      "$v \\propto \\Delta p / r_c \\propto \\Delta p^{1-n}$",
+      "$2^{0{,}5} \\approx 1{,}41$"
+    ],
+    "explanation": "Nur 41 % Gewinn statt 100 % beim inkompressiblen Kuchen.",
+    "source": "Lernblatt E·04",
+    "review": "draft"
+  },
+  {
+    "id": "E04-003",
+    "module": "E",
+    "concept": "kompressibilitaet",
+    "type": "oral",
+    "section_ref": "e04",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Was ist ein kompressibler Filterkuchen, wie bestimmen Sie die Kompressibilität, und was bedeutet sie für den Betrieb?",
+    "key_points": [
+      "Porosität sinkt unter Feststoffdruck, $r_c$ steigt mit $\\Delta p$",
+      "Potenzansatz $r_c = r_{c,0} (\\Delta p/\\Delta p_0)^n$, $n = 0$ inkompressibel",
+      "Nutschenversuche bei mehreren Drücken, $n$ als Steigung im Log-Log-Diagramm",
+      "Fluss $\\propto \\Delta p^{1-n}$: mehr Druck bringt unterproportional mehr",
+      "Porosität ortsabhängig, am Medium am kleinsten; gemessenes $r_c$ ist ein Mittelwert"
+    ],
+    "model_answer": "Kompressibel heißt, dass der Kuchen unter dem Feststoffdruck dichter wird. Der Widerstand steigt dann mit dem Filtrationsdruck, empirisch r_c = r_c0 (Δp/Δp0)^n. n bestimmt man aus Nutschenversuchen bei mehreren Drücken als Steigung von ln r_c über ln Δp. Für den Betrieb heißt das: Der Fluss steigt nur mit Δp^(1−n), ab n ≈ 1 gar nicht mehr. Im Kuchen ist die Porosität ortsabhängig, am Filtermedium am kleinsten. Wegen der starken ε-Abhängigkeit von Carman-Kozeny reicht schon eine kleine Verdichtung.",
+    "followups": [
+      "Warum sind Nanopartikelkuchen oft kompressibel?"
+    ],
+    "explanation": "Kompressibilität erklärt, warum Druckerhöhung bei feinen Kuchen enttäuscht.",
+    "source": "Lernblatt E·04; Ullmann, Filtration 1. Fundamentals; VDI 2762-2",
+    "review": "draft"
+  },
+  {
+    "id": "E05-001",
+    "module": "E",
+    "concept": "betriebsweise-filtration",
+    "type": "mc",
+    "section_ref": "e05",
+    "difficulty": 1,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Eine Filtration wird mit konstantem Volumenstrom (Kolbenpumpe) betrieben. Wie verläuft der Druck?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Er steigt linear mit der Zeit, weil der Kuchen linear wächst",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Er bleibt konstant",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Er steigt quadratisch mit der Zeit",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Er fällt, weil der Kuchen das Medium entlastet",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "$\\Delta p = (\\eta \\dot V / A)(r_c \\kappa \\dot V t / A + R_m)$: linear in $t$ bei inkompressiblem Kuchen.",
+    "source": "Lernblatt E·05",
+    "review": "draft"
+  }
+]

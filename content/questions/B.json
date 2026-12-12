@@ -1,0 +1,257 @@
+[
+  {
+    "id": "B01-001",
+    "module": "B",
+    "concept": "triebkraft-angriffsort",
+    "type": "mc",
+    "section_ref": "b01",
+    "difficulty": 1,
+    "tags": ["definition", "pruefungsrelevant"],
+    "prompt": "Bei welchem Verfahren wächst der Strömungswiderstand mit der abgeschiedenen Partikelmenge?",
+    "options": [
+      { "id": "a", "text": "Kuchenfiltration: Die Triebkraft wirkt auf die Flüssigkeit, die durch das wachsende Haufwerk strömen muss.", "correct": true },
+      { "id": "b", "text": "Sedimentation: Die abgesetzten Partikel bremsen die nachfolgenden.", "correct": false },
+      { "id": "c", "text": "Zentrifugation: Das Sediment an der Trommelwand erhöht die Umströmung der Einzelpartikel.", "correct": false },
+      { "id": "d", "text": "Bei keinem; der Widerstand hängt nur von der Partikelgröße ab.", "correct": false }
+    ],
+    "multi": false,
+    "explanation": "Bei Sedimentation und Zentrifugation wirkt die Triebkraft auf die Partikel; Widerstand ist nur die Umströmung des Einzelpartikels (Stokes). Bei der Filtration wirkt sie auf die Flüssigkeit, und der Kuchenwiderstand $r_c h_c$ wächst mit jeder abgeschiedenen Partikel. Diese Asymmetrie entscheidet die Nanopartikel-Frage in Teil D.",
+    "source": "Lernblatt B·01",
+    "review": "draft"
+  },
+  {
+    "id": "B01-002",
+    "module": "B",
+    "concept": "filtrationsarten",
+    "type": "match",
+    "section_ref": "b01",
+    "difficulty": 1,
+    "tags": ["definition"],
+    "prompt": "Ordne jeder Filtrationsart ihr Trennprinzip zu.",
+    "pairs": [
+      { "left": "Kuchenfiltration", "right": "Der wachsende Kuchen übernimmt die Trennung; Medienporen dürfen größer als die Partikel sein (Brückenbildung)." },
+      { "left": "Tiefenfiltration", "right": "Abscheidung im Inneren eines dicken Mediums durch Sperr-, Trägheits-, Diffusions- und Haftmechanismen." },
+      { "left": "Oberflächen- bzw. Siebfiltration", "right": "Partikel größer als die Poren werden an der Oberfläche zurückgehalten; die Poren verblocken nach und nach." },
+      { "left": "Querstromfiltration", "right": "Überströmung begrenzt die Deckschicht; es stellt sich ein stationärer Fluss ein." }
+    ],
+    "explanation": "Kuchenfiltration: Feststoffgehalte ab etwa 1 Vol.-%, Ziel ist der Feststoff. Tiefenfiltration: sehr geringe Feststoffgehalte, Ziel ist das klare Filtrat. Siebfiltration: definierte Rückhaltung, z. B. Sterilfiltration 0,2 µm. Crossflow: Aufkonzentrieren, Klären, Diafiltration.",
+    "source": "Lernblatt B·01",
+    "review": "draft"
+  },
+  {
+    "id": "B01-003",
+    "module": "B",
+    "concept": "hermia-blockierungsgesetze",
+    "type": "match",
+    "section_ref": "b01",
+    "difficulty": 2,
+    "tags": ["pruefungsrelevant"],
+    "prompt": "Ordne dem Exponenten $n$ in Hermias Gleichung $\\frac{d^2t}{dV^2} = K \\left(\\frac{dt}{dV}\\right)^n$ den Mechanismus zu.",
+    "pairs": [
+      { "left": "$n = 2$", "right": "Vollständige Porenverblockung: jedes Partikel verschließt eine Pore" },
+      { "left": "$n = 1{,}5$", "right": "Standardverblockung: Porenverengung im Inneren" },
+      { "left": "$n = 1$", "right": "Zwischenverblockung: Ablagerung auch auf bereits abgeschiedenen Partikeln" },
+      { "left": "$n = 0$", "right": "Kuchenfiltration: $t/V$ linear in $V$" }
+    ],
+    "explanation": "Doppellogarithmisch aufgetragen liefert die Steigung direkt $n$. $n = 0$ entspricht der Ruth-Gleichung, ausgewertet nach VDI 2762-2.",
+    "source": "Lernblatt B·01 (Hermia 1982)",
+    "review": "draft"
+  },
+  {
+    "id": "B01-004",
+    "module": "B",
+    "concept": "hermia-blockierungsgesetze",
+    "type": "oral",
+    "section_ref": "b01",
+    "difficulty": 2,
+    "tags": ["pruefungsrelevant"],
+    "prompt": "Wie prüfen Sie in einem Nutschenversuch, ob überhaupt Kuchenfiltration vorliegt, bevor Sie einen Kuchenwiderstand auswerten?",
+    "key_points": [
+      "Hermia-Auftragung: $d^2t/dV^2$ über $dt/dV$ doppelt logarithmisch",
+      "Steigung liefert den Exponenten $n$",
+      "$n = 0$ heißt Kuchenfiltration, $n = 1$, $1{,}5$ oder $2$ sind Verblockungsmechanismen",
+      "Bei Nanopartikeln auf Membranen beginnt der Verlauf mit $n > 0$ und geht erst mit geschlossenem Kuchen in $n = 0$ über",
+      "Erst im Bereich $n = 0$ ist die Auswertung $t/V$ über $V$ nach VDI 2762-2 zulässig"
+    ],
+    "model_answer": "Ich werte die Filtrationskurve nach Hermia aus: $d^2t/dV^2 = K (dt/dV)^n$. Doppellogarithmisch aufgetragen ist die Steigung der Exponent $n$. $n = 2$ steht für vollständige Porenverblockung, $n = 1{,}5$ für Standardverblockung im Inneren, $n = 1$ für Zwischenverblockung und $n = 0$ für Kuchenfiltration. Gerade bei Nanopartikeln auf Membranen beginnt der Verlauf typischerweise mit $n > 0$ und geht erst in $n = 0$ über, wenn ein geschlossener Kuchen entstanden ist. Nur diesen Bereich darf ich mit der Ruth-Gleichung, also $t/V$ über $V$ nach VDI 2762-2, auswerten.",
+    "followups": ["Was liefern Steigung und Achsenabschnitt der Auftragung $t/V$ über $V$?"],
+    "explanation": "Die Hermia-Auftragung ist der Plausibilitätscheck vor jeder Kuchenwiderstandsauswertung.",
+    "source": "Lernblatt B·01, D·08",
+    "review": "draft"
+  },
+  {
+    "id": "B01-005",
+    "module": "B",
+    "concept": "stokes-sinkgeschwindigkeit",
+    "type": "cloze_formula",
+    "section_ref": "b01",
+    "difficulty": 1,
+    "tags": ["formel"],
+    "prompt": "Vervollständige die Sinkgeschwindigkeit nach Stokes.",
+    "template": "v_s = \\frac{\\Delta\\rho \\cdot g \\cdot d^{ {{1}} }}{ {{2}} \\cdot {{3}} }",
+    "gaps": { "1": "2", "2": "18", "3": "\\eta" },
+    "distractors": ["3", "24", "\\rho", "\\nu"],
+    "explanation": "$v_s = \\Delta\\rho \\, g \\, d^2 / (18 \\eta)$. Wie Carman-Kozeny skaliert Stokes mit $d^2$, aber in der Partikelgeschwindigkeit, nicht im Widerstand eines Kuchens.",
+    "source": "Lernblatt B·01",
+    "review": "draft"
+  },
+  {
+    "id": "B02-001",
+    "module": "B",
+    "concept": "trennspektrum",
+    "type": "order",
+    "section_ref": "b02",
+    "difficulty": 1,
+    "tags": ["definition"],
+    "prompt": "Ordne die Verfahren nach ihrer Trenngrenze, von der größten zur kleinsten.",
+    "steps": ["Kuchenfiltration", "Mikrofiltration", "Ultrafiltration", "Nanofiltration", "Umkehrosmose"],
+    "explanation": "Kuchenfiltration ab etwa 1 µm (praktisch meist > 5–10 µm), MF ca. 0,1–10 µm, UF ca. 2–100 nm, NF ca. 1 nm, RO < 1 nm ohne Poren. Die Grenzen unterscheiden sich je nach Quelle etwa um den Faktor 2.",
+    "source": "Lernblatt B·02",
+    "review": "draft"
+  },
+  {
+    "id": "B02-002",
+    "module": "B",
+    "concept": "trennspektrum",
+    "type": "mc",
+    "section_ref": "b02",
+    "difficulty": 2,
+    "tags": ["definition"],
+    "prompt": "Was gibt die MWCO (molecular weight cut-off) einer Ultrafiltrationsmembran an?",
+    "options": [
+      { "id": "a", "text": "Die Molmasse eines Testmoleküls (meist Dextran oder PEG), das zu 90 % zurückgehalten wird.", "correct": true },
+      { "id": "b", "text": "Den mittleren, mikroskopisch gemessenen Porendurchmesser.", "correct": false },
+      { "id": "c", "text": "Die Molmasse, ab der ein Molekül vollständig (100 %) zurückgehalten wird.", "correct": false },
+      { "id": "d", "text": "Den Salzrückhalt für NaCl.", "correct": false }
+    ],
+    "multi": false,
+    "explanation": "Die MWCO ist eine Kennzahl, kein Porendurchmesser. Auch die „0,2 µm“ einer MF-Membran sind eine Rückhaltebewertung (Bakterienrückhalt), keine gemessene Porenweite.",
+    "source": "Lernblatt B·02",
+    "review": "draft"
+  },
+  {
+    "id": "B02-003",
+    "module": "B",
+    "concept": "osmotischer-druck",
+    "type": "numeric",
+    "section_ref": "b02",
+    "difficulty": 2,
+    "tags": ["rechnung"],
+    "prompt": "Osmotischer Druck von Meerwasser nach van ’t Hoff: $c = 0{,}6$ mol/L NaCl, $i = 2$, $T = 298$ K. $\\pi$ in bar?",
+    "answer": 29.7,
+    "tolerance_rel": 0.1,
+    "unit": "bar",
+    "solution_steps": [
+      "$\\pi = i \\cdot c \\cdot R \\cdot T$ mit $c = 600$ mol/m³",
+      "$\\pi = 2 \\cdot 600 \\cdot 8{,}314 \\cdot 298 \\approx 2{,}97 \\cdot 10^6$ Pa $\\approx 30$ bar",
+      "Wirksame Triebkraft bei NF/RO ist nur $\\Delta p - \\Delta\\pi$"
+    ],
+    "explanation": "Werden gelöste Stoffe zurückgehalten, muss die Triebkraft deren osmotischen Druck überwinden. Deshalb arbeitet die Umkehrosmose bei 10–100 bar.",
+    "source": "Lernblatt B·02",
+    "review": "draft"
+  },
+  {
+    "id": "B02-004",
+    "module": "B",
+    "concept": "grenze-filtration-membran",
+    "type": "oral",
+    "section_ref": "b02",
+    "difficulty": 3,
+    "tags": ["pruefungsrelevant"],
+    "prompt": "Wo liegt die physikalisch saubere Grenze zwischen Filtration und Membranverfahren?",
+    "key_points": [
+      "Nicht die Porengröße, sondern der Wechsel des Transportmechanismus",
+      "Kuchenfiltration, MF und UF: Porenströmung nach Darcy mit Widerständen in Reihe",
+      "Widerstandsmodell $J = \\mathrm{TMP} / [\\eta (R_m + R_c)]$, formal identisch mit der Filtergleichung",
+      "RO: keine Poren, Lösungs-Diffusion, $J_w = A (\\Delta p - \\Delta\\pi)$",
+      "NF liegt dazwischen (Sieb- und Ladungseffekt)"
+    ],
+    "model_answer": "Die Porengröße allein trennt Filtration und Membranverfahren nicht. Kuchenfiltration, Mikro- und Ultrafiltration sind Porenströmung und gehorchen Darcy mit Widerständen in Reihe; für eine Membran mit Deckschicht gilt $J = \\mathrm{TMP}/[\\eta (R_m + R_c)]$, und das ist formal dieselbe Gleichung wie die Filtergleichung $R_{ges} = r_c h_c + R_m$. Die drei unterscheiden sich in Apparat und Ziel, nicht in der Physik. Erst bei der Umkehrosmose wechselt die Physik: Es gibt keine Poren im hydrodynamischen Sinn, Wasser löst sich in der Membran und diffundiert hindurch, $J_w = A(\\Delta p - \\Delta\\pi)$. Die Nanofiltration liegt dazwischen.",
+    "followups": ["Warum steigt der nötige Druck zu kleineren Trenngrenzen hin so stark?"],
+    "explanation": "Zwei Gründe für den Druckanstieg: Hagen-Poiseuille (eine Dekade kleinere Poren → hundertfacher Druck bei gleichem Fluss) und der osmotische Druck zurückgehaltener gelöster Stoffe.",
+    "source": "Lernblatt B·02",
+    "review": "draft"
+  },
+  {
+    "id": "B03-001",
+    "module": "B",
+    "concept": "kuchen-vs-membranfiltration",
+    "type": "mc",
+    "section_ref": "b03",
+    "difficulty": 2,
+    "tags": ["definition"],
+    "prompt": "Welche Aussage zu Konzentrationspolarisation und Fouling ist richtig?",
+    "options": [
+      { "id": "a", "text": "Konzentrationspolarisation ist reversibel und verschwindet ohne Druck; Fouling ist Ablagerung oder Adsorption und teilweise irreversibel.", "correct": true },
+      { "id": "b", "text": "Beide sind irreversibel und nur durch chemische Reinigung zu beseitigen.", "correct": false },
+      { "id": "c", "text": "Fouling ist reversibel, Konzentrationspolarisation irreversibel.", "correct": false },
+      { "id": "d", "text": "Beide sind in der Membrantechnik erwünscht, weil die Deckschicht das Produkt ist.", "correct": false }
+    ],
+    "multi": false,
+    "explanation": "Aus Sicht der Membrantechnik sind beide Störungen. In der Kuchenfiltration ist der Kuchen dagegen das Produkt.",
+    "source": "Lernblatt B·03",
+    "review": "draft"
+  },
+  {
+    "id": "B03-002",
+    "module": "B",
+    "concept": "kuchen-vs-membranfiltration",
+    "type": "oral",
+    "section_ref": "b03",
+    "difficulty": 2,
+    "tags": ["eigene-arbeit", "pruefungsrelevant"],
+    "prompt": "Ist ein CVSF mit eingesetzter Membran ein Membranverfahren?",
+    "key_points": [
+      "Nach der Porengröße: Mikrofiltration",
+      "Nach Wirkprinzip und Ziel: Kuchenfiltration, der Kuchen wird bewusst gebildet und ist das Produkt",
+      "Treffend: Kuchenfiltration mit MF-Membran als Filtermedium (dead-end microfiltration)",
+      "Physikalisch sind Kuchenfiltration, MF und UF ohnehin Porenströmung nach Darcy"
+    ],
+    "model_answer": "Nach der Porengröße ja, das wäre Mikrofiltration. Nach Wirkprinzip und Ziel nein: Im CVSF wird ein Kuchen bewusst gebildet und als Produkt gewaschen, entfeuchtet und ausgetragen. In der Membrantechnik ist eine Deckschicht dagegen eine Störung. Am treffendsten ist daher „Kuchenfiltration mit Mikrofiltrationsmembran als Filtermedium“, englisch dead-end microfiltration oder membrane-supported cake filtration. Physikalisch unterscheiden sich Kuchenfiltration, MF und UF ohnehin nicht: alle drei sind Porenströmung nach Darcy.",
+    "followups": ["Was ist eine Membranfilterpresse?"],
+    "explanation": "Verwechslungsgefahr: Die Membranfilterpresse ist eine Kammerfilterpresse mit elastischen Pressmembranen; mit Filtermembranen hat sie nichts zu tun.",
+    "source": "Lernblatt B·03, D·09",
+    "review": "draft"
+  },
+  {
+    "id": "B04-001",
+    "module": "B",
+    "concept": "mediumwiderstand-vs-kuchen",
+    "type": "numeric",
+    "section_ref": "b04",
+    "difficulty": 2,
+    "tags": ["rechnung"],
+    "prompt": "Kuchenwiderstand eines 1 mm hohen Kuchens aus 200-nm-Partikeln mit $k = 4 \\cdot 10^{-17}$ m². $R_c = h_c/k$ in m⁻¹?",
+    "answer": 2.5e13,
+    "tolerance_rel": 0.05,
+    "unit": "m⁻¹",
+    "solution_steps": [
+      "$R_c = h_c / k = 10^{-3} / (4 \\cdot 10^{-17})$",
+      "$= 2{,}5 \\cdot 10^{13}$ m⁻¹",
+      "Vergleich: saubere 0,2-µm-Membran $R_m \\approx 10^{10}$ m⁻¹, fast drei Größenordnungen kleiner"
+    ],
+    "explanation": "Den Fluss begrenzt der Kuchen, nicht das Medium. Eine Membran statt der Fritte löst deshalb nur das Rückhalteproblem.",
+    "source": "Lernblatt B·04",
+    "review": "draft"
+  },
+  {
+    "id": "B04-002",
+    "module": "B",
+    "concept": "filtermedien-nano",
+    "type": "mc",
+    "section_ref": "b04",
+    "difficulty": 2,
+    "tags": [],
+    "prompt": "Welches Medium ist der naheliegendste Ersatz für die Glasfritte, um 100–300 nm abzutrennen?",
+    "options": [
+      { "id": "a", "text": "Keramische Membran (Al₂O₃, TiO₂, ZrO₂ auf Sinterträger) mit 0,05–0,2 µm: starr, abriebfest, lösemittel- und temperaturbeständig, rückspülbar.", "correct": true },
+      { "id": "b", "text": "Glasfaser-Tiefenfilter mit ca. 0,7 µm.", "correct": false },
+      { "id": "c", "text": "Glasfritte P1.6 mit 1–1,6 µm, weil sich ohnehin Brücken bilden.", "correct": false },
+      { "id": "d", "text": "Anodisches Aluminiumoxid, weil es besonders bruchfest ist.", "correct": false }
+    ],
+    "multi": false,
+    "explanation": "Keramik verträgt die Schnecke, die über die Medienoberfläche fördert. Nachteile: Abdichtung, Kosten, Reinigung. Anodisches Aluminiumoxid hat eine sehr enge Porenverteilung, ist aber spröde.",
+    "source": "Lernblatt B·04",
+    "review": "draft"
+  }
+]

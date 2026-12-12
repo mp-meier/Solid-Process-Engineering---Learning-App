@@ -1,0 +1,389 @@
+[
+  {
+    "id": "G01-001",
+    "module": "G",
+    "concept": "waschverhaeltnis",
+    "type": "cloze_formula",
+    "section_ref": "g01",
+    "difficulty": 1,
+    "tags": [
+      "formel",
+      "definition",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die Definition des Waschverhältnisses.",
+    "template": "W = \\frac{ {{1}} }{A \\cdot {{2}} \\cdot {{3}} }",
+    "gaps": {
+      "1": "V_W",
+      "2": "L",
+      "3": "\\varepsilon"
+    },
+    "distractors": [
+      "V_F",
+      "1-\\varepsilon",
+      "\\kappa"
+    ],
+    "explanation": "Waschflüssigkeit gezählt in Porenvolumina $A L \\varepsilon$.",
+    "source": "Lernblatt G·01; Rhodes 1934",
+    "review": "draft"
+  },
+  {
+    "id": "G01-002",
+    "module": "G",
+    "concept": "waschkurve",
+    "type": "graph",
+    "section_ref": "g01",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Tippe auf den Bereich der Waschkurve, in dem die Dispersion sichtbar wird.",
+    "svg": "media/waschkurve.svg",
+    "hotspots": [
+      {
+        "id": "plateau",
+        "label": "Plateau (Verdrängung unverdünnter Mutterlauge)",
+        "correct": false
+      },
+      {
+        "id": "abweichung",
+        "label": "Ablösen von der idealen Kurve um W ≈ 1",
+        "correct": true
+      },
+      {
+        "id": "tail",
+        "label": "Flacher Auslauf bei großem W",
+        "correct": false
+      }
+    ],
+    "explanation": "Die Breite des Übergangs um $W = 1$ ist das Maß für die axiale Dispersion. Bei idealer Verdrängung wäre dort eine Stufe.",
+    "source": "Lernblatt G·01, G·03; Wakeman",
+    "review": "draft"
+  },
+  {
+    "id": "G01-003",
+    "module": "G",
+    "concept": "waschkurve",
+    "type": "graph",
+    "section_ref": "g01",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Tippe auf den Bereich der Waschkurve, der von der Diffusion aus Sackporen und Zwickeln bestimmt wird.",
+    "svg": "media/waschkurve.svg",
+    "hotspots": [
+      {
+        "id": "plateau",
+        "label": "Plateau (Verdrängung unverdünnter Mutterlauge)",
+        "correct": false
+      },
+      {
+        "id": "abweichung",
+        "label": "Ablösen von der idealen Kurve um W ≈ 1",
+        "correct": false
+      },
+      {
+        "id": "tail",
+        "label": "Flacher Auslauf bei großem W",
+        "correct": true
+      }
+    ],
+    "explanation": "Aus nicht durchströmten Poren wird der gelöste Stoff nur diffusiv nachgeliefert, daher der lange flache Auslauf.",
+    "source": "Lernblatt G·01, G·04",
+    "review": "draft"
+  },
+  {
+    "id": "G01-004",
+    "module": "G",
+    "concept": "waschkurve",
+    "type": "mc",
+    "section_ref": "g01",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Was gibt die Fläche unter der Waschkurve $c/c_0$ über $W$ an?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Die insgesamt ausgewaschene Menge an gelöstem Stoff (bezogen auf Porenvolumen und $c_0$)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Den Waschwirkungsgrad $1 - c/c_0$",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Den verbleibenden gelösten Stoff im Kuchen",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Die Dispersionszahl",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "$M_{aus} = \\int c\\,dV$. Ideale Verdrängung: Fläche 1, also alles nach einem Porenvolumen ausgewaschen.",
+    "source": "Lernblatt G·01",
+    "review": "draft"
+  },
+  {
+    "id": "G02-001",
+    "module": "G",
+    "concept": "verduennungswaesche",
+    "type": "numeric",
+    "section_ref": "g02",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Ideale Verdünnungswäsche: Welches Waschverhältnis $W$ ist nötig, damit die Austrittskonzentration auf 1 % der Mutterlauge fällt?",
+    "answer": 4.605,
+    "tolerance_rel": 0.03,
+    "unit": "–",
+    "solution_steps": [
+      "$c/c_0 = e^{-W} = 0{,}01$",
+      "$W = \\ln 100 \\approx 4{,}6$"
+    ],
+    "explanation": "Ideale Verdrängung bräuchte nur $W = 1$.",
+    "source": "Lernblatt G·02",
+    "review": "draft"
+  },
+  {
+    "id": "G02-002",
+    "module": "G",
+    "concept": "mehrstufenwaesche",
+    "type": "numeric",
+    "section_ref": "g02",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Anmaischwäsche in drei Stufen, je Stufe Waschvolumen gleich der Restflüssigkeit im Kuchen ($V_W = V_R$), ideal gemischt. Welcher Anteil der Ausgangskonzentration bleibt?",
+    "answer": 0.125,
+    "tolerance_rel": 0.02,
+    "unit": "–",
+    "solution_steps": [
+      "$c_n/c_0 = (V_R/(V_R + V_W))^n$",
+      "$= (1/2)^3 = 0{,}125$"
+    ],
+    "explanation": "Dieselbe Menge in einer Stufe ($V_W = 3V_R$) ließe 25 % zurück. Aufteilen lohnt sich.",
+    "source": "Lernblatt G·02; AIChE J. 1973",
+    "review": "draft"
+  },
+  {
+    "id": "G02-003",
+    "module": "G",
+    "concept": "waschmodelle",
+    "type": "match",
+    "section_ref": "g02",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Ordne jedem Waschmodell seine Waschkurve bzw. Restkonzentration zu.",
+    "pairs": [
+      {
+        "left": "Ideale Verdrängung",
+        "right": "Stufe von 1 auf 0 bei $W = 1$"
+      },
+      {
+        "left": "Ideale Verdünnung",
+        "right": "$c/c_0 = e^{-W}$"
+      },
+      {
+        "left": "Anmaischwäsche, n Stufen",
+        "right": "$(V_R/(V_R + V_W))^n$"
+      },
+      {
+        "left": "Realer Kuchen",
+        "right": "Plateau, Übergang, flacher Auslauf"
+      }
+    ],
+    "explanation": "Jeder reale Waschvorgang liegt zwischen den beiden idealen Grenzfällen.",
+    "source": "Lernblatt G·02",
+    "review": "draft"
+  },
+  {
+    "id": "G02-004",
+    "module": "G",
+    "concept": "verduennungswaesche",
+    "type": "mc",
+    "section_ref": "g02",
+    "difficulty": 1,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Wie viel der Mutterlauge ist bei idealer Verdünnungswäsche nach einem Porenvolumen ($W = 1$) ausgetragen, gemessen an der Austrittskonzentration?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Die Austrittskonzentration ist auf $e^{-1} \\approx 37\\,\\%$ gefallen, rund 63 % sind entfernt",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "100 %, wie bei der Verdrängung",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "50 %",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "10 %",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Die Verdrängung wäre bei $W = 1$ fertig, die Verdünnung erst bei 63 %.",
+    "source": "Lernblatt G·02",
+    "review": "draft"
+  },
+  {
+    "id": "G03-001",
+    "module": "G",
+    "concept": "dispersionsmodell-waesche",
+    "type": "mc",
+    "section_ref": "g03",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Was passiert mit der Waschkurve im Dispersionsmodell, wenn die Péclet-Zahl $Pe = uL/D_L$ gegen unendlich geht?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sie nähert sich der Stufe der idealen Verdrängung",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Sie nähert sich der Verdünnungswäsche $e^{-W}$",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Das Plateau verschwindet",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Der Diffusionsauslauf wird länger",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Großes Pe heißt geringe axiale Vermischung, scharfe Front. Kleines Pe nähert sich der Verdünnung.",
+    "source": "Lernblatt G·03",
+    "review": "draft"
+  },
+  {
+    "id": "G03-002",
+    "module": "G",
+    "concept": "dispersionsmodell-waesche",
+    "type": "cloze_formula",
+    "section_ref": "g03",
+    "difficulty": 2,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die eindimensionale Transportgleichung mit axialer Dispersion.",
+    "template": "\\frac{\\partial c}{\\partial t} + {{1}} \\cdot \\frac{\\partial c}{\\partial z} = {{2}} \\cdot \\frac{\\partial^2 c}{\\partial z^2}",
+    "gaps": {
+      "1": "u",
+      "2": "D_L"
+    },
+    "distractors": [
+      "\\varepsilon",
+      "\\beta",
+      "D_L^2"
+    ],
+    "explanation": "Konvektion mit der Porengeschwindigkeit $u$ plus axiale Dispersion. Dieselbe Gleichung beschreibt die Verweilzeit im Dispersionsmodell (M·04).",
+    "source": "Lernblatt G·03",
+    "review": "draft"
+  },
+  {
+    "id": "G04-001",
+    "module": "G",
+    "concept": "waschabweichung",
+    "type": "mc",
+    "section_ref": "g04",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Welche Ursachen gehören zum Diffusionsanteil der Abweichung von der idealen Verdrängung?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sackporen ohne Durchströmung",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Zwickel an Partikelkontakten",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Intrapartikuläre Poren",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Kanalbildung",
+        "correct": false
+      },
+      {
+        "id": "e",
+        "text": "Porengrößenverteilung",
+        "correct": false
+      }
+    ],
+    "multi": true,
+    "explanation": "Kanalbildung und Porengrößenverteilung verschmieren die Front (Dispersionsanteil). Diffusion erzeugt den langen Auslauf.",
+    "source": "Lernblatt G·04; Wakeman und Rushton",
+    "review": "draft"
+  },
+  {
+    "id": "G04-002",
+    "module": "G",
+    "concept": "waschabweichung",
+    "type": "oral",
+    "section_ref": "g04",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Erklären Sie die Waschkurve eines realen Filterkuchens und warum sie von der idealen Verdrängung abweicht.",
+    "key_points": [
+      "$c/c_0$ über Waschverhältnis $W$ (Porenvolumina)",
+      "Plateau: Verdrängung unverdünnter Mutterlauge",
+      "Übergang um $W \\approx 1$: Dispersion (axial, Porengrößenverteilung, Kanalbildung)",
+      "Flacher Auslauf: Diffusion aus Sackporen, Zwickeln, porösen Partikeln",
+      "Grenzfälle: Stufe bei $W = 1$ und Verdünnung $e^{-W}$"
+    ],
+    "model_answer": "Die Waschkurve trägt die Konzentration im Waschfiltrat, bezogen auf die Mutterlauge, über dem Waschverhältnis in Porenvolumina auf. Zuerst tritt unverdünnte Mutterlauge aus, das Plateau. Um W = 1 bricht die Waschfront durch; ideal wäre das eine Stufe. Real ist der Übergang verschmiert, weil axiale Dispersion, eine Porengrößenverteilung und Kanäle die Front verbreitern. Danach folgt ein flacher Auslauf: Aus Sackporen, Zwickeln und porösen Partikeln wird der gelöste Stoff nur durch Diffusion nachgeliefert. Der reale Verlauf liegt zwischen idealer Verdrängung und idealer Verdünnung e^−W.",
+    "followups": [
+      "Wie würden Sie den Diffusionsanteil verkleinern?",
+      "Wie bestimmen Sie die Dispersionszahl aus der Kurve?"
+    ],
+    "explanation": "Die Waschkurve ist das zentrale Diagramm der Waschtheorie.",
+    "source": "Lernblatt G·01–G·04; Wakeman und Rushton",
+    "review": "draft"
+  }
+]

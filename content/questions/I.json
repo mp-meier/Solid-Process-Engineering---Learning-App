@@ -1,0 +1,372 @@
+[
+  {
+    "id": "I01-001",
+    "module": "I",
+    "concept": "standardabweichung",
+    "type": "mc",
+    "section_ref": "i01",
+    "difficulty": 1,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Warum steht in der Stichproben-Standardabweichung $n - 1$ statt $n$ im Nenner?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Der Mittelwert wird aus denselben Daten geschätzt; die Abweichungen summieren sich zu null, nur $n - 1$ sind frei.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Weil der erste Messwert als Kalibrierung dient",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Um Ausreißer zu unterdrücken",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Weil die t-Verteilung das verlangt",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Mit $n$ im Nenner wäre die geschätzte Varianz systematisch zu klein (Bessel-Korrektur).",
+    "source": "Lernblatt I·01; NIST/SEMATECH e-Handbook of Statistical Methods",
+    "review": "draft"
+  },
+  {
+    "id": "I01-002",
+    "module": "I",
+    "concept": "standardabweichung",
+    "type": "numeric",
+    "section_ref": "i01",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Fünf Nutschenversuche ergeben $\\alpha$ in $10^{12}\\ \\mathrm{m\\,kg^{-1}}$: 2,1; 2,4; 2,2; 2,5; 2,3. Wie groß ist die Standardabweichung $s$ (in derselben Einheit)?",
+    "answer": 0.158,
+    "tolerance_rel": 0.03,
+    "unit": "10¹² m kg⁻¹",
+    "solution_steps": [
+      "$\\bar x = 2{,}30$",
+      "$\\sum (x_i - \\bar x)^2 = 0{,}04 + 0{,}01 + 0{,}01 + 0{,}04 + 0 = 0{,}10$",
+      "$s = \\sqrt{0{,}10/4} \\approx 0{,}158$"
+    ],
+    "explanation": "Mit $n$ statt $n - 1$ im Nenner ergäbe sich 0,141.",
+    "source": "Lernblatt I·01, I·02",
+    "review": "draft"
+  },
+  {
+    "id": "I01-003",
+    "module": "I",
+    "concept": "standardfehler",
+    "type": "mc",
+    "section_ref": "i01",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Statt 5 werden 20 Versuche gemacht. Was passiert mit Standardabweichung $s$ und Standardfehler $s_{\\bar x}$?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$s$ bleibt etwa gleich, $s_{\\bar x}$ halbiert sich",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Beide halbieren sich",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "$s$ halbiert sich, $s_{\\bar x}$ viertelt sich",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Beide bleiben gleich",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "$s$ beschreibt die Streuung des Verfahrens, $s_{\\bar x} = s/\\sqrt n$ die Unsicherheit des Mittelwerts. Vierfaches $n$, halber Standardfehler.",
+    "source": "Lernblatt I·01; NIST/SEMATECH e-Handbook of Statistical Methods",
+    "review": "draft"
+  },
+  {
+    "id": "I02-001",
+    "module": "I",
+    "concept": "konfidenzintervall",
+    "type": "numeric",
+    "section_ref": "i02",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Fünf Werte mit $s = 0{,}158$ (Einheit $10^{12}\\ \\mathrm{m\\,kg^{-1}}$). Wie groß ist die Halbbreite des zweiseitigen 95-%-Konfidenzintervalls des Mittelwerts? ($t_{0{,}975;\\,4} = 2{,}776$)",
+    "answer": 0.196,
+    "tolerance_rel": 0.04,
+    "unit": "10¹² m kg⁻¹",
+    "solution_steps": [
+      "$s_{\\bar x} = 0{,}158/\\sqrt 5 = 0{,}0707$",
+      "$2{,}776 \\cdot 0{,}0707 \\approx 0{,}20$"
+    ],
+    "explanation": "Ergebnis: $\\alpha = (2{,}30 \\pm 0{,}20) \\cdot 10^{12}\\ \\mathrm{m\\,kg^{-1}}$ (95 %).",
+    "source": "Lernblatt I·02; NIST/SEMATECH e-Handbook of Statistical Methods",
+    "review": "draft"
+  },
+  {
+    "id": "I02-002",
+    "module": "I",
+    "concept": "konfidenzintervall",
+    "type": "match",
+    "section_ref": "i02",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Ordne jeder Stichprobengröße $n$ den t-Wert für ein zweiseitiges 95-%-Intervall zu.",
+    "pairs": [
+      {
+        "left": "$n = 3$",
+        "right": "4,303"
+      },
+      {
+        "left": "$n = 5$",
+        "right": "2,776"
+      },
+      {
+        "left": "$n = 10$",
+        "right": "2,262"
+      },
+      {
+        "left": "$n \\to \\infty$",
+        "right": "1,960"
+      }
+    ],
+    "explanation": "Freiheitsgrade $f = n - 1$. Bei einer Dreifachbestimmung ist der Faktor mehr als doppelt so groß wie bei der Normalverteilung.",
+    "source": "Lernblatt I·02; Student-t-Tabelle",
+    "review": "draft"
+  },
+  {
+    "id": "I02-003",
+    "module": "I",
+    "concept": "konfidenzintervall",
+    "type": "cloze_formula",
+    "section_ref": "i02",
+    "difficulty": 1,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige das zweiseitige Konfidenzintervall des Mittelwerts.",
+    "template": "\\bar{x} \\pm t_{1-\\alpha/2;\\, {{1}} } \\cdot \\frac{ {{2}} }{\\sqrt{ {{3}} }}",
+    "gaps": {
+      "1": "n-1",
+      "2": "s",
+      "3": "n"
+    },
+    "distractors": [
+      "n+1",
+      "s^2",
+      "2"
+    ],
+    "explanation": "Der t-Wert hat $n - 1$ Freiheitsgrade; $s/\\sqrt n$ ist der Standardfehler.",
+    "source": "Lernblatt I·02; NIST/SEMATECH e-Handbook of Statistical Methods",
+    "review": "draft"
+  },
+  {
+    "id": "I03-001",
+    "module": "I",
+    "concept": "praezision",
+    "type": "match",
+    "section_ref": "i03",
+    "difficulty": 1,
+    "tags": [
+      "definition",
+      "recherche"
+    ],
+    "prompt": "Ordne jedem Präzisionsbegriff nach ISO 5725 seine Bedingungen zu.",
+    "pairs": [
+      {
+        "left": "Wiederholbarkeit",
+        "right": "gleiches Labor, Bediener und Gerät, kurzer Zeitraum"
+      },
+      {
+        "left": "Zwischenpräzision",
+        "right": "gleiches Labor, anderer Tag, Bediener oder anderes Gerät"
+      },
+      {
+        "left": "Vergleichbarkeit (Reproduzierbarkeit)",
+        "right": "verschiedene Labore, Bediener und Geräte"
+      }
+    ],
+    "explanation": "Je mehr Bedingungen sich ändern, desto größer die Streuung.",
+    "source": "Lernblatt I·03; ISO 5725-1",
+    "review": "draft"
+  },
+  {
+    "id": "I03-002",
+    "module": "I",
+    "concept": "praezision",
+    "type": "mc",
+    "section_ref": "i03",
+    "difficulty": 3,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Woher kommt der Faktor 2,8 in der Wiederholgrenze $r = 2{,}8\\,s_r$?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$1{,}96 \\cdot \\sqrt 2$: 95-%-Grenze für die Differenz zweier Einzelwerte, deren Standardabweichung $\\sqrt 2\\,s_r$ ist",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Aus dem t-Wert für drei Freiheitsgrade",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "$2 \\cdot 1{,}4$ als Sicherheitszuschlag",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Aus der Erweiterungsfaktor-Konvention $k = 2{,}8$ im GUM",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Zwei unabhängige Werte mit je $s_r$: Die Differenz hat die Varianz $2 s_r^2$.",
+    "source": "Lernblatt I·03; ISO 5725-6",
+    "review": "draft"
+  },
+  {
+    "id": "I03-003",
+    "module": "I",
+    "concept": "richtigkeit",
+    "type": "mc",
+    "section_ref": "i03",
+    "difficulty": 1,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Eine Waage zeigt bei allen Wägungen 0,5 g zu viel, die Werte streuen aber kaum. Wie ist das Verfahren zu beurteilen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Präzise, aber nicht richtig: systematischer Fehler",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Richtig, aber nicht präzise: zufälliger Fehler",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Genau, weil die Streuung klein ist",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Weder präzise noch richtig",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Systematische Fehler betreffen die Richtigkeit und werden durch Mittelung nicht kleiner, nur durch Kalibrierung.",
+    "source": "Lernblatt I·03; ISO 5725-1",
+    "review": "draft"
+  },
+  {
+    "id": "I04-001",
+    "module": "I",
+    "concept": "fehlerfortpflanzung",
+    "type": "numeric",
+    "section_ref": "i04",
+    "difficulty": 3,
+    "tags": [
+      "rechnung",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Porosität $\\varepsilon = 0{,}45 \\pm 0{,}01$. Wie groß ist die relative Unsicherheit von $r_c \\propto (1-\\varepsilon)^2/\\varepsilon^3$ in Prozent (nur dieser Beitrag)?",
+    "answer": 10.3,
+    "tolerance_rel": 0.08,
+    "unit": "%",
+    "solution_steps": [
+      "$\\partial \\ln r_c / \\partial \\ln \\varepsilon = -(2\\varepsilon/(1-\\varepsilon) + 3) = -4{,}64$",
+      "$u_{rel}(\\varepsilon) = 0{,}01/0{,}45 = 2{,}22\\,\\%$",
+      "$u_{rel}(r_c) = 4{,}64 \\cdot 2{,}22\\,\\% \\approx 10\\,\\%$"
+    ],
+    "explanation": "Die Porosität ist die kritische Messgröße für den Kuchenwiderstand (vgl. A·06).",
+    "source": "Lernblatt I·04; JCGM 100:2008 (GUM)",
+    "review": "draft"
+  },
+  {
+    "id": "I04-002",
+    "module": "I",
+    "concept": "fehlerfortpflanzung",
+    "type": "cloze_formula",
+    "section_ref": "i04",
+    "difficulty": 2,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die relative Unsicherheit eines Potenzprodukts $y = C \\prod x_i^{p_i}$ (unkorrelierte Größen).",
+    "template": "\\frac{u(y)}{y} = \\sqrt{\\sum_i \\left( {{1}} \\cdot \\frac{u(x_i)}{ {{2}} } \\right)^{ {{3}} } }",
+    "gaps": {
+      "1": "p_i",
+      "2": "x_i",
+      "3": "2"
+    },
+    "distractors": [
+      "1",
+      "y",
+      "\\partial f"
+    ],
+    "explanation": "Die Exponenten wirken als Gewichte. Deshalb verdoppelt sich die relative Unsicherheit von $d_{32}$ in $r_c \\propto d_{32}^{-2}$.",
+    "source": "Lernblatt I·04; JCGM 100:2008 (GUM)",
+    "review": "draft"
+  },
+  {
+    "id": "I04-003",
+    "module": "I",
+    "concept": "fehlerfortpflanzung",
+    "type": "oral",
+    "section_ref": "i04",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Wie bestimmen Sie die Unsicherheit einer berechneten Größe wie des Kuchenwiderstands aus den Unsicherheiten der Messgrößen?",
+    "key_points": [
+      "GUM: quadratische Addition, gewichtet mit partiellen Ableitungen (unkorreliert)",
+      "Potenzprodukte: relative Unsicherheiten mit Exponenten gewichtet",
+      "Erweiterte Unsicherheit $U = k\\,u_c$, üblich $k = 2$",
+      "Größtfehler: lineare Summe, Worst Case, überschätzt bei unabhängigen Fehlern",
+      "Beispiel: $\\varepsilon$ geht mit Faktor 4,6 ein, ist kritisch"
+    ],
+    "model_answer": "Nach GUM addiert man die Beiträge quadratisch, jeweils gewichtet mit der partiellen Ableitung der Zielgröße nach der Messgröße; das gilt für unkorrelierte Eingangsgrößen. Bei Potenzprodukten werden die relativen Unsicherheiten mit den Exponenten gewichtet. Die erweiterte Unsicherheit ist U = k·u_c mit k = 2. Der Größtfehler addiert linear und ist eine Worst-Case-Abschätzung. Beim Kuchenwiderstand geht die Porosität bei ε = 0,45 mit dem Faktor 4,6 ein: ±0,01 in ε ergibt rund 10 % in r_c.",
+    "followups": [
+      "Was ändert sich bei korrelierten Größen?"
+    ],
+    "explanation": "Quadratisch für unabhängige Fehler, linear nur als Worst Case.",
+    "source": "Lernblatt I·04; JCGM 100:2008 (GUM)",
+    "review": "draft"
+  }
+]

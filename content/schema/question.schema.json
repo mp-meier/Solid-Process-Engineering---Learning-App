@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spe-lernapp.local/schema/question.schema.json",
+  "title": "Frage der Lern-App Solid Process Engineering",
+  "description": "Eine Frage. Jede Datei content/questions/<Modul>.json enthält ein Array solcher Fragen. Formeln als KaTeX zwischen $…$.",
+  "type": "object",
+  "required": ["id", "module", "concept", "type", "section_ref", "difficulty", "tags", "prompt", "explanation", "source", "review"],
+  "properties": {
+    "id": {
+      "description": "Eindeutige ID: Modulbuchstabe, Abschnittsnummer, laufende Nummer, z. B. A03-007.",
+      "type": "string",
+      "pattern": "^[A-Z][0-9]{2}-[0-9]{3}$"
+    },
+    "module": { "type": "string", "pattern": "^[A-Z]$" },
+    "concept": {
+      "description": "Wissensbaustein in kebab-case. Mehrere Fragen (verschiedene Typen) können dasselbe Konzept teilen.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "type": { "enum": ["mc", "cloze_formula", "match", "order", "numeric", "graph", "oral"] },
+    "section_ref": {
+      "description": "Anker im Lernblatt ohne #, z. B. a03.",
+      "type": "string",
+      "pattern": "^[a-z][0-9]{2}$"
+    },
+    "difficulty": {
+      "description": "1 = Grundlage, 2 = Standard, 3 = anspruchsvoll.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "uniqueItems": true
+    },
+    "prompt": { "type": "string", "minLength": 5 },
+    "explanation": { "type": "string", "minLength": 5 },
+    "source": { "type": "string", "minLength": 3 },
+    "review": { "enum": ["draft", "ok"] }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "mc" } } }, "then": { "$ref": "#/$defs/mc" } },
+    { "if": { "properties": { "type": { "const": "cloze_formula" } } }, "then": { "$ref": "#/$defs/cloze_formula" } },
+    { "if": { "properties": { "type": { "const": "match" } } }, "then": { "$ref": "#/$defs/match" } },
+    { "if": { "properties": { "type": { "const": "order" } } }, "then": { "$ref": "#/$defs/order" } },
+    { "if": { "properties": { "type": { "const": "numeric" } } }, "then": { "$ref": "#/$defs/numeric" } },
+    { "if": { "properties": { "type": { "const": "graph" } } }, "then": { "$ref": "#/$defs/graph" } },
+    { "if": { "properties": { "type": { "const": "oral" } } }, "then": { "$ref": "#/$defs/oral" } }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "mc": {
+      "required": ["options", "multi"],
+      "properties": {
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["id", "text", "correct"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9]+$" },
+              "text": { "$ref": "#/$defs/nonEmptyString" },
+              "correct": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "multi": { "type": "boolean", "description": "true: mehrere Optionen können richtig sein." }
+      }
+    },
+    "cloze_formula": {
+      "required": ["template", "gaps", "distractors"],
+      "properties": {
+        "template": {
+          "description": "KaTeX-Ausdruck ohne $; Lücken als {{1}}, {{2}} … In Exponenten/Brüchen mit Leerzeichen einklammern: ^{ {{2}} }.",
+          "type": "string",
+          "minLength": 1
+        },
+        "gaps": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[0-9]+$" },
+          "additionalProperties": { "$ref": "#/$defs/nonEmptyString" }
+        },
+        "distractors": { "type": "array", "items": { "$ref": "#/$defs/nonEmptyString" } }
+      }
+    },
+    "match": {
+      "required": ["pairs"],
+      "properties": {
+        "pairs": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["left", "right"],
+            "properties": {
+              "left": { "$ref": "#/$defs/nonEmptyString" },
+              "right": { "$ref": "#/$defs/nonEmptyString" }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "order": {
+      "required": ["steps"],
+      "properties": {
+        "steps": {
+          "description": "Schritte in der richtigen Reihenfolge; die App mischt sie.",
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/nonEmptyString" }
+        }
+      }
+    },
+    "numeric": {
+      "required": ["answer", "tolerance_rel", "unit", "solution_steps"],
+      "properties": {
+        "answer": { "type": "number" },
+        "tolerance_rel": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "unit": { "type": "string" },
+        "solution_steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/nonEmptyString" } }
+      }
+    },
+    "graph": {
+      "required": ["svg", "hotspots"],
+      "properties": {
+        "svg": { "type": "string", "pattern": "^media/[A-Za-z0-9_\\-]+\\.svg$" },
+        "hotspots": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "correct"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9_\\-]+$" },
+              "label": { "$ref": "#/$defs/nonEmptyString" },
+              "correct": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "oral": {
+      "required": ["key_points", "model_answer"],
+      "properties": {
+        "key_points": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/nonEmptyString" } },
+        "model_answer": { "$ref": "#/$defs/nonEmptyString" },
+        "followups": { "type": "array", "items": { "$ref": "#/$defs/nonEmptyString" } }
+      }
+    }
+  }
+}

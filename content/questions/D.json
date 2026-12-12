@@ -1,0 +1,224 @@
+[
+  {
+    "id": "D01-001",
+    "module": "D",
+    "concept": "nano-cvsf-machbarkeit",
+    "type": "oral",
+    "section_ref": "d01",
+    "difficulty": 2,
+    "tags": ["eigene-arbeit", "pruefungsrelevant"],
+    "prompt": "Ist der CVSF für Nanopartikel von 100–300 nm geeignet? Fassen Sie die Bewertung zusammen.",
+    "key_points": [
+      "Filtermedium lösbar: MF-Membran 0,05–0,2 µm statt Glasfritte",
+      "Filtrationsgeschwindigkeit zu gering: $k \\propto d^2$, bei 200 nm und 1 mm Kuchen nur rund 11 L m⁻² h⁻¹",
+      "Entfeuchtung unmöglich: $p_{ce} \\approx 25$ bar (200 nm, Wasser) gegen < 1 bar Vakuum",
+      "Weitere Hürden: Stabilisatoren, Kompressibilität, Verblockung, irreversible Agglomeration",
+      "Folgerung: Triebkraft nötig, die nicht vom Kuchenwiderstand begrenzt wird → Zentrifugation"
+    ],
+    "model_answer": "Als vollständige Isolierung mit Waschen und Entfeuchtung nicht. Das Filtermedium ist lösbar, eine Mikrofiltrationsmembran mit 0,05–0,2 µm hält die Partikel zurück und lässt sich mit Vakuum betreiben. Der Filterkuchen aber nicht: Die Permeabilität sinkt mit $d^2$, bei 200 nm und 1 mm Kuchenhöhe ergeben sich nur etwa 11 L m⁻² h⁻¹. Und der kapillare Eintrittsdruck liegt bei 200 nm in Wasser bei rund 25 bar; mit weniger als 1 bar Vakuum bleibt der Kuchen vollständig gesättigt und verlässt den Apparat als Paste. Dazu kommen Stabilisatoren, Kompressibilität und das Risiko irreversibler Agglomeration. Ohne vorherige Agglomeration braucht man eine Triebkraft, die nicht vom Kuchenwiderstand begrenzt wird, und das spricht für die Zentrifugation.",
+    "followups": ["Warum setzen Sie nicht einfach eine Membran statt der Fritte ein?", "Welche Optionen gibt es für das Projekt?"],
+    "explanation": "Merksatz: Das Filtermedium lässt sich lösen, der Filterkuchen nicht.",
+    "source": "Lernblatt D·01",
+    "review": "draft"
+  },
+  {
+    "id": "D02-001",
+    "module": "D",
+    "concept": "stokes-sinkgeschwindigkeit-nano",
+    "type": "numeric",
+    "section_ref": "d02",
+    "difficulty": 2,
+    "tags": ["rechnung"],
+    "prompt": "Sinkgeschwindigkeit eines 200-nm-Partikels in Wasser ($\\eta = 1$ mPa s) bei $\\Delta\\rho = 300$ kg/m³ und 1 g. $v_s$ in m/s?",
+    "answer": 6.54e-9,
+    "tolerance_rel": 0.1,
+    "unit": "m/s",
+    "solution_steps": [
+      "$v_s = \\Delta\\rho \\, g \\, d^2 / (18\\eta)$",
+      "$= 300 \\cdot 9{,}81 \\cdot (2 \\cdot 10^{-7})^2 / (18 \\cdot 10^{-3}) \\approx 6{,}5 \\cdot 10^{-9}$ m/s"
+    ],
+    "explanation": "Unter einem Millimeter pro Tag: Die Partikel folgen vollständig der Strömung, ein Sedimentationsbeitrag zur Kuchenbildung entfällt. $\\Delta\\rho = 300$ kg/m³ ist eine Annahme.",
+    "source": "Lernblatt D·02",
+    "review": "draft"
+  },
+  {
+    "id": "D03-001",
+    "module": "D",
+    "concept": "nano-filtrationsgeschwindigkeit",
+    "type": "numeric",
+    "section_ref": "d03",
+    "difficulty": 2,
+    "tags": ["rechnung"],
+    "prompt": "Permeabilität eines Kuchens aus 200-nm-Kugeln mit $\\varepsilon = 0{,}4$ nach Carman-Kozeny. $k$ in m²?",
+    "answer": 3.95e-17,
+    "tolerance_rel": 0.1,
+    "unit": "m²",
+    "solution_steps": [
+      "$k = \\varepsilon^3 d^2 / [180 (1-\\varepsilon)^2]$",
+      "$= 0{,}064 \\cdot 4 \\cdot 10^{-14} / (180 \\cdot 0{,}36) \\approx 4{,}0 \\cdot 10^{-17}$ m²"
+    ],
+    "explanation": "Zwischen 20 µm und 200 nm liegen vier Größenordnungen in der Permeabilität: das Quadrat der zwei Größenordnungen in der Partikelgröße.",
+    "source": "Lernblatt D·03",
+    "review": "draft"
+  },
+  {
+    "id": "D03-002",
+    "module": "D",
+    "concept": "nano-filtrationsgeschwindigkeit",
+    "type": "numeric",
+    "section_ref": "d03",
+    "difficulty": 3,
+    "tags": ["rechnung"],
+    "prompt": "Filtratfluss durch denselben Kuchen: $k = 4 \\cdot 10^{-17}$ m², $\\Delta p = 0{,}8$ bar, $\\eta = 1$ mPa s, $h_c = 1$ mm. Fluss in L m⁻² h⁻¹?",
+    "answer": 11.5,
+    "tolerance_rel": 0.15,
+    "unit": "L m⁻² h⁻¹",
+    "solution_steps": [
+      "$v = k \\Delta p / (\\eta h_c) = 4 \\cdot 10^{-17} \\cdot 8 \\cdot 10^4 / (10^{-3} \\cdot 10^{-3})$",
+      "$= 3{,}2 \\cdot 10^{-6}$ m/s",
+      "$\\cdot 3{,}6 \\cdot 10^6$ (L/m³ · s/h) $\\approx 11{,}5$ L m⁻² h⁻¹"
+    ],
+    "explanation": "Für 10 mL/min wären damit rund 0,05 m² Filterfläche nötig, bei 100 nm etwa das Vierfache.",
+    "source": "Lernblatt D·03",
+    "review": "draft"
+  },
+  {
+    "id": "D03-003",
+    "module": "D",
+    "concept": "alpha-vs-rc",
+    "type": "cloze_formula",
+    "section_ref": "d03",
+    "difficulty": 2,
+    "tags": ["formel", "pruefungsrelevant"],
+    "prompt": "Vervollständige den Zusammenhang zwischen massenbezogenem und volumenbezogenem Kuchenwiderstand.",
+    "template": "\\alpha = \\frac{ {{1}} }{ {{2}} \\cdot ( {{3}} )} \\quad\\Longleftrightarrow\\quad R_c = r_c h_c = \\alpha \\, w",
+    "gaps": { "1": "r_c", "2": "\\rho_S", "3": "1-\\varepsilon" },
+    "distractors": ["\\rho_L", "\\varepsilon", "k", "h_c"],
+    "explanation": "$r_c$ in m⁻², $\\alpha$ in m/kg; $w$ ist die abgeschiedene Feststoffmasse je Filterfläche. Beide skalieren mit $1/d^2$. In der Verteidigung einen Begriff festlegen und dabei bleiben.",
+    "source": "Lernblatt D·03",
+    "review": "draft"
+  },
+  {
+    "id": "D04-001",
+    "module": "D",
+    "concept": "kritische-partikelgroesse",
+    "type": "numeric",
+    "section_ref": "d04",
+    "difficulty": 2,
+    "tags": ["rechnung", "pruefungsrelevant"],
+    "prompt": "Kritische Partikelgröße, unterhalb der Vakuum kein Gas mehr in den Kuchen drückt: $k = 4{,}6$, $\\varepsilon = 0{,}4$, Wasser ($\\gamma = 72$ mN/m, $\\theta = 0°$), $\\Delta p = 0{,}8$ bar. $d_{krit}$ in µm?",
+    "answer": 6.21,
+    "tolerance_rel": 0.1,
+    "unit": "µm",
+    "solution_steps": [
+      "$p_{ce} = \\Delta p$ nach $d$ auflösen: $d_{krit} = k \\cdot \\frac{1-\\varepsilon}{\\varepsilon} \\cdot \\frac{\\gamma\\cos\\theta}{\\Delta p}$",
+      "$= 4{,}6 \\cdot 1{,}5 \\cdot 0{,}072 / (8 \\cdot 10^4) \\approx 6{,}2 \\cdot 10^{-6}$ m"
+    ],
+    "explanation": "Mit Ethanol liegt die Grenze bei etwa 2 µm. Für eine nennenswerte Entsättigung muss $\\Delta p$ deutlich über $p_{ce}$ liegen; die praktische Grenze liegt also höher.",
+    "source": "Lernblatt D·04",
+    "review": "draft"
+  },
+  {
+    "id": "D04-002",
+    "module": "D",
+    "concept": "kritische-partikelgroesse",
+    "type": "mc",
+    "section_ref": "d04",
+    "difficulty": 2,
+    "tags": [],
+    "prompt": "Hilft eine Verdrängungswäsche mit Ethanol vor der Entfeuchtung eines 200-nm-Kuchens?",
+    "options": [
+      { "id": "a", "text": "Sie senkt $p_{ce}$ über $\\gamma$ etwa um Faktor 3, von rund 25 auf rund 8 bar; das liegt immer noch eine Größenordnung über dem Vakuum.", "correct": true },
+      { "id": "b", "text": "Ja, weil Ethanol die Viskosität senkt und damit den Eintrittsdruck.", "correct": false },
+      { "id": "c", "text": "Ja, Ethanol senkt $p_{ce}$ unter 1 bar, weil $\\theta$ auf 90° steigt.", "correct": false },
+      { "id": "d", "text": "Nein, Ethanol hat eine höhere Oberflächenspannung als Wasser.", "correct": false }
+    ],
+    "multi": false,
+    "explanation": "Bei den Kristallen im CVSF ist genau dieser Effekt dagegen nützlich, weil er die Entfernung der Restflüssigkeit erleichtert (Paper V).",
+    "source": "Lernblatt D·04, D·09",
+    "review": "draft"
+  },
+  {
+    "id": "D07-001",
+    "module": "D",
+    "concept": "sigma-theorie",
+    "type": "numeric",
+    "section_ref": "d07",
+    "difficulty": 3,
+    "tags": ["rechnung"],
+    "prompt": "Erforderliche äquivalente Klärfläche einer Zentrifuge für 300-nm-Partikel: $Q = 10$ mL/min, $\\eta = 1$ mPa s, $\\Delta\\rho = 300$ kg/m³. $\\Sigma$ in m²?",
+    "answer": 11.3,
+    "tolerance_rel": 0.1,
+    "unit": "m²",
+    "solution_steps": [
+      "$\\Sigma = Q / v_g = 18 \\eta Q / (\\Delta\\rho \\, g \\, d^2)$",
+      "$Q = 10^{-5}/60 = 1{,}67 \\cdot 10^{-7}$ m³/s",
+      "$\\Sigma = 18 \\cdot 10^{-3} \\cdot 1{,}67 \\cdot 10^{-7} / (300 \\cdot 9{,}81 \\cdot 9 \\cdot 10^{-14}) \\approx 11$ m²"
+    ],
+    "explanation": "Für 100 nm wären es rund 100 m². Eine Röhrenzentrifuge mit 40 000 min⁻¹ erreicht etwa 1000 m².",
+    "source": "Lernblatt D·07",
+    "review": "draft"
+  },
+  {
+    "id": "D07-002",
+    "module": "D",
+    "concept": "sigma-theorie",
+    "type": "oral",
+    "section_ref": "d07",
+    "difficulty": 2,
+    "tags": ["pruefungsrelevant"],
+    "prompt": "Warum ist die Zentrifuge für Nanopartikel besser geeignet als die Vakuumfiltration, obwohl auch Stokes mit $d^2$ skaliert?",
+    "key_points": [
+      "Triebkraft wirkt auf die Partikel, kein Kuchen, durch den die Flüssigkeit strömen muss",
+      "Σ-Theorie: $Q = v_g \\Sigma$, äquivalente Klärfläche",
+      "$\\Sigma$ wächst mit $\\omega^2$ und ist eine Apparateeigenschaft",
+      "Bei Vakuumfiltration ist $\\Delta p$ auf < 1 bar gedeckelt und der Widerstand wächst mit jeder Partikel",
+      "Auch das Zentrifugensediment bleibt eine nasse Paste (Eintrittsdruck)"
+    ],
+    "model_answer": "Beide skalieren mit $d^2$, der Unterschied ist, was man dagegen aufbieten kann. Bei der Zentrifuge wirkt die Triebkraft direkt auf die Partikel, und nach der Σ-Theorie wird ein Partikel abgeschieden, wenn seine Sinkgeschwindigkeit bei 1 g mindestens $Q/\\Sigma$ beträgt. $\\Sigma$ wächst mit $\\omega^2$ und ist eine Apparategröße; Laborzentrifugen erreichen rund 1000 m². Bei der Vakuumfiltration steht dem $d^2$ nur die Druckdifferenz gegenüber, die auf unter 1 bar gedeckelt ist, und der Widerstand wächst mit jeder abgeschiedenen Partikel. Allerdings bleibt auch das Sediment der Zentrifuge eine nasse Paste, weil der Eintrittsdruck dort ebenso jede mechanische Entfeuchtung verhindert.",
+    "followups": ["Wie berechnet sich $\\Sigma$ für eine Röhrenzentrifuge?"],
+    "explanation": "$\\Sigma_{Röhre} \\approx \\pi L \\omega^2 (3 r_2^2 + r_1^2)/(2g)$.",
+    "source": "Lernblatt D·07",
+    "review": "draft"
+  },
+  {
+    "id": "D08-001",
+    "module": "D",
+    "concept": "nano-optionen",
+    "type": "match",
+    "section_ref": "d08",
+    "difficulty": 2,
+    "tags": ["eigene-arbeit"],
+    "prompt": "Ordne jeder Option für Nanopartikel ihre Konsequenz zu.",
+    "pairs": [
+      { "left": "Kontrollierte Agglomeration, dann CVSF", "right": "CVSF wieder voll nutzbar; offen, ob das zur Produktanforderung passt" },
+      { "left": "CVSF mit Membran als Konzentrator", "right": "Kontinuierlicher Austrag einer gesättigten Paste, kein Entfeuchtungsapparat mehr" },
+      { "left": "Crossflow-MF/UF, dann Sprühtrocknung", "right": "Benchmark; trocknet die Suspension samt gelöster Bestandteile, ohne Wäsche" },
+      { "left": "Zentrifugation", "right": "Ausreichende Triebkraft, aber kontinuierlicher Feststoffaustrag im Labormaßstab offen" }
+    ],
+    "explanation": "Vor jeder Verfahrenswahl ist das Produktziel zu klären: redispergierbares Trockenprodukt, Konzentrat oder bewusst agglomeriertes Produkt.",
+    "source": "Lernblatt D·08",
+    "review": "draft"
+  },
+  {
+    "id": "D09-001",
+    "module": "D",
+    "concept": "nano-cvsf-machbarkeit",
+    "type": "oral",
+    "section_ref": "d09",
+    "difficulty": 2,
+    "tags": ["pruefungsrelevant", "eigene-arbeit"],
+    "prompt": "Warum nicht Überdruck statt Vakuum, um Nanopartikelkuchen zu filtrieren und zu entfeuchten?",
+    "key_points": [
+      "Fluss steigt linear mit $\\Delta p$, bei kompressiblen Nanokuchen unterproportional",
+      "Entfeuchtung bräuchte > 25 bar Gasdruck (200 nm, Wasser), für nennenswerte Entsättigung deutlich mehr",
+      "Überschreitet übliche Druckfilter",
+      "Kuchen würde zusätzlich verdichtet"
+    ],
+    "model_answer": "Für den Fluss hilft Überdruck linear in $\\Delta p$, bei kompressiblen Nanokuchen sogar nur unterproportional, weil der Kuchen dichter wird. Für die Entfeuchtung müsste der Gasdruck über dem Eintrittsdruck von rund 25 bar liegen (200 nm, Wasser), für eine nennenswerte Entsättigung deutlich darüber. Das überschreitet übliche Druckfilter, und der Kuchen würde dabei weiter verdichtet.",
+    "followups": ["Welche Möglichkeit gibt es, den Kapillardruck mechanisch zu umgehen?"],
+    "explanation": "Auspressen statt Durchgasen, etwa in der Membranfilterpresse, umgeht den Kapillardruck; im CVSF ist das nicht vorgesehen.",
+    "source": "Lernblatt D·09, D·04",
+    "review": "draft"
+  }
+]

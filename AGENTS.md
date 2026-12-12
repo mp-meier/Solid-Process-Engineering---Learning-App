@@ -34,6 +34,7 @@ Sprache von UI und Inhalten: **Deutsch**. Fachbegriffe dürfen englisch in Klamm
 - Eigene neue Fragen sind erlaubt, wenn sie direkt aus dem Lernblatt abgeleitet sind. Sie bekommen `"review": "draft"` und einen `section_ref`.
 - **Niemals** Zahlen, Zitate oder Aussagen erfinden, die einem Paper, einem Autor oder dem Prüfer zugeschrieben werden.
 - Formeln nie „verbessern“, ohne das im Commit zu begründen. Bei Zweifeln: Issue anlegen statt ändern.
+- **Freigabe vom 12.12.2026 (Startversion):** Geforderte Inhalte, die das Lernblatt nicht abdeckt (Module E–M), darf der Coding-Agent selbstständig über den Perplexity-Connector recherchieren und ergänzen, als Lernblatt-Abschnitt und als Fragen. Recherchierte Fragen bekommen `"review": "draft"` und nennen in `source` die Literaturquelle. Marc prüft und verbessert sie während der Nutzung. Zitate oder Aussagen, die einem bestimmten Paper, Autor oder dem Prüfer zugeschrieben werden, nur mit belegter Quelle.
 
 ---
 
@@ -221,7 +222,7 @@ Ablauf: Frage zeigen → Marc erklärt laut oder im Kopf → „Aufdecken“ →
 
 ## 7. Inhaltsmodule
 
-Status: ✅ im Lernblatt vorhanden · 🔜 geplant
+Status: ✅ im Lernblatt vorhanden · 🔎 recherchiert (12.12.2026, Fragen `draft`, Tag `recherche`) · 📄 aus eigener Dissertation und Paper I–V (12.12.2026, Fragen `draft`, Tag `eigene-arbeit`) · 🔜 geplant
 
 | Modul | Inhalt |
 |---|---|
@@ -229,17 +230,17 @@ Status: ✅ im Lernblatt vorhanden · 🔜 geplant
 | **B** ✅ | Filtrationsarten, Triebkräfte, Hermia-Blockierungsgesetze, Trennspektrum MF/UF/NF/RO, Kuchen- vs. Membranfiltration, Filtermedien |
 | **C** ✅ | Kapillarität: γ, θ, Young-Laplace, kapillarer Eintrittsdruck (Wakeman, k = 4,6 vs. 6), Kapillardruckkurve (Brooks-Corey), Hysterese Porenhals/Porentaille, LEP und Bubble Point |
 | **D** ✅ | Fallstudie Nanopartikel 100–300 nm im CVSF, d_krit, Σ-Theorie Zentrifuge |
-| **E** 🔜 | Filtergleichung: Ruth-Gleichung aus Darcy, t/V über V (VDI 2762-2), Mediumwiderstand, α vs. r_c, Kompressibilität |
-| **F** 🔜 | Kinetik der mechanischen Entfeuchtung, Kapillarzahl, remanente Sättigung, Gasdurchsatz, Schrumpfrisse |
-| **G** 🔜 | Waschtheorie: Waschkurve für Verdrängungs- und Verdünnungswäsche, ideale Verdrängung, Dispersionsanteil (Abweichung von der idealen Kurve: axiale Dispersion, Porengrößenverteilung, Kanalbildung), Diffusionsanteil (Sackporen, Zwickel, intrapartikulär), Waschverhältnis, Mehrstufenwäsche |
-| **H** 🔜 | Trocknung: konvektiv, konduktiv, Strahlung; Trocknungsverlaufskurve mit 1. und 2. Trocknungsabschnitt; Phasendiagramm p-T von Wasser mit Tripelpunkt; Gefriertrocknung |
-| **I** 🔜 | Statistik: Mittelwert, Standardabweichung (n − 1), Standardfehler des Mittelwerts, Konfidenzintervall (t-Verteilung), Wiederholbarkeit vs. Reproduzierbarkeit, Fehlerfortpflanzung |
-| **J** 🔜 | Partikelcharakterisierung: Äquivalentdurchmesser (Volumen, Oberfläche, Sieb, Stokes), Martin-Durchmesser, Feret-Durchmesser (min/max), Aspektverhältnis, Sphärizität, Verteilungen Q_0/Q_3, Mittelwerte d_50,3 und d_32 |
-| **K** 🔜 | Wärme und Energiebilanz: Energiebilanz offenes System, Q̇ = ṁ · c_p · ΔT bzw. ṁ · Δh, Wärmeleitung (Fourier), Wärmeübergang, Wärmedurchgang |
-| **L** 🔜 | Stofftransport: Fick’sches Gesetz 1 und 2, Diffusionskoeffizient, Zwei-Film-Theorie, Stoffübergangskoeffizienten, Analogie Wärme/Stoff (Sh, Sc, Re) |
-| **M** 🔜 | Verweilzeitverteilung: E(t), F(t), Momente τ_m und σ², σ_θ², Dispersionsmodell, geschlossen-geschlossene Randbedingungen (Danckwerts), implizite Varianzgleichung σ_θ² = 2/Bo − 2/Bo² · (1 − e^(−Bo)), Bestimmung von Bo durch numerische Nullstellensuche, Bezug zu Levenspiels D/(uL), Vergleich Rührkesselkaskade |
-| **N** 🔜 | Eigene Arbeit: Paper I–V, CVSF-Aufbau und -Module, Ergebnisse, Grenzen |
-| **O** 🔜 | Prüferbezug: Inhalte aus Publikationen mit Beteiligung des Prüfers (Tag `pruefer`). Nur aus gelieferten Inhalten, nie erfunden. |
+| **E** 🔎 | Filtergleichung: Ruth-Gleichung aus Darcy, t/V über V (VDI 2762-2), Mediumwiderstand, α vs. r_c, Kompressibilität |
+| **F** 🔎 | Kinetik der mechanischen Entfeuchtung, Kapillarzahl, remanente Sättigung, Gasdurchsatz, Schrumpfrisse |
+| **G** 🔎 | Waschtheorie: Waschkurve für Verdrängungs- und Verdünnungswäsche, ideale Verdrängung, Dispersionsanteil (Abweichung von der idealen Kurve: axiale Dispersion, Porengrößenverteilung, Kanalbildung), Diffusionsanteil (Sackporen, Zwickel, intrapartikulär), Waschverhältnis, Mehrstufenwäsche |
+| **H** 🔎 | Trocknung: konvektiv, konduktiv, Strahlung; Trocknungsverlaufskurve mit 1. und 2. Trocknungsabschnitt; Phasendiagramm p-T von Wasser mit Tripelpunkt; Gefriertrocknung |
+| **I** 🔎 | Statistik: Mittelwert, Standardabweichung (n − 1), Standardfehler des Mittelwerts, Konfidenzintervall (t-Verteilung), Wiederholbarkeit vs. Reproduzierbarkeit, Fehlerfortpflanzung |
+| **J** 🔎 | Partikelcharakterisierung: Äquivalentdurchmesser (Volumen, Oberfläche, Sieb, Stokes), Martin-Durchmesser, Feret-Durchmesser (min/max), Aspektverhältnis, Sphärizität, Verteilungen Q_0/Q_3, Mittelwerte d_50,3 und d_32 |
+| **K** 🔎 | Wärme und Energiebilanz: Energiebilanz offenes System, Q̇ = ṁ · c_p · ΔT bzw. ṁ · Δh, Wärmeleitung (Fourier), Wärmeübergang, Wärmedurchgang |
+| **L** 🔎 | Stofftransport: Fick’sches Gesetz 1 und 2, Diffusionskoeffizient, Zwei-Film-Theorie, Stoffübergangskoeffizienten, Analogie Wärme/Stoff (Sh, Sc, Re) |
+| **M** 🔎 | Verweilzeitverteilung: E(t), F(t), Momente τ_m und σ², σ_θ², Dispersionsmodell, geschlossen-geschlossene Randbedingungen (Danckwerts), implizite Varianzgleichung σ_θ² = 2/Bo − 2/Bo² · (1 − e^(−Bo)), Bestimmung von Bo durch numerische Nullstellensuche, Bezug zu Levenspiels D/(uL), Vergleich Rührkesselkaskade |
+| **N** 📄 | Eigene Arbeit: Paper I–V und Dissertation, CVSF-Aufbau und -Module, Füllgrad und Verweilzeit, Schneckendesign, Waschoptimierung, Trocknungsmodul, Grenzen |
+| **O** 🔎 | Prüferbezug (Torsten Stelzer): Forschungsschwerpunkte als Kurzrecherche, Brücken zur eigenen Arbeit (Tag `pruefer`). Nur belegte Titel, keine Aussagen des Prüfers erfinden. |
 
 Module E–O werden als JSON aus dem Claude-Projekt geliefert. Das Lernblatt wird für jedes Modul um einen Teil erweitert.
 

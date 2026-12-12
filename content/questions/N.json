@@ -1,0 +1,1223 @@
+[
+  {
+    "id": "N01-001",
+    "module": "N",
+    "concept": "cvsf-motivation",
+    "type": "oral",
+    "section_ref": "n01",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Warum braucht die Pharmaindustrie eine kontinuierliche Partikelisolierung im kleinen Maßstab? Ordnen Sie Ihre Arbeit ein.",
+    "key_points": [
+      "Wandel von Batch zu kontinuierlicher Herstellung (Qualität, Effizienz, Lieferkette)",
+      "Über 90 % der niedermolekularen APIs kristallin → durchgängige Kristallprozesskette nötig",
+      "Viele hochwertige APIs nur 250–1000 kg/a, Suspensionsströme < 100 mL/min",
+      "Kontinuierliche Kristallisatoren existieren, Isolierung (Trennen, Waschen, Trocknen) ist der Engpass",
+      "CVSF integriert Filtration, Waschen, Trocknen modular in einem Apparat"
+    ],
+    "model_answer": "Die Pharmaindustrie stellt von Batch auf kontinuierliche Herstellung um: höhere Raum-Zeit-Ausbeute, gleichbleibende Qualität über PAT und Regelung, weniger Ressourcen, flexiblere Lieferketten. Da über 90 % der niedermolekularen Wirkstoffe kristallin sind, braucht man eine durchgängige Kristallprozesskette von der Kristallisation bis zum trockenen Partikel. Viele hochwertige Wirkstoffe werden nur in 250–1000 kg pro Jahr gebraucht, das entspricht Suspensionsströmen unter 100 mL/min. Dafür gibt es kontinuierliche Kristallisatoren, aber kaum kontinuierliche Isolierung. Der CVSF schließt diese Lücke, indem er Filtration, Waschen und Trocknen in einem kompakten modularen Apparat kontinuierlich verbindet.",
+    "followups": [
+      "Welche Nachteile kann kontinuierliche Herstellung haben?",
+      "Was regelt ICH Q13?"
+    ],
+    "explanation": "Kernargument der Einleitung: Die Isolierung ist der Engpass der CPC.",
+    "source": "Dissertation Meier (2026), Kap. 1.1",
+    "review": "draft"
+  },
+  {
+    "id": "N01-002",
+    "module": "N",
+    "concept": "cvsf-motivation",
+    "type": "mc",
+    "section_ref": "n01",
+    "difficulty": 1,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Welche Jahreskapazität nennt die Dissertation als typisch für die kleinskalige Wirkstoffproduktion, die der CVSF abdecken soll?",
+    "options": [
+      {
+        "id": "a",
+        "text": "250–1000 kg pro Jahr",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "10–50 t pro Jahr",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "1–10 kg pro Jahr",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "über 100 t pro Jahr",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "250–1000 kg/a, entsprechend Suspensionsströmen < 100 mL/min.",
+    "source": "Dissertation Meier (2026), Kap. 1.1",
+    "review": "draft"
+  },
+  {
+    "id": "N02-001",
+    "module": "N",
+    "concept": "isolierung-technologien",
+    "type": "match",
+    "section_ref": "n02",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Ordne jeder Technologie zur kontinuierlichen Partikelisolierung ihr Merkmal zu.",
+    "pairs": [
+      {
+        "left": "CFC",
+        "right": "Karussell mit fünf Kammern, semi-kontinuierlich, feste Taktzeit"
+      },
+      {
+        "left": "QCFBC",
+        "right": "Behälter auf Filterband, Kühlkristallisation integriert"
+      },
+      {
+        "left": "CRPF",
+        "right": "rotierende Filterplatte, Waschverhältnis 0,22, keine Trocknung"
+      },
+      {
+        "left": "CHBF",
+        "right": "Filterband mit Vakuumzonen und Waschdüsen"
+      },
+      {
+        "left": "CVSF",
+        "right": "Schnecke fördert Kuchen durch Module für Filtration, Waschen, Trocknen"
+      }
+    ],
+    "explanation": "Semi-kontinuierlich sind CFC und QCFBC, voll kontinuierlich CRPF, CHBF und CVSF.",
+    "source": "Dissertation Meier (2026), Kap. 1.2",
+    "review": "draft"
+  },
+  {
+    "id": "N02-002",
+    "module": "N",
+    "concept": "isolierung-technologien",
+    "type": "oral",
+    "section_ref": "n02",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Vergleichen Sie den CVSF mit anderen kontinuierlichen Isolierapparaten im kleinen Maßstab. Wo liegen Vor- und Nachteile?",
+    "key_points": [
+      "CFC und QCFBC nur semi-kontinuierlich (batchweise Kammern/Behälter)",
+      "CRPF sehr effizientes Waschen (WR 0,22), aber keine Trocknung",
+      "CHBF: Verblocken durch Fällung, Waschen und Trocknen nicht optimiert",
+      "CVSF voll kontinuierlich, modular, schonender Transport, Trocknung integrierbar",
+      "CVSF-Schwächen: Waschmittelbedarf anfangs hoch (WR ≈ 20), Kopplung α–τ, feine Partikel"
+    ],
+    "model_answer": "Das Continuous Filter Carousel und der Quasi-Continuous Filter Belt Crystallizer arbeiten in Kammern beziehungsweise Behältern batchweise, also nur semi-kontinuierlich. Der Continuous Rotary Plate Filter wäscht sehr effizient bei einem Waschverhältnis von 0,22, hat aber keine Trocknung. Der Continuous Horizontal Belt Filter wurde an Kristallisatoren gekoppelt, kämpft aber mit Verblocken durch Fällung und ist im Waschen und Trocknen nicht optimiert. Der CVSF ist voll kontinuierlich, modular, fördert schonend und kann ein Trocknungsmodul aufnehmen. Seine Schwächen zu Beginn der Arbeit waren der hohe Waschmittelbedarf, die Kopplung von Füllgrad und Verweilzeit und die offene Frage feiner Partikel.",
+    "followups": [
+      "Warum wäscht der CRPF mit so wenig Waschmittel?",
+      "Was bedeutet Rückverfolgbarkeit für einen Isolierapparat?"
+    ],
+    "explanation": "Die Technologielandschaft ist eine typische Einstiegsfrage.",
+    "source": "Dissertation Meier (2026), Kap. 1.2",
+    "review": "draft"
+  },
+  {
+    "id": "N03-001",
+    "module": "N",
+    "concept": "cvsf-cqa",
+    "type": "mc",
+    "section_ref": "n03",
+    "difficulty": 1,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Welche Qualitätsziele (CQAs) muss die Partikelisolierung im CVSF erfüllen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Verunreinigung < 5 ppm",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Restfeuchte < 1 %",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Erhalt der PSD",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Rückverfolgbarkeit der Feststoffphase (Pfropfenströmung)",
+        "correct": true
+      },
+      {
+        "id": "e",
+        "text": "Kuchendicke < 1 mm",
+        "correct": false
+      },
+      {
+        "id": "f",
+        "text": "Restfeuchte < 10 %",
+        "correct": false
+      }
+    ],
+    "multi": true,
+    "explanation": "Reinheit, Restfeuchte, PSD-Erhalt und Rückverfolgbarkeit (N_ax > 25).",
+    "source": "Dissertation Meier (2026), Kap. 1.4",
+    "review": "draft"
+  },
+  {
+    "id": "N03-002",
+    "module": "N",
+    "concept": "cvsf-cqa",
+    "type": "numeric",
+    "section_ref": "n03",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Die Feedsuspension enthält etwa 15 000 ppm Brillantblau bezogen auf den Feststoff. Ziel sind ≤ 5 ppm. Welches Massenbeladungsverhältnis $X^*_{BB}$ in Prozent entspricht das?",
+    "answer": 0.033,
+    "tolerance_rel": 0.15,
+    "unit": "%",
+    "solution_steps": [
+      "X* = 5 / 15 000 = 3,3·10⁻⁴",
+      "= 0,033 %, also das Kriterium X*_crit ≈ 0,03 %"
+    ],
+    "explanation": "Das Kriterium X*_BB,crit = 0,03 % entspricht etwa 5 ppm Restbeladung.",
+    "source": "Dissertation Meier (2026), Kap. 4.1",
+    "review": "draft"
+  },
+  {
+    "id": "N03-003",
+    "module": "N",
+    "concept": "cvsf-aufbau",
+    "type": "oral",
+    "section_ref": "n03",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Beschreiben Sie Aufbau und Funktionsweise des CVSF.",
+    "key_points": [
+      "Rohrmodule je 14 cm: Filtration, Waschen 1, Waschen 2, optional Trocknen",
+      "PTFE-Schnecke (d_o 25 mm) fördert den Kuchen axial, Filtermedium unten unter Vakuum",
+      "Vorwärmer +3 K gegen Restübersättigung und Verblocken",
+      "Waschflüssigkeit 1 Ethanol/Wasser 4:1, Waschflüssigkeit 2 absolutes Ethanol",
+      "Modellsystem L-Alanin/Wasser, Brillantblau als künstliche Verunreinigung"
+    ],
+    "model_answer": "Der CVSF besteht aus 14 cm langen Rohrmodulen, in denen eine PTFE-Schnecke mit 25 mm Außendurchmesser rotiert. Unten liegt eine Glasfritte als Filtermedium, an die Vakuum angelegt wird. Im Filtrationsmodul läuft die Mutterlauge ab, der Kuchen wird von der Schnecke weitergeschoben. In zwei Waschmodulen wird erst mit Ethanol/Wasser 4:1 die Mutterlauge verdrängt, dann mit reinem Ethanol das Wasser. Ein Trocknungsmodul kann angehängt werden. Vor dem Filter erwärmt ein Vorwärmer die Suspension um 3 K, damit die Restübersättigung aus der Kristallisation nicht auf dem Filtermedium auskristallisiert. Untersucht wurde mit L-Alanin/Wasser; Brillantblau in der Mutterlauge dient als künstliche Verunreinigung.",
+    "followups": [
+      "Warum ein Vorwärmer?",
+      "Warum L-Alanin als Modellsystem?"
+    ],
+    "explanation": "Standardfrage zum Einstieg in die eigene Arbeit.",
+    "source": "Dissertation Meier (2026), Kap. 2.1",
+    "review": "draft"
+  },
+  {
+    "id": "N03-004",
+    "module": "N",
+    "concept": "cvsf-aufbau",
+    "type": "mc",
+    "section_ref": "n03",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Wozu dient der Vorwärmer zwischen Kristallisator und CVSF?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Er hebt die Suspension leicht ins Untersättigte, damit Restübersättigung nicht auf dem Filtermedium auskristallisiert",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Er senkt die Viskosität, damit die Filtration schneller wird",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Er trocknet die Partikel vor",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Er löst Agglomerate auf",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Kontinuierliche Kristallisatoren erreichen am Austritt meist kein Gleichgewicht; die Restübersättigung würde das Filtermedium verblocken.",
+    "source": "Dissertation Meier (2026), Kap. 1.3",
+    "review": "draft"
+  },
+  {
+    "id": "N04-001",
+    "module": "N",
+    "concept": "fuellgrad-verweilzeit",
+    "type": "cloze_formula",
+    "section_ref": "n04",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Vervollständige Füllgrad und hydrodynamische Verweilzeit im CVSF.",
+    "template": "\\alpha = \\frac{Q_{FC}}{ {{1}} \\cdot V_{coil}} \\qquad \\tau = \\frac{L_{screw}}{ {{2}} \\cdot n_{screw}}",
+    "gaps": {
+      "1": "n_{screw}",
+      "2": "P"
+    },
+    "distractors": [
+      "d_i",
+      "Q_{susp}",
+      "\\varepsilon",
+      "w_{blade}"
+    ],
+    "explanation": "Beide hängen an n_screw; P wirkt direkt auf τ, d_i über V_coil auf α.",
+    "source": "Dissertation Meier (2026), Gl. (1.1), (2.7)",
+    "review": "draft"
+  },
+  {
+    "id": "N04-002",
+    "module": "N",
+    "concept": "fuellgrad-verweilzeit",
+    "type": "oral",
+    "section_ref": "n04",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Erklären Sie die Kopplung von Füllgrad und Verweilzeit im CVSF und wie Ihre Arbeit sie auflöst.",
+    "key_points": [
+      "α = Q_FC / (n · V_coil), τ = L / (P · n): beide über n gekoppelt",
+      "Q_susp und w_solid gibt der Kristallisator vor",
+      "Hoher Füllgrad verlangt kleine Drehzahl, also lange Verweilzeit",
+      "Schneckendesign (d_i, P, N_flight) ändert V_coil und τ getrennt",
+      "Ziel α = 50 %, τ über P und n einstellbar (16–32 min gezeigt)"
+    ],
+    "model_answer": "Der Füllgrad ist das Verhältnis von Kuchenvolumen zu Windungsvolumen, also Kuchenvolumenstrom durch Drehzahl mal Windungsvolumen. Die Verweilzeit ist Schneckenlänge durch Steigung mal Drehzahl. Da Suspensionsstrom und Feststoffanteil vom Kristallisator kommen, legt bei fester Schnecke die Drehzahl beide Größen fest: Ein hoher Füllgrad erzwingt eine kleine Drehzahl und damit eine lange Verweilzeit. Im gekoppelten Prozess mit dem Slug-Flow-Kristallisator ergab sich so nur ein Füllgrad von 5 % bei 32 min. Über Wellendurchmesser, Steigung und Gangzahl lassen sich Windungsvolumen und Verweilzeit getrennt einstellen: Mit einem kleineren Windungsvolumen läuft die Schnecke schneller und hält trotzdem 50 % Füllgrad. So wurden bei 50 % Verweilzeiten zwischen 16 und 32 min realisiert.",
+    "followups": [
+      "Warum gerade 50 % Füllgrad?",
+      "Was passiert unter 30 % Füllgrad?"
+    ],
+    "explanation": "Das ist der rote Faden der Dissertation.",
+    "source": "Dissertation Meier (2026), Kap. 1.3, 2",
+    "review": "draft"
+  },
+  {
+    "id": "N04-003",
+    "module": "N",
+    "concept": "fuellgrad-verweilzeit",
+    "type": "numeric",
+    "section_ref": "n04",
+    "difficulty": 1,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Etablierte Schnecke: $L_{screw} = 380$ mm, $P = 12$ mm, $n = 1$ rpm. Wie groß ist die hydrodynamische Verweilzeit τ in min?",
+    "answer": 31.7,
+    "tolerance_rel": 0.05,
+    "unit": "min",
+    "solution_steps": [
+      "τ = L / (P · n) = 380 / (12 · 1)",
+      "≈ 31,7 min, in der Arbeit gerundet 32 min"
+    ],
+    "explanation": "Gemessen wurden wegen Rückgleiten etwa 41,5 min.",
+    "source": "Dissertation Meier (2026), Gl. (2.7), Tab. 2.1",
+    "review": "draft"
+  },
+  {
+    "id": "N04-004",
+    "module": "N",
+    "concept": "fuellgrad-verweilzeit",
+    "type": "numeric",
+    "section_ref": "n04",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Windungsvolumen der etablierten Schnecke ($d_o = 25$ mm, $d_i = 16$ mm, $P = 12$ mm, ein Gang, $w_{blade} = 1$ mm). Flügelfläche $A = 0{,}25\\,d\\,(P + \\sqrt{\\pi^2 d^2 + P^2})$. Wie groß ist $V_{coil}$ in cm³?",
+    "answer": 3.16,
+    "tolerance_rel": 0.04,
+    "unit": "cm³",
+    "solution_steps": [
+      "Ringraum: π/4 · (25² − 16²) · 12 = 3478 mm³",
+      "A_o = 0,25·25·(12 + 79,4) = 571,6 mm², A_i = 0,25·16·(12 + 51,7) = 254,7 mm²",
+      "V_flight = 1 · (571,6 − 254,7) = 316,9 mm³",
+      "V_coil = 3478 − 317 ≈ 3161 mm³ ≈ 3,16 cm³"
+    ],
+    "explanation": "Die Designs (b) und (c) aus Paper II haben mit ≈ 1,58 cm³ etwa das halbe Windungsvolumen und laufen deshalb mit 2 rpm bei gleichem Füllgrad.",
+    "source": "Dissertation Meier (2026), Gl. (2.3)–(2.6)",
+    "review": "draft"
+  },
+  {
+    "id": "N04-005",
+    "module": "N",
+    "concept": "fuellgrad-verweilzeit",
+    "type": "numeric",
+    "section_ref": "n04",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Kuchenvolumenstrom $Q_{FC} = 1{,}6$ cm³/min, $V_{coil} = 1{,}58$ cm³. Welche Drehzahl in rpm ergibt einen Füllgrad von 50 %?",
+    "answer": 2.0,
+    "tolerance_rel": 0.05,
+    "unit": "rpm",
+    "solution_steps": [
+      "α = Q_FC / (n · V_coil) → n = Q_FC / (α · V_coil)",
+      "n = 1,6 / (0,5 · 1,58) ≈ 2,0 rpm"
+    ],
+    "explanation": "Das entspricht Design (b) und (c) in Paper II: halbes Windungsvolumen, doppelte Drehzahl.",
+    "source": "Dissertation Meier (2026), Gl. (1.1)",
+    "review": "draft"
+  },
+  {
+    "id": "N04-006",
+    "module": "N",
+    "concept": "fuellgrad-fenster",
+    "type": "mc",
+    "section_ref": "n04",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Warum arbeitet der CVSF bei einem Füllgrad von etwa 50 % und nicht bei 10 % oder 90 %?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Unter etwa 30 % wird der Austrag ungleichmäßig und die Luft strömt über den Kuchen hinweg statt hindurch",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Über etwa 70 % drohen Kompression, Agglomeration oder Bruch",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Bei 50 % ist die Filtrationsrate nach Ruth maximal",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "50 % ist durch das Patent vorgeschrieben",
+        "correct": false
+      }
+    ],
+    "multi": true,
+    "explanation": "Betriebsfenster 30–70 % aus Steenwegs Vorarbeiten, Ziel 50 %.",
+    "source": "Dissertation Meier (2026), Kap. 1.3",
+    "review": "draft"
+  },
+  {
+    "id": "N04-007",
+    "module": "N",
+    "concept": "fuellgrad-fenster",
+    "type": "oral",
+    "section_ref": "n04",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Warum senkt ein höherer Füllgrad die Restfeuchte?",
+    "key_points": [
+      "Bei niedrigem Füllgrad strömt die angesaugte Luft durch den Hohlraum über dem Kuchen",
+      "Bei hohem Füllgrad wird sie durch das Porensystem gezwungen",
+      "Konvektive Vortrocknung und Entfeuchtung durch Gasdurchströmung",
+      "Steenweg: einstufig 15 → 5 % Restfeuchte bei α 20 → 62 %"
+    ],
+    "model_answer": "Das Vakuum saugt Umgebungsluft durch den Apparat. Ist die Windung nur wenig gefüllt, nimmt die Luft den Weg des geringsten Widerstands über den Kuchen hinweg. Ist sie gut gefüllt, muss die Luft durch die Poren des Kuchens und entfeuchtet ihn konvektiv. Steenweg fand bei konstanter Drehzahl eine Senkung der Restfeuchte nach einstufiger Wäsche von etwa 15 auf 5 %, als der Füllgrad von 20 auf 62 % stieg.",
+    "explanation": "Verbindet Teil F (Gasdurchsatz) mit der eigenen Arbeit.",
+    "source": "Dissertation Meier (2026), Kap. 1.3",
+    "review": "draft"
+  },
+  {
+    "id": "N05-001",
+    "module": "N",
+    "concept": "cvsf-rtd",
+    "type": "order",
+    "section_ref": "n05",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Bringe die Bestimmung der Rückverfolgbarkeit im CVSF in die richtige Reihenfolge.",
+    "steps": [
+      "PVC-Tracer (0,55 g, gleiche Siebfraktion) als Impuls am Einlass zugeben",
+      "Austrag über 3τ in 20 Intervallen auffangen",
+      "L-Alanin mit Wasser weglösen, PVC trocknen und wiegen",
+      "F(t) und E(t) aus den Tracermassen berechnen",
+      "τ_m und σ² als Momente bestimmen",
+      "N_ax implizit aus σ²/τ_m² lösen und mit 25 vergleichen"
+    ],
+    "explanation": "Impulsmethode, Momente, Dispersionsmodell mit geschlossen-geschlossenen Randbedingungen.",
+    "source": "Dissertation Meier (2026), Kap. 2.1.3.2",
+    "review": "draft"
+  },
+  {
+    "id": "N05-002",
+    "module": "N",
+    "concept": "cvsf-rtd",
+    "type": "numeric",
+    "section_ref": "n05",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Aus einer Tracermessung folgt $\\sigma^2/\\tau_m^2 = 0{,}05$. Bestimme $N_{ax}$ aus $\\sigma^2/\\tau_m^2 = 2/N_{ax} - 2/N_{ax}^2 (1 - e^{-N_{ax}})$. Ist die Rückverfolgbarkeit gegeben?",
+    "answer": 39.0,
+    "tolerance_rel": 0.05,
+    "unit": "–",
+    "solution_steps": [
+      "Startwert 2/0,05 = 40",
+      "Korrektur: 2/40 − 2/1600 = 0,04875 < 0,05 → N etwas kleiner",
+      "Bisektion ergibt N_ax ≈ 39",
+      "39 > 25 → Pfropfenströmung, rückverfolgbar"
+    ],
+    "explanation": "Für kleine Varianzen ist N_ax ≈ 2/σθ², die exakte Lösung liegt leicht darunter.",
+    "source": "Dissertation Meier (2026), Gl. (2.26)",
+    "review": "draft"
+  },
+  {
+    "id": "N05-003",
+    "module": "N",
+    "concept": "cvsf-rtd",
+    "type": "oral",
+    "section_ref": "n05",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Wie haben Sie die Rückverfolgbarkeit der Feststoffphase im CVSF nachgewiesen, und warum ist sie wichtig?",
+    "key_points": [
+      "Impulsmethode mit PVC-Tracer gleicher Größe und Dichte, wasserunlöslich",
+      "F(t), E(t), τ_m, σ² aus gravimetrischer Auswertung",
+      "Dispersionsmodell, geschlossen-geschlossen, N_ax implizit aus Varianz",
+      "Kriterium N_ax > 25 für Schneckenförderer",
+      "Wichtig für Chargendefinition und gezieltes Ausschleusen fehlerhaften Materials"
+    ],
+    "model_answer": "Ich habe PVC-Partikel derselben Siebfraktion und gleicher Feststoffdichte als Tracer verwendet, die sich in Wasser nicht lösen. 0,55 g wurden als Impuls zugegeben, das passt in eine Windung. Am Austrag habe ich über drei hydrodynamische Verweilzeiten in 20 Intervallen gesammelt, das L-Alanin weggelöst und das PVC gewogen. Daraus folgen die Summenkurve F(t), die Dichte E(t) und als Momente mittlere Verweilzeit und Varianz. Mit dem Dispersionsmodell und geschlossenen Randbedingungen löse ich die implizite Gleichung nach der axialen Dispersionszahl. Liegt sie über 25, verhält sich der Feststoff wie in einer Pfropfenströmung. Das ist für eine kontinuierliche Pharmaproduktion wichtig, weil man nur so weiß, welches Material wann austritt, und fehlerhaftes Material gezielt ausschleusen kann.",
+    "followups": [
+      "Warum geschlossen-geschlossene Randbedingungen?",
+      "Warum ist die mittlere Verweilzeit länger als die hydrodynamische?"
+    ],
+    "explanation": "Brücke zwischen Teil M und der eigenen Arbeit.",
+    "source": "Dissertation Meier (2026), Kap. 2.1.3.2, 2.2.3",
+    "review": "draft"
+  },
+  {
+    "id": "N05-004",
+    "module": "N",
+    "concept": "rueckgleiten",
+    "type": "mc",
+    "section_ref": "n05",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Die gemessene mittlere Verweilzeit liegt je nach Schnecke 20–60 % über der hydrodynamischen. Was ist die Ursache, und was ist für die Auslegung entscheidend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rückgleiten der Partikel auf der Schneckenflanke; entscheidend ist, dass es reproduzierbar ist",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Rückvermischung durch Waschflüssigkeit; entscheidend ist ein Δτ unter 10 %",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Messfehler der Waage; Δτ ist ohne Bedeutung",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Verstopfung der Fritte; entscheidend ist der Druckverlust",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Große Steigung → flache Flanke → mehr Rückgleiten. Konsistentes Rückgleiten lässt N_ax trotzdem hoch.",
+    "source": "Dissertation Meier (2026), Kap. 2.2.3, 3.2.1",
+    "review": "draft"
+  },
+  {
+    "id": "N06-001",
+    "module": "N",
+    "concept": "steenweg-ausgangspunkt",
+    "type": "oral",
+    "section_ref": "n06",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Was war der Stand des CVSF zu Beginn Ihrer Arbeit, und welche Probleme haben Sie übernommen?",
+    "key_points": [
+      "Steenweg: Filtration, ein- und zweistufige Wäsche charakterisiert, Füllgrad als Schlüsselgröße",
+      "Zweistufige Wäsche: PSD erhalten, Restfeuchte ≈ 1 %; einstufig +27 % Agglomeration",
+      "Trocknungsmodul für Quader und Nadeln nötig",
+      "Kopplung an SFC und in Paper I: nur 5–13 % Füllgrad, Restfeuchte bis 3 %",
+      "Kernproblem: α und τ über die Drehzahl gekoppelt, Waschverhältnis ≈ 20 zu hoch"
+    ],
+    "model_answer": "Steenweg hatte Filtration und Waschen mit groben L-Alanin-Partikeln charakterisiert und den Füllgrad als Schlüsselgröße für Rückverfolgbarkeit und Restfeuchte erkannt. Zweistufige Wäsche erhielt die PSD und erreichte etwa 1 % Restfeuchte, einstufige Wäsche erhöhte die Agglomeration um 27 %. Für Quader und Nadeln war ein Trocknungsmodul nötig. Bei der Kopplung an einen Slug-Flow-Kristallisator und in Paper I mit kontinuierlicher Keimbildung zeigte sich die Grenze: Für eine sinnvolle Verweilzeit ließen sich nur Füllgrade von 5 bis 13 % einstellen, die Restfeuchte lag bis 3 %. Zudem wurde mit Waschverhältnissen um 20 gearbeitet. Daraus folgten die Ziele: Füllgrad und Verweilzeit entkoppeln, feine Partikel verarbeiten, Waschmittel sparen.",
+    "followups": [
+      "Warum agglomeriert L-Alanin nach einstufiger Wäsche?"
+    ],
+    "explanation": "Ausgangspunkt und Motivation der Kapitel 2–5.",
+    "source": "Dissertation Meier (2026), Kap. 1.3",
+    "review": "draft"
+  },
+  {
+    "id": "N06-002",
+    "module": "N",
+    "concept": "zweistufige-waesche",
+    "type": "mc",
+    "section_ref": "n06",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Warum agglomerierte L-Alanin bei einstufiger Wäsche mit Ethanol/Wasser (4:1) deutlich, bei zweistufiger Wäsche mit anschließendem absolutem Ethanol aber nicht?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In Ethanol/Wasser ist L-Alanin noch merklich löslich (2,83 g/kg); beim Entfeuchten bildet das Gelöste Feststoffbrücken. In Ethanol ist es kaum löslich (0,18 g/kg)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Ethanol/Wasser ist viskoser und verklebt die Partikel mechanisch",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Absolutes Ethanol löst die Agglomerate wieder auf",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Die zweite Waschstufe zerkleinert die Agglomerate durch Düsenstrahlen",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Die zweite Stufe verdrängt das lösende Porenwasser durch ein kaum lösendes, flüchtiges Ethanol.",
+    "source": "Dissertation Meier (2026), Kap. 1.3",
+    "review": "draft"
+  },
+  {
+    "id": "N06-003",
+    "module": "N",
+    "concept": "paper1-cpc",
+    "type": "mc",
+    "section_ref": "n06",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Was ersetzte Paper I im kontinuierlichen Prozess, und welches Problem blieb im CVSF?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Impfkristalle wurden durch In-situ-Antisolvens-Keimbildung im 3D-gedruckten T-Mischer ersetzt; im CVSF blieb der Füllgrad bei 5 % und die Restfeuchte bei etwa 3 %",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Der Slug-Flow-Kristallisator wurde durch einen MSMPR ersetzt; im CVSF verblockte das Filtermedium",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Die Vakuumpumpe wurde durch Überdruck ersetzt; die PSD ging verloren",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Wasser wurde durch Ethanol als Lösungsmittel ersetzt; die Reinheit wurde verfehlt",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Erste durchgängige CPC bis zum rieselfähigen Partikel, aber mit nicht optimalem Füllgrad.",
+    "source": "Paper I, Kufner, Meier, Wohlgemuth, Crystals 13 (2023) 1675; Dissertation Meier (2026), Kap. 1.3",
+    "review": "draft"
+  },
+  {
+    "id": "N07-001",
+    "module": "N",
+    "concept": "schneckendesign-coarse",
+    "type": "match",
+    "section_ref": "n07",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Ordne den Schneckendesigns aus Paper II (α = 50 %, grobe Partikel) ihre hydrodynamische Verweilzeit zu.",
+    "pairs": [
+      {
+        "left": "(a) $d_i$ 16, P 12, 1 rpm",
+        "right": "32 min"
+      },
+      {
+        "left": "(b) $d_i$ 21, P 12, 2 rpm",
+        "right": "16 min"
+      },
+      {
+        "left": "(c) $d_i$ 16, P 6,5, 2 rpm",
+        "right": "29 min"
+      },
+      {
+        "left": "(d) $d_i$ 21, P 23, 1 rpm",
+        "right": "17 min"
+      }
+    ],
+    "explanation": "τ = 380 mm / (P · n).",
+    "source": "Dissertation Meier (2026), Tab. 2.1",
+    "review": "draft"
+  },
+  {
+    "id": "N07-002",
+    "module": "N",
+    "concept": "schneckendesign-coarse",
+    "type": "oral",
+    "section_ref": "n07",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Welche Ergebnisse brachte die Variation des Schneckendesigns für grobe Partikel (Paper II)?",
+    "key_points": [
+      "Bei α = 50 % τ zwischen 16 und 32 min einstellbar",
+      "PSD erhalten, Agglomerationsgrad etwa 10 % niedriger (Deagglomeration)",
+      "> 99,97 % Brillantblau entfernt (< 5 ppm), Design (d) < 1 ppm",
+      "Restfeuchte < 1 % nach FWW für alle Designs",
+      "N_ax > 25 für alle; Rückgleiten am stärksten bei großer Steigung"
+    ],
+    "model_answer": "Mit vier Schneckendesigns ließ sich bei konstant 50 % Füllgrad die Verweilzeit zwischen 16 und 32 min variieren. Die PSD blieb erhalten, der Agglomerationsgrad sank sogar um etwa 10 %, vermutlich durch Deagglomeration beim Waschen. Über 99,97 % des Brillantblaus wurden entfernt, also unter 5 ppm. Das Design mit größerem Wellendurchmesser und größerer Steigung kam unter 1 ppm, weil der dünnere Kuchen und die veränderte Luftströmung schon bei der Filtration mehr Mutterlauge entfernen. Die Restfeuchte lag nach zweistufiger Wäsche für alle Designs unter 1 %, und alle zeigten Pfropfenströmung mit N_ax über 25. Die gemessenen Verweilzeiten lagen 20 bis 60 % über den berechneten, am stärksten bei großer Steigung wegen Rückgleitens.",
+    "followups": [
+      "Warum ist ein dünnerer Kuchen günstiger?",
+      "Wie würden Sie das Rückgleiten verringern?"
+    ],
+    "explanation": "Kapitel 2 der Dissertation.",
+    "source": "Paper II, Meier et al., Powder Technol. 469 (2026) 121808; Dissertation Meier (2026), Kap. 2",
+    "review": "draft"
+  },
+  {
+    "id": "N07-003",
+    "module": "N",
+    "concept": "schneckendesign-coarse",
+    "type": "mc",
+    "section_ref": "n07",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Warum erreichte das Design mit größerem Wellendurchmesser und größerer Steigung (d) die höchste Reinheit (< 1 ppm)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Dünnerer Kuchen und andere Luftströmung senken den Kuchenwiderstand, so geht schon bei der Filtration mehr Mutterlauge ab",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Die längere hydrodynamische Verweilzeit von 32 min",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Mehr Schneckenblätter wirken als Waschdüsen",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Höhere Drehzahl mischt den Kuchen besser",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Kuchenwiderstand ∝ Kuchendicke (Teil E); weniger Mutterlauge nach F bedeutet weniger Verunreinigung zu verdrängen.",
+    "source": "Dissertation Meier (2026), Kap. 2.3",
+    "review": "draft"
+  },
+  {
+    "id": "N08-001",
+    "module": "N",
+    "concept": "feine-partikel",
+    "type": "oral",
+    "section_ref": "n08",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Was ändert sich, wenn der CVSF moderat feine Partikel (160–355 µm) statt grober verarbeitet (Paper III)?",
+    "key_points": [
+      "Stärkeres Rückgleiten, unruhiger Transport bei großer Steigung",
+      "Zweiter Gang stabilisiert den Transport und sichert die Rückverfolgbarkeit",
+      "Reinheit bei WR 22,7 erreicht, Restfeuchte < 1 % nicht (geringere Filtrierbarkeit) → Trocknungsmodul",
+      "Schneckenblätter als Luftwiderstand beeinflussen Filtration und Entfeuchtung",
+      "Kurze Verweilzeit zwischen den Waschstufen nötig für PSD-Erhalt"
+    ],
+    "model_answer": "Feinere Partikel rutschen auf der flachen Flanke einer großen Steigung stärker zurück, der Transport wird unruhig. Ein zweiter Gang stabilisiert ihn und sichert die Rückverfolgbarkeit, ohne die kurze Verweilzeit aufzugeben. Die Reinheit wurde bei Waschverhältnis 22,7 erreicht, die Restfeuchte unter 1 % wegen der geringeren Filtrierbarkeit mit keinem Design, deshalb braucht es ein Trocknungsmodul. Die Schneckenblätter wirken vermutlich als Luftwiderstand: Weniger Blätter je Modullänge zwingen die Luft effizienter durch den Kuchen. Für den PSD-Erhalt ist die Zeit zwischen den Waschstufen entscheidend, weil sich feine Partikel mit großer spezifischer Oberfläche im wasserreichen Porenwasser anlösen.",
+    "followups": [
+      "Wie haben Sie gezeigt, dass die Zeit zwischen den Waschstufen entscheidend ist?",
+      "Was erwarten Sie für Partikel unter 100 µm?"
+    ],
+    "explanation": "Kapitel 3 der Dissertation.",
+    "source": "Paper III, Meier et al., Powder Technol. 485 (2026) 123022; Dissertation Meier (2026), Kap. 3",
+    "review": "draft"
+  },
+  {
+    "id": "N08-002",
+    "module": "N",
+    "concept": "anloesung-zwischen-waeschen",
+    "type": "oral",
+    "section_ref": "n08",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Warum muss die Verweilzeit zwischen erster und zweiter Waschstufe möglichst kurz sein? Gilt das auch für typische APIs?",
+    "key_points": [
+      "Nach Wäsche 1 verdunstet Ethanol bevorzugt, Wasseranteil im Porenwasser steigt",
+      "L-Alanin löst sich an (feine Partikel stärker, größere spezifische Oberfläche)",
+      "Ethanol der zweiten Stufe übersättigt → Rekristallisation, Agglomeration",
+      "Nachweis: integriertes Waschmodul F(WW)D erhält PSD selbst mit etablierter Schnecke",
+      "Bei schlecht wasserlöslichen APIs aus organischem Lösungsmittel ist Wasser Antisolvens → Effekt kehrt sich um"
+    ],
+    "model_answer": "Nach der ersten Wäsche steht Ethanol/Wasser im Porenraum. Auf dem Weg zur zweiten Stufe verdunstet bevorzugt das flüchtige Ethanol, der Wasseranteil steigt und L-Alanin löst sich an, bei feinen Partikeln wegen der größeren Oberfläche stärker. Das Ethanol der zweiten Stufe wirkt dann als Antisolvens, das Gelöste fällt aus und bildet Brücken zwischen Partikeln. Je kürzer die Zeit zwischen den Stufen, desto weniger Anlösung. Im integrierten Waschmodul folgen beide Stufen direkt aufeinander, und selbst mit der etablierten Schnecke blieb die PSD erhalten. Für die meisten APIs, die schlecht wasserlöslich sind und aus organischen Lösungsmitteln kristallisieren, wäre Wasser das Antisolvens und bliebe bevorzugt im Kuchen. Dann ist die Anlösung gering, die zweite Wäsche bleibt aber als Lösungsmittelaustausch nötig.",
+    "followups": [
+      "Welche Anforderungen stellen Sie dann an die zweite Waschflüssigkeit?"
+    ],
+    "explanation": "Mechanistisches Kernstück, das in der Prüfung gut hinterfragt werden kann.",
+    "source": "Dissertation Meier (2026), Kap. 3.3, 4.1.2, 6",
+    "review": "draft"
+  },
+  {
+    "id": "N08-003",
+    "module": "N",
+    "concept": "feine-partikel",
+    "type": "mc",
+    "section_ref": "n08",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Welche Wirkung hatte der zweite Gang auf der Schnecke bei feinen Partikeln?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Weniger Rückgleiten und stabiler Transport bei gleicher großer Steigung",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Doppelte Verweilzeit",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Bessere Entfeuchtung durch geringeren Luftwiderstand",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Halbierter Füllgrad",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Δτ sank von ≈ 60 % auf ≈ 50 %; der zusätzliche Gang wirkt aber auch als Luftwiderstand.",
+    "source": "Dissertation Meier (2026), Kap. 3.2.1",
+    "review": "draft"
+  },
+  {
+    "id": "N09-001",
+    "module": "N",
+    "concept": "waschverhaeltnis-cvsf",
+    "type": "cloze_formula",
+    "section_ref": "n09",
+    "difficulty": 1,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Vervollständige das Waschverhältnis für den kontinuierlichen Betrieb.",
+    "template": "WR = \\frac{V_{WL}}{V_{pore}} = \\frac{ {{1}} }{Q_{pore}} \\qquad Q_{pore} = {{2}} \\cdot Q_{FC}",
+    "gaps": {
+      "1": "Q_{WL}",
+      "2": "\\varepsilon"
+    },
+    "distractors": [
+      "Q_{susp}",
+      "(1-\\varepsilon)",
+      "Q_{FC}",
+      "\\rho_{s}"
+    ],
+    "explanation": "Volumenströme statt Volumina; der Porenvolumenstrom folgt aus Kuchenstrom und Porosität.",
+    "source": "Dissertation Meier (2026), Gl. (3.1)",
+    "review": "draft"
+  },
+  {
+    "id": "N09-002",
+    "module": "N",
+    "concept": "waschverhaeltnis-cvsf",
+    "type": "numeric",
+    "section_ref": "n09",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Feine Partikel: Porenvolumenstrom $Q_{pore} = 0{,}66$ mL/min, Waschflüssigkeit 15 mL/min je Stufe. Wie groß ist das Waschverhältnis?",
+    "answer": 22.7,
+    "tolerance_rel": 0.03,
+    "unit": "–",
+    "solution_steps": [
+      "WR = Q_WL / Q_pore = 15 / 0,66",
+      "≈ 22,7"
+    ],
+    "explanation": "Das ist das Waschverhältnis der Kapitel 2 und 3, deutlich über industriellen Werten (1,5–4).",
+    "source": "Dissertation Meier (2026), Kap. 3.1",
+    "review": "draft"
+  },
+  {
+    "id": "N09-003",
+    "module": "N",
+    "concept": "waschoptimierung",
+    "type": "oral",
+    "section_ref": "n09",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Wie haben Sie den Waschmittelverbrauch im CVSF um 80 % gesenkt?",
+    "key_points": [
+      "Waschkurven der ersten Stufe für vier Dosiereinheiten (zwei Hohlkegeldüsen, zwei Kapillaren)",
+      "WR schrittweise senken, 1,5 τ_m warten; WR_crit bei X* = 0,03 %",
+      "Kapillare mit rundem Auslass: sanfte Aufgabe, keine Resuspension, WR_crit,1 = 4,1 statt ≈ 20",
+      "Zweite Stufe: Minimum der Restfeuchte bei WR_2 = 4,1, dort auch kleinster Agglomerationsgrad",
+      "Ethanol 20 → 4 L/kg, Wasser 2,5 → 0,5 L/kg; alle CQAs ohne Trocknungsmodul"
+    ],
+    "model_answer": "Für die erste Waschstufe habe ich Waschkurven aufgenommen: Bei schrittweise sinkendem Waschverhältnis wurde nach jeweils 1,5 mittleren Verweilzeiten die Restbeladung mit Brillantblau gemessen. Das kritische Waschverhältnis ist der Schnittpunkt mit dem Ziel 0,03 %. Von vier Dosiereinheiten waschen Kapillaren deutlich effizienter als Hohlkegeldüsen, weil sie die Flüssigkeit sanft aufbringen und die Kuchenoberfläche nicht aufwirbeln. Die Kapillare mit rundem Auslass erreichte die Reinheit bei Waschverhältnis 4,1 statt etwa 20. In der zweiten Stufe zeigt die Restfeuchte über dem Waschverhältnis ein Minimum bei 4,1: Darüber bleibt überschüssiges Ethanol, darunter Wasser. Im Minimum ist auch der Agglomerationsgrad am kleinsten. Damit sinkt der Bedarf von 20 L Ethanol und 2,5 L Wasser auf etwa 4 und 0,5 L je Kilogramm Feststoff, und alle CQAs werden ohne Trocknungsmodul erreicht.",
+    "followups": [
+      "Warum waschen Düsen schlechter?",
+      "Wie würden Sie den CVSF auf höheren Durchsatz bringen?"
+    ],
+    "explanation": "Kapitel 4 der Dissertation.",
+    "source": "Paper IV, Meier et al., Sep. Purif. Technol. 407 (2026) 139106; Dissertation Meier (2026), Kap. 4",
+    "review": "draft"
+  },
+  {
+    "id": "N09-004",
+    "module": "N",
+    "concept": "restfeuchte-minimum",
+    "type": "oral",
+    "section_ref": "n09",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Erklären Sie das Minimum der Restfeuchte über dem Waschverhältnis der zweiten Waschstufe.",
+    "key_points": [
+      "Hohes WR: Wasser vollständig verdrängt, aber überschüssiges Ethanol bis zum Austrag nicht entfernbar",
+      "Niedriges WR: Wasser bleibt im Porenraum",
+      "Wasser schwerer zu entfernen: höhere Oberflächenspannung, bessere Benetzung → höherer Kapillardruck",
+      "Wasser hat niedrigeren Dampfdruck",
+      "Minimum = Kompromiss; dort auch kleinster Agglomerationsgrad"
+    ],
+    "model_answer": "Bei hohem Waschverhältnis wird das Wasser aus der ersten Stufe vollständig verdrängt, aber es bleibt so viel Ethanol im Kuchen, dass es in der verfügbaren Zeit bis zum Austrag nicht abfiltriert oder verdunstet. Bei niedrigem Waschverhältnis reicht das Ethanol nicht, um das Wasser zu verdrängen. Wasser ist schwerer zu entfernen: Es hat eine höhere Oberflächenspannung und benetzt hydrophile Oberflächen besser, dadurch ist der Kapillardruck höher, und es hat einen niedrigeren Dampfdruck. Dazwischen liegt ein Minimum, im optimierten Fall bei 4,1, wo auch der Agglomerationsgrad am kleinsten ist.",
+    "followups": [
+      "Wie würde sich das Minimum mit längerer Verweilzeit verschieben?"
+    ],
+    "explanation": "Verbindet Kapillarität (Teil C), Entfeuchtung (Teil F) und eigene Daten.",
+    "source": "Dissertation Meier (2026), Kap. 4.2.2, 5.2.3",
+    "review": "draft"
+  },
+  {
+    "id": "N09-005",
+    "module": "N",
+    "concept": "waschoptimierung",
+    "type": "mc",
+    "section_ref": "n09",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Warum bevorzugt die Arbeit für höhere Kapazitäten Numbering-up statt Scale-up des CVSF?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bei größerem Durchmesser lässt sich die Waschflüssigkeit kaum gleichmäßig verteilen; mehrere gleiche Einheiten behalten die validierte Hydrodynamik",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Größere Schnecken sind aus PTFE nicht herstellbar",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Das Vakuum reicht nur für 25 mm Durchmesser",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Numbering-up halbiert die Verweilzeit",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Gleichmäßige Waschflüssigkeitsverteilung ist der Schlüssel zur Wascheffizienz.",
+    "source": "Dissertation Meier (2026), Kap. 4.3",
+    "review": "draft"
+  },
+  {
+    "id": "N10-001",
+    "module": "N",
+    "concept": "kritisches-waschverhaeltnis",
+    "type": "match",
+    "section_ref": "n10",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Ordne den Betriebspunkten (feine Partikel) ihr kritisches Waschverhältnis der ersten Stufe zu.",
+    "pairs": [
+      {
+        "left": "OP 1: etablierte Schnecke, 20 mL/min, τ_m 42 min",
+        "right": "4,5"
+      },
+      {
+        "left": "OP 2: zweigängige Schnecke, 20 mL/min, τ_m 24 min",
+        "right": "6,0"
+      },
+      {
+        "left": "OP 3: zweigängige Schnecke, 60 mL/min, τ_m 9 min",
+        "right": "7,6"
+      },
+      {
+        "left": "grobe Partikel, etablierte Schnecke (Referenz)",
+        "right": "4,1"
+      }
+    ],
+    "explanation": "Je höher die axiale Transportgeschwindigkeit, desto höher WR_crit.",
+    "source": "Paper V, Meier et al., Chem. Eng. Sci. 342 (2027) 125756; Dissertation Meier (2026), Kap. 5",
+    "review": "draft"
+  },
+  {
+    "id": "N10-002",
+    "module": "N",
+    "concept": "kritisches-waschverhaeltnis",
+    "type": "oral",
+    "section_ref": "n10",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Ist das kritische Waschverhältnis eine Stoffkonstante, die man einmal bestimmt und überträgt? Begründen Sie mit Ihren Ergebnissen.",
+    "key_points": [
+      "Partikelgröße: gleicher kritischer Volumenstrom (3 mL/min), WR 4,1 vs. 4,5 nur durch Porosität",
+      "Schnecke und Durchsatz: WR_crit,1 steigt von 4,5 auf 6,0 und 7,6",
+      "Ursache: höhere axiale Geschwindigkeit → ungleichmäßige Verteilung",
+      "Bei hohem Durchsatz höhere Austrittsgeschwindigkeit → Resuspension der Oberfläche",
+      "WR_crit ist kein Universalwert, aber geeignet zur Optimierung und zum Vergleich"
+    ],
+    "model_answer": "Nein. Die Partikelgröße änderte wenig: Für grobe und feine Partikel lag der kritische Volumenstrom bei 3 mL/min, die Werte 4,1 und 4,5 unterscheiden sich nur wegen der kleineren Porosität der feinen Partikel im Nenner. Schnecke und Durchsatz änderten aber viel: Das kritische Waschverhältnis der ersten Stufe stieg von 4,5 über 6,0 auf 7,6, je schneller der Kuchen axial transportiert wurde. Ich erkläre das mit ungleichmäßigerer Verteilung der Waschflüssigkeit und, bei hohem Durchsatz, mit höherer Austrittsgeschwindigkeit, die die Kuchenoberfläche aufwirbelt, sodass sich Mutterlauge vor der Verdrängung ins Waschmittel mischt. Das kritische Waschverhältnis ist also betriebspunktabhängig, aber ein guter Parameter, um Waschprozesse systematisch zu optimieren und zu vergleichen.",
+    "followups": [
+      "Wie könnte man die Resuspension vermeiden?"
+    ],
+    "explanation": "Zentrale Aussage aus Kapitel 5.",
+    "source": "Paper V, Meier et al., Chem. Eng. Sci. 342 (2027) 125756; Dissertation Meier (2026), Kap. 5.3",
+    "review": "draft"
+  },
+  {
+    "id": "N10-003",
+    "module": "N",
+    "concept": "verweilzeit-zielkonflikt",
+    "type": "oral",
+    "section_ref": "n10",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Welchen Zielkonflikt erzeugt die Verweilzeit im CVSF, und wie lösen Sie ihn?",
+    "key_points": [
+      "Kurz zwischen den Waschstufen → weniger Anlösung → PSD erhalten",
+      "Lang nach Waschstufe 2 → genug Zeit für Entfeuchtung und Trocknung",
+      "OP 3 (τ_m 8,9 min): PSD erhalten, aber Restfeuchte ≈ 7 %",
+      "Trocknungsmodul (FWWD, vakuumgestützt konvektiv): 0,33 % Restfeuchte, alle CQAs",
+      "WR_2 = 1,0 mit Trocknung: trocken, aber agglomeriert → zweite Wäsche bleibt nötig"
+    ],
+    "model_answer": "Die Verweilzeit wirkt gegenläufig. Zwischen den Waschstufen soll sie kurz sein, damit sich die Partikel im wasserreichen Porenwasser nicht anlösen und beim Ethanol der zweiten Stufe agglomerieren. Nach der zweiten Stufe muss sie lang genug sein, damit der Kuchen entfeuchtet und trocknet. Bei hohem Durchsatz mit 8,9 min mittlerer Verweilzeit blieb die PSD erhalten, aber die Restfeuchte lag bei etwa 7 %. Die modulare Bauweise löst den Konflikt: Ein angehängtes Trocknungsmodul, durch das Umgebungsluft gesaugt wird, senkte die Restfeuchte auf 0,33 %, alle CQAs waren erfüllt. Mit nur Waschverhältnis 1 in der zweiten Stufe wurde das Produkt zwar trocken, aber grob und agglomeriert; die zweite Wäsche bleibt also als Lösungsmittelaustausch nötig.",
+    "followups": [
+      "Warum nicht einfach die zweite Wäsche weglassen und trocknen?"
+    ],
+    "explanation": "Zentrale Erkenntnis aus Kapitel 5 und dem Gesamtfazit.",
+    "source": "Paper V, Meier et al., Chem. Eng. Sci. 342 (2027) 125756; Dissertation Meier (2026), Kap. 5.2.3",
+    "review": "draft"
+  },
+  {
+    "id": "N10-004",
+    "module": "N",
+    "concept": "verweilzeit-zielkonflikt",
+    "type": "mc",
+    "section_ref": "n10",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Bei OP 3 mit Trocknungsmodul wurde die zweite Waschstufe auf WR = 1,0 reduziert. Was war das Ergebnis?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Restfeuchte < 1 %, aber die PSD blieb nicht erhalten (grobes, agglomeriertes Produkt)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Alle CQAs erfüllt bei 80 % weniger Ethanol",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Reinheit verfehlt, PSD erhalten",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Restfeuchte ≈ 7 %, PSD erhalten",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Ohne ausreichenden Lösungsmittelaustausch rekristallisiert Gelöstes beim Trocknen.",
+    "source": "Dissertation Meier (2026), Kap. 5.2.3.1",
+    "review": "draft"
+  },
+  {
+    "id": "N11-001",
+    "module": "N",
+    "concept": "cvsf-fazit",
+    "type": "oral",
+    "section_ref": "n11",
+    "difficulty": 2,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Fassen Sie Ihre Dissertation in drei Minuten zusammen.",
+    "key_points": [
+      "Ziel: CVSF flexibel, robust, ressourceneffizient für Kopplung an kleine kontinuierliche Kristallisatoren",
+      "Ebene 1 Schneckendesign: τ bei α = 50 % einstellbar, zweiter Gang gegen Rückgleiten",
+      "Ebene 2 Wäsche: Kapillare, WR_crit ≈ 4, 80 % weniger Waschmittel",
+      "Ebene 3 Module: Trocknungsmodul, wenn Verweilzeit nicht reicht",
+      "Alle CQAs (< 5 ppm, < 1 %, PSD, N_ax > 25) für grobe und moderat feine Partikel"
+    ],
+    "model_answer": "Ziel war, den CVSF so weiterzuentwickeln, dass er flexibel, robust und ressourcenschonend an verschiedene kleine kontinuierliche Kristallisatoren gekoppelt werden kann. Ausgangsproblem war, dass Füllgrad und Verweilzeit über die Drehzahl gekoppelt sind und mit Waschverhältnissen um 20 gewaschen wurde. Auf drei Ebenen reagiert der CVSF nun auf wechselnde Eingangsgrößen: Das Schneckendesign stellt die Verweilzeit bei 50 % Füllgrad ein, ein zweiter Gang stabilisiert den Transport feiner Partikel. Die optimierte zweistufige Wäsche mit einer Kapillare kommt mit Waschverhältnis etwa 4 aus, 80 % weniger Waschmittel. Die Modulkonfiguration ergänzt ein Trocknungsmodul, wenn die Verweilzeit für die Entfeuchtung nicht reicht. So wurden für grobe und moderat feine L-Alanin-Partikel alle Qualitätsziele erreicht: unter 5 ppm Verunreinigung, unter 1 % Restfeuchte, PSD-Erhalt und Pfropfenströmung.",
+    "followups": [
+      "Was ist der wichtigste offene Punkt?",
+      "Was würden Sie heute anders machen?"
+    ],
+    "explanation": "Die Elevator-Pitch-Antwort für den Prüfungsbeginn.",
+    "source": "Dissertation Meier (2026), Abstract, Kap. 6",
+    "review": "draft"
+  },
+  {
+    "id": "N11-002",
+    "module": "N",
+    "concept": "cvsf-grenzen",
+    "type": "oral",
+    "section_ref": "n11",
+    "difficulty": 3,
+    "tags": [
+      "eigene-arbeit",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Wo liegen die Grenzen Ihrer Arbeit, und was müsste als Nächstes untersucht werden?",
+    "key_points": [
+      "Ein Modellsystem, Partikel ≥ 160 µm, bipyramidal; künstliche Verunreinigung BB",
+      "Pharmarelevant: < 100 µm und Nadeln → geringe Permeabilität, Gleichgewichtssättigung über Ziel → Trocknung Pflicht",
+      "Organische Lösungsmittelsysteme: Wahl der zweiten Waschflüssigkeit als Auslegungsaufgabe",
+      "Höhere Drehzahlen und Rückgleiten, mehr Gänge",
+      "Messgrenzen: WR-Raster 1 mL/min, Luftwiderstand nicht direkt gemessen, Ag3 unterscheidet nicht Agglomerat/Aggregat"
+    ],
+    "model_answer": "Untersucht wurde ein Modellsystem, L-Alanin in Wasser mit Ethanol als Antisolvens, in zwei Siebfraktionen ab 160 µm, mit Brillantblau als künstlicher Verunreinigung. Pharmazeutisch relevant sind oft Partikel unter 100 µm und Nadeln. Deren Kuchen sind schlecht durchlässig, und die Gleichgewichtssättigung der mechanischen Entfeuchtung liegt über dem Ziel, sodass thermische Trocknung Pflicht wird. Für Systeme aus organischen Lösungsmitteln wird die Wahl der zweiten Waschflüssigkeit zur Auslegungsaufgabe: flüchtig, aber nicht produktlösend. Offen sind außerdem höhere Drehzahlen, mehr Gänge und die Rückgewinnung der Waschflüssigkeit. Methodisch waren das Raster des Waschmittelstroms, die nicht direkt gemessenen Luftwiderstände und die fehlende Trennung von Agglomeraten und Aggregaten in der Bildanalyse Grenzen.",
+    "followups": [
+      "Wie würden Sie den CVSF für 50 µm große Nadeln umbauen?"
+    ],
+    "explanation": "Selbstkritik wird in mündlichen Prüfungen fast immer abgefragt.",
+    "source": "Dissertation Meier (2026), Kap. 6",
+    "review": "draft"
+  },
+  {
+    "id": "N11-003",
+    "module": "N",
+    "concept": "cvsf-fazit",
+    "type": "mc",
+    "section_ref": "n11",
+    "difficulty": 1,
+    "tags": [
+      "eigene-arbeit"
+    ],
+    "prompt": "Auf welchen drei Ebenen kann der CVSF laut Gesamtfazit auf wechselnde Eingangsgrößen reagieren?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Schneckendesign, optimierte zweistufige Wäsche, Modulkonfiguration",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Vakuumhöhe, Temperatur, Filtermedium",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Drehzahl, Suspensionsstrom, Feststoffanteil",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Düsentyp, Lösungsmittel, Kristallisator",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Schnecke stellt τ bei α = 50 % ein, Wäsche minimiert WR, Module sichern Restfeuchte.",
+    "source": "Dissertation Meier (2026), Kap. 6",
+    "review": "draft"
+  }
+]
