@@ -1,0 +1,333 @@
+[
+  {
+    "id": "K01-001",
+    "module": "K",
+    "concept": "energiebilanz-offen",
+    "type": "numeric",
+    "section_ref": "k01",
+    "difficulty": 1,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "0,5 kg/s Wasser werden von 20 °C auf 80 °C erwärmt ($c_p = 4{,}18\\ \\mathrm{kJ\\,kg^{-1}\\,K^{-1}}$). Welcher Wärmestrom in kW ist nötig?",
+    "answer": 125.4,
+    "tolerance_rel": 0.03,
+    "unit": "kW",
+    "solution_steps": [
+      "$\\dot Q = \\dot m\\,c_p\\,\\Delta T$",
+      "$= 0{,}5 \\cdot 4{,}18 \\cdot 60 \\approx 125\\ \\mathrm{kW}$"
+    ],
+    "explanation": "Gilt ohne Phasenwechsel, bei konstantem $c_p$ und vernachlässigbarer kinetischer und potenzieller Energie.",
+    "source": "Lernblatt K·01; Baehr und Stephan, Wärme- und Stoffübertragung",
+    "review": "draft"
+  },
+  {
+    "id": "K01-002",
+    "module": "K",
+    "concept": "energiebilanz-offen",
+    "type": "numeric",
+    "section_ref": "k01",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Dieselben 0,5 kg/s Wasser sollen bei 100 °C verdampft werden ($\\Delta h_v \\approx 2{,}26\\ \\mathrm{MJ\\,kg^{-1}}$). Welcher Wärmestrom in kW?",
+    "answer": 1130,
+    "tolerance_rel": 0.03,
+    "unit": "kW",
+    "solution_steps": [
+      "$\\dot Q = \\dot m\\,\\Delta h_v = 0{,}5 \\cdot 2260\\ \\mathrm{kJ/kg} = 1130\\ \\mathrm{kW}$"
+    ],
+    "explanation": "Rund das Neunfache der Erwärmung von 20 auf 80 °C. Deshalb lohnt mechanische Entfeuchtung vor dem Trocknen.",
+    "source": "Lernblatt K·01",
+    "review": "draft"
+  },
+  {
+    "id": "K01-003",
+    "module": "K",
+    "concept": "energiebilanz-offen",
+    "type": "mc",
+    "section_ref": "k01",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Warum steht in der Energiebilanz des offenen Systems die Enthalpie $h$ und nicht die innere Energie $u$?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$h = u + pv$ enthält die Verschiebearbeit, die nötig ist, um Masse über die Systemgrenze zu schieben",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Weil offene Systeme immer isobar sind",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Weil die innere Energie bei Strömungen null ist",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Weil $h$ die kinetische Energie enthält",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Im geschlossenen System steht $u$; sobald Stoff ein- und austritt, kommt die Verschiebearbeit $pv$ hinzu.",
+    "source": "Lernblatt K·01; Baehr und Kabelac, Thermodynamik",
+    "review": "draft"
+  },
+  {
+    "id": "K02-001",
+    "module": "K",
+    "concept": "waermeleitung",
+    "type": "cloze_formula",
+    "section_ref": "k02",
+    "difficulty": 2,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige den Wärmestrom durch eine Zylinderwand (Rohr).",
+    "template": "\\dot{Q} = \\frac{ {{1}} \\cdot \\lambda \\cdot L}{\\ln\\left( {{2}} \\right)} \\cdot \\Delta T",
+    "gaps": {
+      "1": "2\\pi",
+      "2": "r_a/r_i"
+    },
+    "distractors": [
+      "\\pi",
+      "r_i/r_a",
+      "4\\pi"
+    ],
+    "explanation": "Die Fläche wächst mit dem Radius; Integration von $dr/r$ ergibt den Logarithmus.",
+    "source": "Lernblatt K·02; Baehr und Stephan, Wärme- und Stoffübertragung",
+    "review": "draft"
+  },
+  {
+    "id": "K02-002",
+    "module": "K",
+    "concept": "transportanalogie",
+    "type": "match",
+    "section_ref": "k02",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Ordne jedem Transportgesetz seinen Leitkoeffizienten zu.",
+    "pairs": [
+      {
+        "left": "Fourier (Wärme)",
+        "right": "Wärmeleitfähigkeit $\\lambda$"
+      },
+      {
+        "left": "Fick (Stoff)",
+        "right": "Diffusionskoeffizient $D$"
+      },
+      {
+        "left": "Darcy (poröses Medium)",
+        "right": "Permeabilität durch Viskosität $k/\\eta$"
+      },
+      {
+        "left": "Ohm (Strom)",
+        "right": "elektrische Leitfähigkeit"
+      }
+    ],
+    "explanation": "Alle haben die Form Strom = Leitfähigkeit × Gradient. Deshalb addieren sich Widerstände in Reihe.",
+    "source": "Lernblatt K·02",
+    "review": "draft"
+  },
+  {
+    "id": "K03-001",
+    "module": "K",
+    "concept": "waermeuebergang",
+    "type": "match",
+    "section_ref": "k03",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Ordne jeder Situation den typischen Wärmeübergangskoeffizienten in $\\mathrm{W\\,m^{-2}\\,K^{-1}}$ zu.",
+    "pairs": [
+      {
+        "left": "freie Konvektion, Gas",
+        "right": "2–25"
+      },
+      {
+        "left": "erzwungene Konvektion, Gas",
+        "right": "25–250"
+      },
+      {
+        "left": "erzwungene Konvektion, Flüssigkeit",
+        "right": "50–20 000"
+      },
+      {
+        "left": "Sieden, Kondensieren",
+        "right": "2 500–100 000"
+      }
+    ],
+    "explanation": "Phasenwechsel überträgt am besten, ruhendes Gas am schlechtesten.",
+    "source": "Lernblatt K·03; Incropera et al.",
+    "review": "draft"
+  },
+  {
+    "id": "K03-002",
+    "module": "K",
+    "concept": "waermeuebergang",
+    "type": "mc",
+    "section_ref": "k03",
+    "difficulty": 2,
+    "tags": [
+      "definition",
+      "recherche"
+    ],
+    "prompt": "Was beschreibt die Nusselt-Zahl $Nu = \\alpha L/\\lambda$?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Den dimensionslosen Wärmeübergangskoeffizienten: Verhältnis von konvektivem zu rein leitendem Wärmetransport über die Länge $L$",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Das Verhältnis von Impuls- zu Wärmediffusion",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Das Verhältnis von Trägheits- zu Zähigkeitskräften",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Das Verhältnis von Wärme- zu Stoffdiffusion",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Impuls zu Wärmediffusion ist Pr, Trägheit zu Zähigkeit Re, Wärme zu Stoff die Lewis-Zahl.",
+    "source": "Lernblatt K·03; Baehr und Stephan, Wärme- und Stoffübertragung",
+    "review": "draft"
+  },
+  {
+    "id": "K04-001",
+    "module": "K",
+    "concept": "waermedurchgang",
+    "type": "numeric",
+    "section_ref": "k04",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Ebene Stahlwand, 2 mm ($\\lambda = 50\\ \\mathrm{W\\,m^{-1}\\,K^{-1}}$), innen Wasser mit $\\alpha_1 = 1000$, außen Luft mit $\\alpha_2 = 50\\ \\mathrm{W\\,m^{-2}\\,K^{-1}}$. Wärmedurchgangskoeffizient $k$?",
+    "answer": 47.5,
+    "tolerance_rel": 0.03,
+    "unit": "W m⁻² K⁻¹",
+    "solution_steps": [
+      "$1/k = 1/1000 + 0{,}002/50 + 1/50$",
+      "$= 0{,}001 + 0{,}00004 + 0{,}02 = 0{,}02104$",
+      "$k \\approx 47{,}5\\ \\mathrm{W\\,m^{-2}\\,K^{-1}}$"
+    ],
+    "explanation": "Die Luftseite macht 95 % des Widerstands aus; $k$ liegt knapp unter dem kleinsten $\\alpha$.",
+    "source": "Lernblatt K·04; Baehr und Stephan, Wärme- und Stoffübertragung",
+    "review": "draft"
+  },
+  {
+    "id": "K04-002",
+    "module": "K",
+    "concept": "waermedurchgang",
+    "type": "mc",
+    "section_ref": "k04",
+    "difficulty": 1,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Ein Wärmeübertrager Wasser/Luft soll mehr Leistung bringen. Wo lohnen sich Rippen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Auf der Luftseite, weil dort der Wärmeübergangskoeffizient klein und damit der Widerstand groß ist",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Auf der Wasserseite, weil dort mehr Wärme transportiert wird",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Auf beiden Seiten gleich",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Nirgends, nur eine dünnere Wand hilft",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Der größte Widerstand in der Reihenschaltung bestimmt $k$. Rippen vergrößern dort die Fläche.",
+    "source": "Lernblatt K·04",
+    "review": "draft"
+  },
+  {
+    "id": "K04-003",
+    "module": "K",
+    "concept": "waermedurchgang",
+    "type": "cloze_formula",
+    "section_ref": "k04",
+    "difficulty": 2,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die mittlere logarithmische Temperaturdifferenz.",
+    "template": "\\Delta T_{ln} = \\frac{\\Delta T_{gr} - \\Delta T_{kl}}{ {{1}} \\left( {{2}} \\right)}",
+    "gaps": {
+      "1": "\\ln",
+      "2": "\\Delta T_{gr}/\\Delta T_{kl}"
+    },
+    "distractors": [
+      "\\log_{10}",
+      "\\Delta T_{gr} - \\Delta T_{kl}",
+      "\\exp"
+    ],
+    "explanation": "Mit den Temperaturdifferenzen an beiden Enden des Wärmeübertragers; dann $\\dot Q = k A \\Delta T_{ln}$.",
+    "source": "Lernblatt K·04; VDI-Wärmeatlas",
+    "review": "draft"
+  },
+  {
+    "id": "K04-004",
+    "module": "K",
+    "concept": "waermedurchgang",
+    "type": "oral",
+    "section_ref": "k04",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Erklären Sie den Wärmedurchgang durch eine Wand zwischen zwei Fluiden.",
+    "key_points": [
+      "Drei Widerstände in Reihe: Übergang, Leitung, Übergang",
+      "$1/(kA) = 1/(\\alpha_1 A) + s/(\\lambda A) + 1/(\\alpha_2 A)$",
+      "Der größte Widerstand (kleinstes $\\alpha$) bestimmt $k$",
+      "Bei veränderlicher Temperaturdifferenz: $\\Delta T_{ln}$",
+      "Gegenstrom überträgt mehr als Gleichstrom"
+    ],
+    "model_answer": "Die Wärme muss vom warmen Fluid an die Wand übergehen, durch die Wand geleitet werden und an das kalte Fluid übergehen. Das sind drei Widerstände in Reihe, die sich addieren: 1/(kA) = 1/(α1A) + s/(λA) + 1/(α2A). Den Ausschlag gibt der größte Widerstand, bei Wasser gegen Luft die Luftseite. Ändert sich die Temperaturdifferenz entlang des Apparats, verwendet man die mittlere logarithmische Temperaturdifferenz. Gegenstrom erreicht dabei mehr Leistung als Gleichstrom.",
+    "followups": [
+      "Was ändert sich bei einer Rohrwand?"
+    ],
+    "explanation": "Reihenschaltung von Widerständen wie in der Elektrotechnik.",
+    "source": "Lernblatt K·04; Baehr und Stephan, Wärme- und Stoffübertragung",
+    "review": "draft"
+  }
+]

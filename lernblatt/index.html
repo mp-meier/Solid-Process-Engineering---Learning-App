@@ -325,6 +325,7 @@
   .note{overflow-x:auto}
   @media (max-width:560px){.tiles .tile:last-child:nth-child(odd){grid-column:span 2}}
   .toc .soon{grid-column:1/-1}
+  .fig [data-hotspot]{display:none}
 </style>
 </head>
 <body>
@@ -335,6 +336,15 @@
     <a href="#teil-b" data-part="teil-b">B · Trennverfahren</a>
     <a href="#teil-c" data-part="teil-c">C · Kapillarität</a>
     <a href="#teil-d" data-part="teil-d">D · Nanopartikel</a>
+    <a href="#teil-e" data-part="teil-e">E · Filtergleichung</a>
+    <a href="#teil-f" data-part="teil-f">F · Entfeuchtung</a>
+    <a href="#teil-g" data-part="teil-g">G · Waschen</a>
+    <a href="#teil-h" data-part="teil-h">H · Trocknung</a>
+    <a href="#teil-i" data-part="teil-i">I · Statistik</a>
+    <a href="#teil-j" data-part="teil-j">J · Partikel</a>
+    <a href="#teil-k" data-part="teil-k">K · Wärme</a>
+    <a href="#teil-l" data-part="teil-l">L · Stofftransport</a>
+    <a href="#teil-m" data-part="teil-m">M · Verweilzeit</a>
     <a href="#ausbau" data-part="ausbau">Ausbau</a>
   </div>
 </nav>
@@ -351,7 +361,16 @@
     <a href="#teil-b"><span class="pl">Teil B</span><span class="pt">Filtration und Membranverfahren</span><span class="pd">Filtrationsarten, Trennspektrum MF/UF/NF/RO, Cut-offs, Filtermedien</span></a>
     <a href="#teil-c"><span class="pl">Teil C</span><span class="pt">Kapillarität und Entfeuchtung</span><span class="pd">Young-Laplace, kapillarer Eintrittsdruck, Kapillardruckkurve, LEP und Bubble Point</span></a>
     <a href="#teil-d"><span class="pl">Teil D</span><span class="pt">Fallstudie Nanopartikel im CVSF</span><span class="pd">100–300 nm: Grenzen der Vakuumfiltration, Skalierungsrechner, Optionen</span></a>
-    <a href="#ausbau" class="soon"><span class="pl">Teil E–I · geplant</span><span class="pt">Filtergleichung, Waschen, Trocknung, Statistik</span><span class="pd">wird schrittweise ergänzt</span></a>
+    <a href="#teil-e"><span class="pl">Teil E</span><span class="pt">Filtergleichung und Kompressibilität</span><span class="pd">Ruth-Gleichung, Auswertung t⁄V über V nach VDI 2762-2, α und r<sub>c</sub>, kompressible Kuchen</span></a>
+    <a href="#teil-f"><span class="pl">Teil F</span><span class="pt">Kinetik der Entfeuchtung</span><span class="pd">Kapillarzahl, remanente Sättigung, Gasdurchsatz, Schrumpfrisse</span></a>
+    <a href="#teil-g"><span class="pl">Teil G</span><span class="pt">Waschtheorie</span><span class="pd">Waschkurve, Verdrängung und Verdünnung, Dispersion, Mehrstufenwäsche</span></a>
+    <a href="#teil-h"><span class="pl">Teil H</span><span class="pt">Trocknung</span><span class="pd">Wärmezufuhr, Trocknungsverlaufskurve, Phasendiagramm, Gefriertrocknung</span></a>
+    <a href="#teil-i"><span class="pl">Teil I</span><span class="pt">Statistik</span><span class="pd">Standardabweichung, Konfidenzintervall, Präzision, Fehlerfortpflanzung</span></a>
+    <a href="#teil-j"><span class="pl">Teil J</span><span class="pt">Partikelcharakterisierung</span><span class="pd">Äquivalentdurchmesser, Feret und Martin, Formfaktoren, Q<sub>r</sub> und d<sub>32</sub></span></a>
+    <a href="#teil-k"><span class="pl">Teil K</span><span class="pt">Wärme und Energiebilanz</span><span class="pd">offenes System, Fourier, Wärmeübergang, Wärmedurchgang</span></a>
+    <a href="#teil-l"><span class="pl">Teil L</span><span class="pt">Stofftransport</span><span class="pd">Fick, Zwei-Film-Theorie, Analogie Sh und Nu</span></a>
+    <a href="#teil-m"><span class="pl">Teil M</span><span class="pt">Verweilzeitverteilung</span><span class="pd">E(t), F(t), Momente, Dispersionsmodell, Bo per Nullstellensuche</span></a>
+    <a href="#ausbau" class="soon"><span class="pl">Teil N–O · geplant</span><span class="pt">Eigene Arbeit und Prüferbezug</span><span class="pd">nur aus gelieferten Inhalten</span></a>
   </nav>
 </header>
 
@@ -2039,25 +2058,1020 @@
 </section>
 
 <!-- =====================================================================
+     TEIL E
+     ===================================================================== -->
+<div class="part" id="teil-e">
+  <p class="pl">Teil E</p>
+  <h2>Filtergleichung und Kompressibilität</h2>
+  <p>Teil A liefert den Kuchenwiderstand eines ruhenden Kuchens. Teil E lässt den Kuchen wachsen: Aus Darcy wird die Ruth-Gleichung, aus der Ruth-Gleichung die Auswertung nach VDI 2762-2, mit der r<sub>c</sub>, α und R<sub>m</sub> im Labor bestimmt werden. Recherchierter Teil (Stand 12.12.2026), Quellen am Ende jedes Abschnitts.</p>
+</div>
+
+<section id="e01">
+  <div class="shead"><span class="snum">E·01</span><h2>Von Darcy zur Ruth-Gleichung</h2></div>
+  <p class="lede">Zwei Widerstände in Reihe, einer davon wächst mit dem Filtratvolumen. Mehr steckt nicht dahinter.</p>
+
+  <div class="eq center">
+    <span class="tag">Darcy in Widerstandsform</span>
+    <span class="m"><span class="fr"><span class="n">dV</span><span class="d">dt</span></span> =
+      <span class="fr"><span class="n">A · Δp</span><span class="d">η · (R<sub>c</sub> + R<sub>m</sub>)</span></span></span>
+  </div>
+
+  <p>Der Kuchenwiderstand ist proportional zur Kuchenhöhe, <span class="m">R<sub>c</sub> = r<sub>c</sub> · h<sub>c</sub></span>. Die Kuchenhöhe folgt aus der Volumenbilanz: Je Filtratvolumen entsteht das Kuchenvolumen <span class="m">κ · V</span>, also <span class="m">h<sub>c</sub> = κ V ⁄ A</span>. Mit dem massenbezogenen Widerstand gilt gleichwertig <span class="m">R<sub>c</sub> = α · c · V ⁄ A</span>, mit <span class="m">c</span> als Feststoffmasse je Filtratvolumen.</p>
+
+  <div class="eq center">
+    <span class="tag">Differentielle Form</span>
+    <span class="m"><span class="fr"><span class="n">dt</span><span class="d">dV</span></span> =
+      <span class="fr"><span class="n">η</span><span class="d">A · Δp</span></span> ·
+      <span class="op">(</span> <span class="fr"><span class="n">r<sub>c</sub> · κ · V</span><span class="d">A</span></span> + R<sub>m</sub> <span class="op">)</span></span>
+  </div>
+
+  <p>Bei konstantem Δp und inkompressiblem Kuchen sind alle Größen außer V konstant. Integration von 0 bis V und Division durch V ergibt die Ruth-Gleichung in der Auswerteform:</p>
+
+  <div class="eq center">
+    <span class="tag">Ruth-Gleichung, Δp = const.</span>
+    <span class="m"><span class="fr"><span class="n">t</span><span class="d">V</span></span> =
+      <span class="hot"><span class="fr"><span class="n">η · r<sub>c</sub> · κ</span><span class="d">2 · A<sup>2</sup> · Δp</span></span></span> · V +
+      <span class="fr"><span class="n">η · R<sub>m</sub></span><span class="d">A · Δp</span></span></span>
+  </div>
+
+  <p>Der Faktor 2 im Nenner der Steigung kommt allein aus der Integration von V dV. Die Zeit wächst quadratisch mit dem Filtratvolumen: Doppelt so viel Filtrat dauert bei vernachlässigbarem Mediumwiderstand viermal so lang, weil der Kuchen mitwächst.</p>
+
+  <div class="note">
+    <h4>Annahmen, die man nennen können muss</h4>
+    <p>Konstanter Druck, inkompressibler Kuchen (r<sub>c</sub> und ε ortsunabhängig), konstante Suspensionskonzentration (κ konstant, keine Sedimentation vor der Kuchenbildung), laminare Durchströmung (Re<sub>p</sub> ≪ 1, siehe <a class="xref" href="#a02">A·02</a>), R<sub>m</sub> konstant (keine Verblockung des Mediums, siehe <a class="xref" href="#b01">B·01</a>).</p>
+  </div>
+  <p class="figcap">Quellen: Ruth-Formulierung und VDI-2762-Auswertung nach Ullmann's Encyclopedia, „Filtration, 1. Fundamentals“; Wakeman und Tarleton, Solid/Liquid Separation; Anlauf, Mechanische Flüssigkeitsabtrennung.</p>
+</section>
+
+<section id="e02">
+  <div class="shead"><span class="snum">E·02</span><h2>Auswertung t ⁄ V über V nach VDI 2762-2</h2></div>
+  <p class="lede">Drucknutsche, Waage, Stoppuhr: Aus einer Geraden folgen Kuchen- und Mediumwiderstand.</p>
+
+  <p>Im Nutschenversuch wird das Filtratvolumen über der Zeit aufgezeichnet und <span class="m">t ⁄ V</span> über <span class="m">V</span> aufgetragen. Im Bereich der Kuchenfiltration liegen die Punkte auf einer Geraden <span class="m">t ⁄ V = s · V + b</span>.</p>
+
+  <table>
+    <thead><tr><th>Größe aus der Geraden</th><th>Auflösung</th><th>Einheit</th></tr></thead>
+    <tbody>
+      <tr><td>Steigung <span class="m">s</span></td><td><span class="m">r<sub>c</sub> = 2 A<sup>2</sup> Δp · s ⁄ (η κ)</span> bzw. <span class="m">α = 2 A<sup>2</sup> Δp · s ⁄ (η c)</span></td><td>s m<sup>−6</sup> → m<sup>−2</sup> bzw. m kg<sup>−1</sup></td></tr>
+      <tr><td>Achsenabschnitt <span class="m">b</span></td><td><span class="m">R<sub>m</sub> = A Δp · b ⁄ η</span></td><td>s m<sup>−3</sup> → m<sup>−1</sup></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>Rechenbeispiel</h4>
+    <p>Nutsche mit <span class="m">A = 20 cm<sup>2</sup></span>, <span class="m">Δp = 0,8 bar</span>, Wasser (<span class="m">η = 1 mPa s</span>), <span class="m">κ = 0,05</span>. Gemessen: <span class="m">s = 8 · 10<sup>8</sup> s m<sup>−6</sup></span>, <span class="m">b = 1 · 10<sup>5</sup> s m<sup>−3</sup></span>.</p>
+    <p><span class="m">r<sub>c</sub> = 2 · (2·10<sup>−3</sup>)<sup>2</sup> · 8·10<sup>4</sup> · 8·10<sup>8</sup> ⁄ (10<sup>−3</sup> · 0,05) ≈ 1,0 · 10<sup>13</sup> m<sup>−2</sup></span> und <span class="m">R<sub>m</sub> = 2·10<sup>−3</sup> · 8·10<sup>4</sup> · 10<sup>5</sup> ⁄ 10<sup>−3</sup> = 1,6 · 10<sup>10</sup> m<sup>−1</sup></span>.</p>
+  </div>
+
+  <p><strong>Wo die Gerade nicht gilt:</strong></p>
+  <ul>
+    <li><strong>Anfang:</strong> Bevor sich eine geschlossene Kuchenschicht bildet, dominieren Durchtritt durch das Medium, Porenverblockung oder das Füllen der Leitungen. Die Punkte liegen oft über oder unter der späteren Geraden. Die Hermia-Auftragung (<a class="xref" href="#b01">B·01</a>) zeigt, ob überhaupt Kuchenfiltration vorliegt.</li>
+    <li><strong>Ende:</strong> Ist die Suspension aufgebraucht und der Kuchen geschlossen, bricht der Verlauf nach oben ab (Übergang zur Entfeuchtung bzw. Kuchendurchströmung).</li>
+    <li><strong>Sedimentation:</strong> Setzen sich grobe Partikel vorab, ist κ nicht konstant; die Gerade krümmt sich.</li>
+    <li><strong>Negativer Achsenabschnitt:</strong> physikalisch sinnlos. Hinweis auf Anfangseffekte oder Totvolumen, nicht auf einen „negativen Mediumwiderstand“.</li>
+  </ul>
+  <p class="figcap">Quellen: VDI 2762-2 (Mechanische Fest-Flüssig-Trennung durch Kuchenfiltration – Bestimmung des Filterkuchenwiderstands); Ullmann, „Filtration, 1. Fundamentals“.</p>
+</section>
+
+<section id="e03">
+  <div class="shead"><span class="snum">E·03</span><h2>α, r<sub>c</sub>, κ und c</h2></div>
+  <p class="lede">Zwei Widerstandsbegriffe, zwei Konzentrationsmaße. Die Produkte r<sub>c</sub> · κ und α · c sind dieselbe Größe.</p>
+
+  <div class="eq center">
+    <span class="tag">Umrechnung über die Feststoffmasse je Kuchenvolumen</span>
+    <span class="m">α = <span class="fr"><span class="n">r<sub>c</sub></span><span class="d">ρ<sub>S</sub> · (1 − ε)</span></span>
+      &nbsp;&nbsp;·&nbsp;&nbsp;
+      κ = <span class="fr"><span class="n">c</span><span class="d">ρ<sub>S</sub> · (1 − ε)</span></span>
+      &nbsp;&nbsp;⟹&nbsp;&nbsp; r<sub>c</sub> · κ = α · c</span>
+  </div>
+
+  <table>
+    <thead><tr><th>Größe</th><th>Bedeutung</th><th>Einheit</th></tr></thead>
+    <tbody>
+      <tr><td><span class="m">r<sub>c</sub></span></td><td>volumenbezogener Kuchenwiderstand, 1 ⁄ k (Teil A)</td><td>m<sup>−2</sup></td></tr>
+      <tr><td><span class="m">α</span></td><td>massenbezogener spezifischer Kuchenwiderstand</td><td>m kg<sup>−1</sup></td></tr>
+      <tr><td><span class="m">κ</span></td><td>Kuchenvolumen je Filtratvolumen (Konzentrationsparameter)</td><td>–</td></tr>
+      <tr><td><span class="m">c</span></td><td>Feststoffmasse je Filtratvolumen</td><td>kg m<sup>−3</sup></td></tr>
+      <tr><td><span class="m">R<sub>m</sub></span></td><td>Filtermediumwiderstand (inkl. eventueller Verblockung der ersten Schicht)</td><td>m<sup>−1</sup></td></tr>
+    </tbody>
+  </table>
+  <p>κ und c sind nicht austauschbar: κ ist ein Volumenverhältnis, c eine Massenkonzentration. Für die Prüfung genügt es, eine Form zu wählen und die Umrechnung zeigen zu können. Mit Carman-Kozeny aus <a class="xref" href="#a01">A·01</a> wird daraus <span class="m">α = 180 (1 − ε) ⁄ (ρ<sub>S</sub> ε<sup>3</sup> d<sub>32</sub><sup>2</sup>)</span>.</p>
+  <p class="figcap">Quelle: Ullmann, „Filtration, 1. Fundamentals“; Zusammenhang α = r<sub>c</sub> ⁄ (ρ<sub>S</sub>(1 − ε)) auch in D·03.</p>
+</section>
+
+<section id="e04">
+  <div class="shead"><span class="snum">E·04</span><h2>Kompressible Kuchen</h2></div>
+  <p class="lede">Wird der Kuchen unter Druck dichter, steigt sein Widerstand mit Δp. Mehr Druck bringt dann unterproportional mehr Fluss.</p>
+
+  <div class="eq center">
+    <span class="tag">Empirischer Potenzansatz</span>
+    <span class="m">r<sub>c</sub> = r<sub>c,0</sub> · <span class="op">(</span><span class="fr"><span class="n">Δp</span><span class="d">Δp<sub>0</sub></span></span><span class="op">)</span><sup>n</sup>
+      &nbsp;&nbsp;bzw.&nbsp;&nbsp; α = α<sub>0</sub> · <span class="op">(</span><span class="fr"><span class="n">Δp</span><span class="d">Δp<sub>0</sub></span></span><span class="op">)</span><sup>n</sup></span>
+  </div>
+
+  <p>Der Kompressibilitätsindex <span class="m">n</span> ist die Steigung im doppeltlogarithmischen Diagramm <span class="m">ln r<sub>c</sub></span> über <span class="m">ln Δp</span>, bestimmt aus Nutschenversuchen bei mehreren Drücken.</p>
+
+  <table>
+    <thead><tr><th><span class="m">n</span></th><th>Bedeutung</th><th>Folge für den Fluss <span class="m">v ∝ Δp<sup>1−n</sup></span></th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>inkompressibel (z. B. grobe, harte Partikel)</td><td>linear in Δp</td></tr>
+      <tr><td>0 &lt; n &lt; 1</td><td>kompressibel; Lehrtexte nennen häufig etwa 0,1 bis 0,8</td><td>unterproportional</td></tr>
+      <tr><td>≥ 1</td><td>stark kompressibel</td><td>mehr Druck bringt keinen Gewinn oder sogar weniger Fluss</td></tr>
+    </tbody>
+  </table>
+
+  <p>In einem kompressiblen Kuchen ist die Porosität ortsabhängig: Am Filtermedium ist der Feststoffdruck am größten und ε am kleinsten. Der in E·02 bestimmte Wert ist daher ein über die Kuchenhöhe gemittelter Widerstand, gültig für den Versuchsdruck. Wegen der starken ε-Abhängigkeit von Carman-Kozeny (<a class="xref" href="#a06">A·06</a>) genügt schon eine kleine Verdichtung für einen deutlichen Anstieg von r<sub>c</sub>.</p>
+  <p class="figcap">Quellen: Ullmann, „Filtration, 1. Fundamentals“ (Potenzansatz, Bereich von n); Tiller und Mitarbeiter zur Kompressibilität von Filterkuchen. Die Klassengrenzen der Filtrierbarkeit nach VDI 2762 konnten in der Recherche nicht belegt werden und sind hier deshalb nicht angegeben.</p>
+</section>
+
+<section id="e05">
+  <div class="shead"><span class="snum">E·05</span><h2>Konstanter Druck oder konstanter Volumenstrom</h2></div>
+  <p class="lede">Dieselbe Differentialgleichung, zwei Betriebsweisen.</p>
+  <table>
+    <thead><tr><th></th><th>Δp = const. (Vakuum-, Drucknutsche)</th><th>V̇ = const. (Kolbenpumpe)</th></tr></thead>
+    <tbody>
+      <tr><td>Was sich ändert</td><td>Filtratstrom sinkt mit wachsendem Kuchen</td><td>Druck steigt mit wachsendem Kuchen</td></tr>
+      <tr><td>Gleichung</td><td><span class="m">t ⁄ V = s V + b</span> (Ruth)</td><td><span class="m">Δp = (η V̇ ⁄ A) · (r<sub>c</sub> κ V̇ t ⁄ A + R<sub>m</sub>)</span>, linear in t</td></tr>
+      <tr><td>Auswertung</td><td>Steigung → r<sub>c</sub>, Achsenabschnitt → R<sub>m</sub></td><td>Steigung Δp(t) → r<sub>c</sub>, Startwert → R<sub>m</sub></td></tr>
+    </tbody>
+  </table>
+  <p>Kreiselpumpen liefern einen Zwischenfall nach ihrer Kennlinie. Der CVSF arbeitet mit Vakuum, also näherungsweise bei konstantem Δp.</p>
+</section>
+
+<!-- =====================================================================
+     TEIL F
+     ===================================================================== -->
+<div class="part" id="teil-f">
+  <p class="pl">Teil F</p>
+  <h2>Kinetik der mechanischen Entfeuchtung</h2>
+  <p>Teil C beschreibt, wie weit ein Kuchen im Gleichgewicht entfeuchtet. Teil F beschreibt, wie schnell, und wie viel Gas es kostet. Recherchierter Teil, Quellen am Ende jedes Abschnitts.</p>
+</div>
+
+<section id="f01">
+  <div class="shead"><span class="snum">F·01</span><h2>Ablauf der Gasdifferenzdruck-Entfeuchtung</h2></div>
+  <p class="lede">Vier Phasen: nichts, Verdrängung, Durchbruch, Restfeuchte.</p>
+  <ol>
+    <li><strong>Unterhalb des Eintrittsdrucks:</strong> <span class="m">Δp &lt; p<sub>ce</sub></span>, die Kapillarkraft hält die Flüssigkeit, S = 1 (<a class="xref" href="#c02">C·02</a>).</li>
+    <li><strong>Verdrängung:</strong> Gas dringt zuerst in die größten Poren ein und schiebt Flüssigkeit vor sich her. Die Sättigung sinkt schnell, der Kuchen entleert sich von oben.</li>
+    <li><strong>Gasdurchbruch:</strong> Sobald ein durchgehender Gaspfad besteht, strömt Gas auf der Filtratseite aus. Ab hier steigt der Gasdurchsatz stark, die Entfeuchtung wird langsamer.</li>
+    <li><strong>Annäherung an S<sub>∞</sub>:</strong> Zurück bleibt Flüssigkeit in Zwickeln, an Kontaktstellen und in feinen Poren. Sie lässt sich mechanisch kaum noch entfernen, nur thermisch (Teil H).</li>
+  </ol>
+  <div class="eq center">
+    <span class="tag">Reduzierte Sättigung</span>
+    <span class="m">S<sub>R</sub> = <span class="fr"><span class="n">S − S<sub>∞</sub></span><span class="d">1 − S<sub>∞</sub></span></span></span>
+  </div>
+  <p>S<sub>R</sub> läuft von 1 (Beginn) gegen 0 (remanente Sättigung). Sie ist die Größe, mit der Kapillardruckkurve (<a class="xref" href="#c05">C·05</a>), relative Permeabilitäten und Kinetik formuliert werden.</p>
+  <p class="figcap">Quellen: Wakeman, „Low-pressure dewatering kinetics of incompressible filter cakes“, Int. J. Miner. Process. 1979; Anlauf, Mechanische Flüssigkeitsabtrennung (Kapitel Entfeuchtung inkompressibler Kuchen); VDI 2762-3.</p>
+</section>
+
+<section id="f02">
+  <div class="shead"><span class="snum">F·02</span><h2>Kapillarzahl und remanente Sättigung</h2></div>
+  <p class="lede">Treibende Druckkraft gegen haltende Kapillarkraft, als eine dimensionslose Zahl.</p>
+  <div class="eq center">
+    <span class="tag">Kapillarzahl für Filterkuchen</span>
+    <span class="m">N<sub>cap</sub> = <span class="fr"><span class="n">ε<sup>3</sup> · d<sup>2</sup> · (Δp + ρ<sub>L</sub> g L)</span><span class="d">(1 − ε)<sup>2</sup> · L · γ</span></span></span>
+  </div>
+  <p>Der Faktor <span class="m">ε<sup>3</sup> d<sup>2</sup> ⁄ (1 − ε)<sup>2</sup></span> ist bis auf die Kozeny-Konstante die Permeabilität aus <a class="xref" href="#a01">A·01</a>. N<sub>cap</sub> vergleicht also den viskosen Druckgradienten mit dem Kapillardruck. Großer Druck, grobe Partikel und dünne Kuchen geben große N<sub>cap</sub>.</p>
+  <div class="eq center">
+    <span class="tag">Empirische Korrelation für grobe, benetzbare Kuchen, N<sub>cap</sub> ≥ 10<sup>−4</sup></span>
+    <span class="m">S<sub>∞</sub> = 0,155 · <span class="op">(</span>1 + 0,031 · N<sub>cap</sub><sup>−0,49</sup><span class="op">)</span></span>
+  </div>
+  <p>Mit steigender Kapillarzahl sinkt S<sub>∞</sub> und nähert sich dem Grenzwert 0,155. Der Grenzwert ist die Zwickelflüssigkeit, die auch bei beliebig hohem Druck nicht ausgetragen wird. Die Korrelation ist empirisch und gilt nicht ohne Prüfung für Nanopartikel, schlecht benetzende Systeme oder kompressible Kuchen.</p>
+  <p class="figcap">Quellen: Wakeman 1979; Carleton und Mehta, Empirical correlations for the prediction of cake dewatering characteristics (Filtr. Sep. 1983), wiedergegeben u. a. in der Literatur zur Druckfilter-Auslegung.</p>
+</section>
+
+<section id="f03">
+  <div class="shead"><span class="snum">F·03</span><h2>Entfeuchtungskinetik und ihre Zeitskala</h2></div>
+  <p class="lede">Wakeman fasst alle Entfeuchtungskurven über eine dimensionslose Zeit zu einer Kurvenschar zusammen.</p>
+  <div class="eq center">
+    <span class="tag">Dimensionslose Entfeuchtungszeit nach Wakeman</span>
+    <span class="m">θ = <span class="fr"><span class="n">k · p<sub>b</sub> · t</span><span class="d">η<sub>L</sub> · ε · L<sup>2</sup> · (1 − S<sub>∞</sub>)</span></span></span>
+  </div>
+  <p>mit Permeabilität <span class="m">k</span>, Eintrittsdruck <span class="m">p<sub>b</sub></span> (entspricht p<sub>ce</sub>), Viskosität <span class="m">η<sub>L</sub></span>, Kuchendicke <span class="m">L</span>. S<sub>R</sub> über θ ergibt für einen Satz von Druckverhältnissen Δp ⁄ p<sub>b</sub> eine Kurvenschar, die vom einzelnen Material unabhängig ist.</p>
+  <p><strong>Was man daraus ohne Rechnung abliest:</strong></p>
+  <ul>
+    <li><strong>Kuchendicke quadratisch:</strong> <span class="m">t ∝ L<sup>2</sup></span>. Doppelt so dicker Kuchen braucht für dieselbe Restsättigung die vierfache Zeit (doppelter Weg, halber Druckgradient).</li>
+    <li><strong>Viskosität linear:</strong> <span class="m">t ∝ η<sub>L</sub></span>. Warme Flüssigkeit oder Lösemittelwäsche beschleunigt.</li>
+    <li><strong>Partikelgröße:</strong> <span class="m">k ∝ d<sup>2</sup></span>, <span class="m">p<sub>b</sub> ∝ 1 ⁄ d</span>. Feine Kuchen entfeuchten langsamer und erreichen bei gleichem Δp eine geringere Entsättigung.</li>
+  </ul>
+  <p>Im CVSF begrenzt die Verweilzeit im Entfeuchtungsmodul die erreichbare Sättigung. Deshalb liegt die tatsächliche Sättigung über dem Gleichgewichtswert der Kapillardruckkurve (vgl. <a class="xref" href="#c05">C·05</a>).</p>
+  <p class="figcap">Quellen: Wakeman 1979 (Modelle für variablen und konstanten Druckverlust); Darstellung der Zeitdefinition nach Lehrunterlagen zur Fest-Flüssig-Trennung. Je nach Quelle variieren Schreibweise und Bezugsgrößen leicht.</p>
+</section>
+
+<section id="f04">
+  <div class="shead"><span class="snum">F·04</span><h2>Gasdurchsatz und relative Permeabilität</h2></div>
+  <p class="lede">Nach dem Durchbruch strömen Gas und Flüssigkeit gleichzeitig. Jede Phase sieht nur ihren Teil des Porenraums.</p>
+  <div class="eq center">
+    <span class="tag">Brooks-Corey, relative Permeabilitäten</span>
+    <span class="m">k<sub>r,L</sub> = S<sub>R</sub><sup>(2 + 3λ) ⁄ λ</sup>
+      &nbsp;&nbsp;&nbsp;&nbsp;
+      k<sub>r,G</sub> = (1 − S<sub>R</sub>)<sup>2</sup> · <span class="op">(</span>1 − S<sub>R</sub><sup>(2 + λ) ⁄ λ</sup><span class="op">)</span></span>
+  </div>
+  <p>λ ist derselbe Porengrößenverteilungsindex wie in der Kapillardruckkurve (<a class="xref" href="#c05">C·05</a>). Mit sinkendem S<sub>R</sub> fällt k<sub>r,L</sub> steil, k<sub>r,G</sub> steigt. Gegen Ende fließt fast nur noch Gas: hoher Gasverbrauch bei geringem Entfeuchtungsgewinn.</p>
+  <div class="eq center">
+    <span class="tag">Darcy für ein ideales Gas, isotherm, bezogen auf den Austrittsdruck p<sub>2</sub></span>
+    <span class="m">v<sub>G,2</sub> = <span class="fr"><span class="n">k · k<sub>r,G</sub></span><span class="d">η<sub>G</sub></span></span> ·
+      <span class="fr"><span class="n">p<sub>1</sub><sup>2</sup> − p<sub>2</sub><sup>2</sup></span><span class="d">2 · L · p<sub>2</sub></span></span></span>
+  </div>
+  <p>Das Quadrat der Drücke kommt daher, dass der Gasvolumenstrom entlang des Kuchens mit sinkendem Druck zunimmt (Massenstrom konstant). Bei Vakuum ist p<sub>2</sub> klein, deshalb ist der Volumenstrom an der Pumpe groß: Die Vakuumpumpe wird nach dem Gasdurchsatz ausgelegt.</p>
+  <p class="figcap">Quellen: Brooks und Corey (Hydraulic properties of porous media, 1964) in der Form der Entfeuchtungsmodellierung; kompressible Darcy-Gleichung als Standardherleitung (Massenerhaltung, ideales Gas, isotherm).</p>
+</section>
+
+<section id="f05">
+  <div class="shead"><span class="snum">F·05</span><h2>Schrumpfrisse</h2></div>
+  <p class="lede">Ein Riss ist ein Kurzschluss für das Gas.</p>
+  <p><strong>Ursache:</strong> Bei der Entsättigung ziehen Flüssigkeitsbrücken die Partikel zusammen; der Kuchen will schrumpfen. Haftung am Filtermedium und an der Wand verhindert das freie Schrumpfen, es entstehen Zugspannungen. Übersteigen sie die Kuchenfestigkeit, reißt der Kuchen. Feine, kompressible Kuchen sind besonders betroffen, weil dort die Kapillarkräfte groß sind.</p>
+  <p><strong>Folgen:</strong> Das Gas strömt durch die Risse am feuchten Kuchen vorbei. Gasverbrauch steigt, Restfeuchte bleibt hoch und ungleichmäßig, eine nachfolgende Wäsche kanalisiert.</p>
+  <p><strong>Gegenmaßnahmen:</strong></p>
+  <ul>
+    <li>Kuchen vor oder während der Gasdurchströmung mechanisch verdichten bzw. glätten (z. B. Andrückwalzen, Pressmembran)</li>
+    <li>dünnere, gleichmäßige Kuchen, schonender Druckanstieg</li>
+    <li>Oberflächenspannung senken (Lösemittelwäsche), damit die Kapillarkräfte kleiner werden</li>
+  </ul>
+  <p class="figcap">Quelle: Anlauf, Mechanische Flüssigkeitsabtrennung, Abschnitt zur Rissbildung in Filterkuchen. Maßnahmen sind verfahrensabhängig, eine universelle Lösung gibt es nicht.</p>
+</section>
+
+<!-- =====================================================================
+     TEIL G
+     ===================================================================== -->
+<div class="part" id="teil-g">
+  <p class="pl">Teil G</p>
+  <h2>Waschtheorie</h2>
+  <p>Gewaschen wird, um gelöste Verunreinigungen der Mutterlauge aus dem Kuchen zu entfernen oder um das Lösemittel zu tauschen. Die Waschkurve ist das zentrale Diagramm: Sie zeigt, wie nahe ein realer Kuchen der idealen Verdrängung kommt. Recherchierter Teil, Quellen am Ende jedes Abschnitts.</p>
+</div>
+
+<section id="g01">
+  <div class="shead"><span class="snum">G·01</span><h2>Waschverhältnis und Waschkurve</h2></div>
+  <p class="lede">Waschflüssigkeit wird in Porenvolumina gezählt.</p>
+  <div class="eq center">
+    <span class="tag">Waschverhältnis</span>
+    <span class="m">W = <span class="fr"><span class="n">V<sub>W</sub></span><span class="d">V<sub>Pore</sub></span></span> =
+      <span class="fr"><span class="n">V̇<sub>W</sub> · t<sub>W</sub></span><span class="d">A · L · ε</span></span></span>
+  </div>
+  <p>Daneben sind massenbezogene Waschverhältnisse üblich (Waschflüssigkeit je Trockenfeststoff). Die <strong>Waschkurve</strong> trägt die Konzentration im austretenden Waschfiltrat, bezogen auf die Mutterlauge, über W auf: <span class="m">c ⁄ c<sub>0</sub> = f(W)</span>.</p>
+
+  <div class="fig">
+    <p class="figtitle">Waschkurve, ideale Grenzfälle und realer Verlauf (Schema)</p>
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Waschkurve: Konzentration im Waschfiltrat über dem Waschverhältnis (Schema)" viewBox="0 0 400 300" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <line x1="50" y1="260" x2="385" y2="260" stroke="#16232B" stroke-width="1.5"/>
+  <line x1="50" y1="260" x2="50" y2="12" stroke="#16232B" stroke-width="1.5"/>
+  <polygon points="385,260 377,256 377,264" fill="#16232B"/>
+  <polygon points="50,12 46,20 54,20" fill="#16232B"/>
+  <text x="384" y="297" text-anchor="end">Waschverhältnis W</text>
+  <text x="58" y="20">c ⁄ c<tspan baseline-shift="sub" font-size="10">0</tspan></text>
+  <line x1="50" y1="260" x2="50" y2="265" stroke="#16232B"/>
+  <text x="50" y="279" text-anchor="middle">0</text>
+  <line x1="160" y1="260" x2="160" y2="265" stroke="#16232B"/>
+  <text x="160" y="279" text-anchor="middle">1</text>
+  <line x1="270" y1="260" x2="270" y2="265" stroke="#16232B"/>
+  <text x="270" y="279" text-anchor="middle">2</text>
+  <line x1="380" y1="260" x2="380" y2="265" stroke="#16232B"/>
+  <text x="380" y="279" text-anchor="middle">3</text>
+  <text x="44" y="44" text-anchor="end">1</text>
+  <path d="M50,40 L160,40 L160,260 L380,260" fill="none" stroke="#4C6070" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <path d="M50.0,40.0 L55.5,50.7 L61.0,60.9 L66.5,70.6 L72.0,79.9 L77.5,88.7 L83.0,97.0 L88.5,105.0 L94.0,112.5 L99.5,119.7 L105.0,126.6 L110.5,133.1 L116.0,139.3 L121.5,145.1 L127.0,150.8 L132.5,156.1 L138.0,161.1 L143.5,166.0 L149.0,170.6 L154.5,174.9 L160.0,179.1 L165.5,183.0 L171.0,186.8 L176.5,190.3 L182.0,193.7 L187.5,197.0 L193.0,200.0 L198.5,203.0 L204.0,205.7 L209.5,208.4 L215.0,210.9 L220.5,213.3 L226.0,215.6 L231.5,217.7 L237.0,219.8 L242.5,221.8 L248.0,223.6 L253.5,225.4 L259.0,227.1 L264.5,228.7 L270.0,230.2 L275.5,231.7 L281.0,233.1 L286.5,234.4 L292.0,235.6 L297.5,236.8 L303.0,237.9 L308.5,239.0 L314.0,240.0 L319.5,241.0 L325.0,241.9 L330.5,242.8 L336.0,243.7 L341.5,244.5 L347.0,245.2 L352.5,245.9 L358.0,246.6 L363.5,247.3 L369.0,247.9 L374.5,248.5 L380.0,249.0" fill="none" stroke="#2E75A8" stroke-width="1.8" stroke-dasharray="2 4"/>
+  <path d="M50.0,40.0 L52.8,40.0 L55.5,40.0 L58.3,40.0 L61.0,40.0 L63.8,40.0 L66.5,40.0 L69.3,40.0 L72.0,40.0 L74.8,40.0 L77.5,40.0 L80.3,40.0 L83.0,40.0 L85.8,40.0 L88.5,40.0 L91.3,40.0 L94.0,40.1 L96.8,40.2 L99.5,40.3 L102.3,40.6 L105.0,41.1 L107.8,42.6 L110.5,44.5 L113.3,46.6 L116.0,49.2 L118.8,52.3 L121.5,55.8 L124.3,59.8 L127.0,64.3 L129.8,69.3 L132.5,74.8 L135.3,80.6 L138.0,86.8 L140.8,93.4 L143.5,100.1 L146.3,107.0 L149.0,114.1 L151.8,121.2 L154.5,128.2 L157.3,135.2 L160.0,142.0 L162.8,148.7 L165.5,155.2 L168.3,161.5 L171.0,167.5 L173.8,173.2 L176.5,178.7 L179.3,183.8 L182.0,188.7 L184.8,193.2 L187.5,197.5 L190.3,201.5 L193.0,205.2 L195.8,208.7 L198.5,211.9 L201.3,214.8 L204.0,217.6 L206.8,220.1 L209.5,222.4 L212.3,224.5 L215.0,226.5 L217.8,228.3 L220.5,230.0 L223.3,231.5 L226.0,232.9 L228.8,234.2 L231.5,235.4 L234.3,236.4 L237.0,237.4 L239.8,238.4 L242.5,239.2 L245.3,240.0 L248.0,240.7 L250.8,241.4 L253.5,242.0 L256.3,242.6 L259.0,243.2 L261.8,243.7 L264.5,244.2 L267.3,244.6 L270.0,245.0 L272.8,245.4 L275.5,245.8 L278.3,246.2 L281.0,246.5 L283.8,246.8 L286.5,247.1 L289.3,247.4 L292.0,247.7 L294.8,248.0 L297.5,248.3 L300.3,248.5 L303.0,248.8 L305.8,249.0 L308.5,249.2 L311.3,249.5 L314.0,249.7 L316.8,249.9 L319.5,250.1 L322.3,250.3 L325.0,250.5 L327.8,250.7 L330.5,250.9 L333.3,251.0 L336.0,251.2 L338.8,251.4 L341.5,251.6 L344.3,251.7 L347.0,251.9 L349.8,252.0 L352.5,252.2 L355.3,252.3 L358.0,252.5 L360.8,252.6 L363.5,252.8 L366.3,252.9 L369.0,253.0 L371.8,253.2 L374.5,253.3 L377.3,253.4 L380.0,253.6" fill="none" stroke="#B8323F" stroke-width="3" stroke-linejoin="round"/>
+  <text x="259" y="139" fill="#2E75A8" font-size="11">ideale Verdünnung e<tspan baseline-shift="super" font-size="8">−W</tspan></text>
+  <text x="165.5" y="57.599999999999994" fill="#4C6070" font-size="11">ideale Verdrängung</text>
+  <text x="259" y="216" fill="#B8323F" font-size="11">reale Waschkurve</text>
+</svg>
+    <p class="figcap">Rot: realer Verlauf mit Verdrängungsplateau, Ablösen um W ≈ 1 (Dispersion) und flachem Auslauf (Diffusion). Grau gestrichelt: ideale Verdrängung, Stufe bei W = 1. Blau gepunktet: ideale Verdünnung, e<sup>−W</sup>.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>Bereich</th><th>Mechanismus</th></tr></thead>
+    <tbody>
+      <tr><td>Plateau, W &lt; 1</td><td>Verdrängung: Austritt unverdünnter Mutterlauge</td></tr>
+      <tr><td>Abfall um W ≈ 1</td><td>Durchbruch der Waschfront; die Breite des Übergangs ist ein Maß für die Dispersion</td></tr>
+      <tr><td>Flacher Auslauf, W &gt; 1,5</td><td>Diffusion aus nicht durchströmten Poren, langsam, kostet viel Waschflüssigkeit</td></tr>
+    </tbody>
+  </table>
+  <div class="eq center">
+    <span class="tag">Waschwirkung</span>
+    <span class="m">M<sub>aus</sub> = ∫<sub>0</sub><sup>V<sub>W</sub></sup> c dV
+      &nbsp;&nbsp;&nbsp;&nbsp; η<sub>W</sub> = <span class="fr"><span class="n">M<sub>aus</sub></span><span class="d">M<sub>anfangs</sub></span></span></span>
+  </div>
+  <p>Die Fläche unter der Waschkurve ist die ausgewaschene Menge. 1 − c ⁄ c<sub>0</sub> beschreibt nur die momentane Austrittskonzentration, nicht den Anteil der insgesamt entfernten Menge.</p>
+  <p class="figcap">Quellen: Rhodes, Ind. Eng. Chem. 1934 (Waschkurve); Wakeman und Rushton zur Kuchenwäsche; Übersicht in Org. Process Res. Dev. 2022, doi:10.1021/acs.oprd.2c00165.</p>
+</section>
+
+<section id="g02">
+  <div class="shead"><span class="snum">G·02</span><h2>Ideale Verdrängung, ideale Verdünnung, Mehrstufenwäsche</h2></div>
+  <p class="lede">Zwei Grenzfälle, zwischen denen jeder reale Waschvorgang liegt.</p>
+  <div class="two">
+    <div>
+      <h3>Ideale Verdrängungswäsche</h3>
+      <p>Pfropfenströmung mit scharfer Front. Ein Porenvolumen Waschflüssigkeit ersetzt genau ein Porenvolumen Mutterlauge.</p>
+      <div class="eq"><span class="m">c ⁄ c<sub>0</sub> = 1 für W &lt; 1, &nbsp; 0 für W &gt; 1</span></div>
+    </div>
+    <div>
+      <h3>Ideale Verdünnungswäsche</h3>
+      <p>Vollständige Durchmischung von Waschflüssigkeit und Porenflüssigkeit, kontinuierlich.</p>
+      <div class="eq"><span class="m">c ⁄ c<sub>0</sub> = e<sup>−W</sup></span></div>
+    </div>
+  </div>
+  <p>Bei W = 1 sind nach idealer Verdrängung 100 % entfernt, nach idealer Verdünnung erst 63 %. Für 99 % braucht die Verdünnungswäsche W = ln 100 ≈ 4,6.</p>
+
+  <div class="note">
+    <h4>Anmaischwäsche (Reslurry) in Stufen</h4>
+    <p>Der Kuchen wird mit Waschflüssigkeit vollständig aufgeschlämmt und erneut abgetrennt. Mit Restflüssigkeit <span class="m">V<sub>R</sub></span> im Kuchen und Waschvolumen <span class="m">V<sub>W</sub></span> je Stufe, ideal gemischt:</p>
+    <div class="eq center" style="border-left-color:var(--oxblood)">
+      <span class="m"><span class="fr"><span class="n">c<sub>n</sub></span><span class="d">c<sub>0</sub></span></span> = <span class="op">(</span><span class="fr"><span class="n">V<sub>R</sub></span><span class="d">V<sub>R</sub> + V<sub>W</sub></span></span><span class="op">)</span><sup>n</sup></span>
+    </div>
+    <p>Beispiel: Drei Porenvolumina Waschflüssigkeit in einer Stufe ergeben 1 ⁄ 4 = 25 % Rest, in drei Stufen zu je einem Porenvolumen (1 ⁄ 2)<sup>3</sup> = 12,5 %. <strong>Aufteilen lohnt sich.</strong> Gegenstromwäsche spart zusätzlich Frischwasser, weil jede Stufe mit der schon beladenen Flüssigkeit der Folgestufe vorgewaschen wird; ihre Restkonzentration folgt aus Stufenbilanzen, nicht aus der Formel oben.</p>
+  </div>
+  <p class="figcap">Quellen: Grenzfälle nach Wakeman, Rhodes; Reslurry-Bilanz und Erweiterungen in AIChE J. 1973, doi:10.1002/aic.690190112.</p>
+</section>
+
+<section id="g03">
+  <div class="shead"><span class="snum">G·03</span><h2>Dispersionsmodell</h2></div>
+  <p class="lede">Die reale Waschfront ist verschmiert. Das Dispersionsmodell beschreibt die Verschmierung mit einem Parameter.</p>
+  <div class="eq center">
+    <span class="tag">Eindimensionale Konvektion mit axialer Dispersion</span>
+    <span class="m"><span class="fr"><span class="n">∂c</span><span class="d">∂t</span></span> + u · <span class="fr"><span class="n">∂c</span><span class="d">∂z</span></span> = D<sub>L</sub> · <span class="fr"><span class="n">∂<sup>2</sup>c</span><span class="d">∂z<sup>2</sup></span></span></span>
+  </div>
+  <p>mit Porengeschwindigkeit <span class="m">u = v ⁄ ε</span> und axialem Dispersionskoeffizienten <span class="m">D<sub>L</sub></span>. Dimensionslos bleibt eine Kennzahl: die Péclet-Zahl <span class="m">Pe = u L ⁄ D<sub>L</sub></span> bzw. ihr Kehrwert, die Dispersionszahl <span class="m">Dn = D<sub>L</sub> ⁄ (u L)</span>. Bei großem Pe gilt näherungsweise</p>
+  <div class="eq center">
+    <span class="tag">Näherung für große Pe</span>
+    <span class="m"><span class="fr"><span class="n">c</span><span class="d">c<sub>0</sub></span></span> ≈ <span class="fr"><span class="n">1</span><span class="d">2</span></span> · erfc <span class="op">(</span><span class="fr"><span class="n">W − 1</span><span class="d">2 · √(W ⁄ Pe)</span></span><span class="op">)</span></span>
+  </div>
+  <p>Pe → ∞ ergibt die Stufe der idealen Verdrängung, kleines Pe nähert sich der Verdünnungswäsche. Dieselbe Gleichung und dieselbe Kennzahl treten in der Verweilzeitverteilung als Bodenstein-Zahl auf (<a class="xref" href="#m04">M·04</a>). Die Notation ist uneinheitlich: Manche Quellen bilden Pe mit der Leerrohrgeschwindigkeit, andere mit der Porengeschwindigkeit.</p>
+  <p class="figcap">Quellen: Wakeman, Dispersionsmodell der Kuchenwäsche; Übersichten in Org. Process Res. Dev., doi:10.1021/acs.oprd.2c00165 und doi:10.1021/acs.oprd.3c00480. Die erfc-Form ist der führende Term der Lösung für eine Sprungverdrängung im halbunendlichen Bett.</p>
+</section>
+
+<section id="g04">
+  <div class="shead"><span class="snum">G·04</span><h2>Warum reale Kuchen nicht ideal verdrängen</h2></div>
+  <p class="lede">Zwei Gruppen von Ursachen: Dispersion verschmiert die Front, Diffusion erzeugt den Auslauf.</p>
+  <table>
+    <thead><tr><th>Anteil</th><th>Ursache</th><th>Sichtbar in der Waschkurve als</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3">Dispersion</td><td>axiale Dispersion (Geschwindigkeitsprofile in den Poren, Vermischung an Verzweigungen)</td><td rowspan="3">frühes Ablösen vom Plateau, breiter Übergang um W ≈ 1</td></tr>
+      <tr><td>Porengrößenverteilung: große Poren werden schneller durchströmt</td></tr>
+      <tr><td>Kanalbildung, Risse (<a class="xref" href="#f05">F·05</a>), ungleichmäßige Kuchenhöhe</td></tr>
+      <tr><td rowspan="3">Diffusion</td><td>Sackporen ohne Durchströmung</td><td rowspan="3">flacher, langer Auslauf bei W &gt; 1,5</td></tr>
+      <tr><td>Zwickel an Partikelkontakten</td></tr>
+      <tr><td>intrapartikuläre Poren poröser Partikel</td></tr>
+    </tbody>
+  </table>
+  <p>Wakeman und Rushton beschreiben den Kuchen als Bündel paralleler Kanäle mit Pfropfenströmung in den Hauptkanälen und diffusiver Nachlieferung aus Seitenporen. Das erklärt beide Abschnitte der realen Kurve. Für den Diffusionsanteil ist die Zeitskala <span class="m">t ∼ δ<sup>2</sup> ⁄ D</span> entscheidend (<a class="xref" href="#l01">L·01</a>): Langsames Waschen mit Pausen kann wirksamer sein als mehr Waschflüssigkeit.</p>
+  <p class="figcap">Quellen: Wakeman und Rushton (Kanalmodell); Org. Process Res. Dev. 2022, doi:10.1021/acs.oprd.2c00165; Übersicht PMC9764418.</p>
+</section>
+<!-- =====================================================================
+     TEIL H
+     ===================================================================== -->
+<div class="part" id="teil-h">
+  <p class="pl">Teil H</p>
+  <h2>Trocknung</h2>
+  <p>Was die mechanische Entfeuchtung (Teil F) zurücklässt, wird thermisch entfernt. Trocknung ist gekoppelter Wärme- und Stofftransport (Teile K und L). Recherchierter Teil, Quellen am Ende jedes Abschnitts.</p>
+</div>
+
+<section id="h01">
+  <div class="shead"><span class="snum">H·01</span><h2>Drei Wege der Wärmezufuhr</h2></div>
+  <p class="lede">Die Verdampfungsenthalpie muss ins Gut, der Dampf muss heraus. Die Trocknerbauart folgt daraus, wie die Wärme kommt.</p>
+  <table>
+    <thead><tr><th>Art</th><th>Prinzip</th><th>Vorteile</th><th>Nachteile</th><th>Beispiele</th></tr></thead>
+    <tbody>
+      <tr><td>Konvektiv</td><td>Heißes Gas überträgt Wärme an die Oberfläche und trägt den Dampf ab</td><td>einfach, kontinuierlich, für viele Güter; Gas übernimmt Wärme- und Dampftransport</td><td>großer Abluftstrom, Abluftverluste, Staubaustrag, Temperaturbelastung</td><td>Band-, Wirbelschicht-, Sprüh-, Drehrohrtrockner</td></tr>
+      <tr><td>Konduktiv (Kontakt)</td><td>Wärmeleitung von beheizten Flächen ins Gut</td><td>wenig oder kein Trägergas, gut unter Vakuum, Lösemittelrückgewinnung einfach, energetisch günstig</td><td>begrenzte Kontaktfläche, Anbackungen, ungleichmäßig ohne Durchmischung</td><td>Schaufel-, Teller-, Walzen-, Vakuumkontakttrockner, Nutschentrockner</td></tr>
+      <tr><td>Strahlung</td><td>Infrarot wird an der Oberfläche absorbiert</td><td>schnell, berührungslos, gezielt, gut für dünne Schichten</td><td>geringe Eindringtiefe, Abschattung, lokale Überhitzung</td><td>IR-Strahler über Bändern, Lackierung</td></tr>
+    </tbody>
+  </table>
+  <p>Mikrowellentrocknung wird oft zur Strahlung gezählt, ist streng genommen aber dielektrische Erwärmung im Inneren des Gutes. In der Praxis werden die Arten kombiniert, z. B. konvektiv vorgetrocknet und konduktiv unter Vakuum nachgetrocknet.</p>
+  <p class="figcap">Quelle: Mujumdar, Handbook of Industrial Drying; Krischer und Kast, Die wissenschaftlichen Grundlagen der Trocknungstechnik.</p>
+</section>
+
+<section id="h02">
+  <div class="shead"><span class="snum">H·02</span><h2>Trocknungsverlaufskurve</h2></div>
+  <p class="lede">Trocknungsgeschwindigkeit über Gutsfeuchte: ein Plateau, ein Knick, ein fallender Ast.</p>
+  <div class="fig">
+    <p class="figtitle">Trocknungsverlaufskurve (Schema)</p>
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trocknungsverlaufskurve: Trocknungsgeschwindigkeit über der Gutsfeuchte (Schema)" viewBox="0 0 400 300" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <line x1="50" y1="260" x2="385" y2="260" stroke="#16232B" stroke-width="1.5"/>
+  <line x1="50" y1="260" x2="50" y2="12" stroke="#16232B" stroke-width="1.5"/>
+  <polygon points="385,260 377,256 377,264" fill="#16232B"/>
+  <polygon points="50,12 46,20 54,20" fill="#16232B"/>
+  <text x="384" y="297" text-anchor="end">Gutsfeuchte X</text>
+  <text x="58" y="20">Trocknungsgeschwindigkeit ṁ</text>
+  <line x1="194" y1="100" x2="194" y2="260" stroke="#C3CDD3" stroke-dasharray="3 4"/>
+  <text x="194" y="279" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">kr</tspan></text>
+  <text x="75.6" y="279" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">eq</tspan></text>
+  <text x="344.40000000000003" y="279" text-anchor="middle">X<tspan baseline-shift="sub" font-size="10">0</tspan></text>
+  <path d="M75.6,260.0 L77.3,259.8 L79.0,259.5 L80.6,259.0 L82.3,258.4 L84.0,257.7 L85.7,256.9 L87.4,256.0 L89.0,255.1 L90.7,254.1 L92.4,253.0 L94.1,251.8 L95.8,250.6 L97.4,249.3 L99.1,247.9 L100.8,246.5 L102.5,245.1 L104.2,243.6 L105.8,242.0 L107.5,240.4 L109.2,238.7 L110.9,236.9 L112.6,235.2 L114.2,233.3 L115.9,231.5 L117.6,229.5 L119.3,227.6 L121.0,225.5 L122.6,223.5 L124.3,221.4 L126.0,219.2 L127.7,217.0 L129.4,214.8 L131.0,212.5 L132.7,210.2 L134.4,207.8 L136.1,205.4 L137.8,202.9 L139.4,200.4 L141.1,197.9 L142.8,195.4 L144.5,192.7 L146.2,190.1 L147.8,187.4 L149.5,184.7 L151.2,181.9 L152.9,179.2 L154.6,176.3 L156.2,173.5 L157.9,170.6 L159.6,167.6 L161.3,164.6 L163.0,161.6 L164.6,158.6 L166.3,155.5 L168.0,152.4 L169.7,149.2 L171.4,146.1 L173.0,142.9 L174.7,139.6 L176.4,136.3 L178.1,133.0 L179.8,129.7 L181.4,126.3 L183.1,122.9 L184.8,119.4 L186.5,115.9 L188.2,112.4 L189.8,108.9 L191.5,105.3 L193.2,101.7 L194.9,100.0 L196.6,100.0 L198.2,100.0 L199.9,100.0 L201.6,100.0 L203.3,100.0 L205.0,100.0 L206.6,100.0 L208.3,100.0 L210.0,100.0 L211.7,100.0 L213.4,100.0 L215.0,100.0 L216.7,100.0 L218.4,100.0 L220.1,100.0 L221.8,100.0 L223.4,100.0 L225.1,100.0 L226.8,100.0 L228.5,100.0 L230.2,100.0 L231.8,100.0 L233.5,100.0 L235.2,100.0 L236.9,100.0 L238.6,100.0 L240.2,100.0 L241.9,100.0 L243.6,100.0 L245.3,100.0 L247.0,100.0 L248.6,100.0 L250.3,100.0 L252.0,100.0 L253.7,100.0 L255.4,100.0 L257.0,100.0 L258.7,100.0 L260.4,100.0 L262.1,100.0 L263.8,100.0 L265.4,100.0 L267.1,100.0 L268.8,100.0 L270.5,100.0 L272.2,100.0 L273.8,100.0 L275.5,100.0 L277.2,100.0 L278.9,100.0 L280.6,100.0 L282.2,100.0 L283.9,100.0 L285.6,100.0 L287.3,100.0 L289.0,100.0 L290.6,100.0 L292.3,100.0 L294.0,100.0 L295.7,100.0 L297.4,100.0 L299.0,100.0 L300.7,100.0 L302.4,100.0 L304.1,100.0 L305.8,100.0 L307.4,100.0 L309.1,100.0 L310.8,100.0 L312.5,100.0 L314.2,100.0 L315.8,100.0 L317.5,100.0 L319.2,100.0 L320.9,100.0 L322.6,100.0 L324.2,100.0 L325.9,101.9 L327.6,106.3 L329.3,110.6 L331.0,115.0 L332.6,119.4 L334.3,123.8 L336.0,128.1 L337.7,132.5 L339.4,136.9 L341.0,141.2 L342.7,145.6 L344.4,150.0" fill="none" stroke="#B8323F" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="75.6" cy="260" r="3.5" fill="#B8323F"/>
+  <text x="261.20000000000005" y="78" text-anchor="middle" font-size="11" fill="#4C6070">1. Abschnitt</text>
+  <text x="130" y="160" text-anchor="middle" font-size="11" fill="#4C6070">2. Abschnitt</text>
+  <path d="M306,210 L226,210" stroke="#4C6070" stroke-width="1.2"/><polygon points="226,210 234,206 234,214" fill="#4C6070"/>
+  <text x="266" y="204" text-anchor="middle" font-size="11" fill="#4C6070">Zeit</text>
+</svg>
+    <p class="figcap">Gutsfeuchte X auf Trockenmasse bezogen (kg Wasser je kg Trockenstoff). Die Trocknung läuft im Diagramm von rechts nach links.</p>
+  </div>
+  <h3>Anwärmphase</h3>
+  <p>Das Gut erwärmt sich auf die Beharrungstemperatur; die Rate steigt (oder fällt, wenn das Gut wärmer eingebracht wurde).</p>
+  <h3>1. Trocknungsabschnitt: konstante Rate</h3>
+  <p>Die Oberfläche ist vollständig mit Flüssigkeit benetzt und verhält sich wie eine freie Wasseroberfläche. Sie nimmt die <strong>Kühlgrenztemperatur</strong> an (bei Luft-Wasser praktisch die Feuchtkugeltemperatur). Die Rate hängt nur von den äußeren Bedingungen ab, nicht vom Gut:</p>
+  <div class="eq center">
+    <span class="tag">Rate im 1. Abschnitt</span>
+    <span class="m">ṁ = β · ρ<sub>G</sub> · (Y<sub>s</sub> − Y<sub>∞</sub>) = <span class="fr"><span class="n">α · (T<sub>G</sub> − T<sub>KG</sub>)</span><span class="d">Δh<sub>v</sub></span></span></span>
+  </div>
+  <p>mit Stoffübergangskoeffizient β, Gasdichte ρ<sub>G</sub>, Gasbeladung an der Oberfläche Y<sub>s</sub> (Sättigung bei T<sub>KG</sub>) und in der Kernströmung Y<sub>∞</sub>, Wärmeübergangskoeffizient α und Verdampfungsenthalpie Δh<sub>v</sub>. Höhere Gastemperatur, trockeneres Gas und höhere Anströmgeschwindigkeit beschleunigen.</p>
+  <h3>Knickpunkt X<sub>kr</sub></h3>
+  <p>Die Flüssigkeit wird nicht mehr schnell genug an die Oberfläche nachgeliefert; die Oberfläche trocknet stellenweise ab. X<sub>kr</sub> ist keine Stoffkonstante: Er hängt von Schichtdicke und Trocknungsintensität ab.</p>
+  <h3>2. Trocknungsabschnitt: fallende Rate</h3>
+  <p>Der Trocknungsspiegel wandert ins Gut. Wärme muss durch die trockene Schicht hinein, Dampf durch sie heraus; dazu kommen Kapillartransport und Diffusion im Feststoff. Die Rate wird von inneren Widerständen bestimmt, die Guttemperatur steigt über die Kühlgrenztemperatur.</p>
+  <h3>Gleichgewichtsfeuchte X<sub>eq</sub></h3>
+  <p>Bei gegebener Temperatur und relativer Gasfeuchte stellt sich das Sorptionsgleichgewicht ein; die Rate geht gegen null. X<sub>eq</sub> folgt aus der Sorptionsisotherme. Tiefer trocknen geht nur mit trockenerem oder wärmerem Gas oder mit Vakuum.</p>
+  <div class="note">
+    <h4>Normierte Trocknungsverlaufskurve nach van Meel</h4>
+    <div class="eq center" style="border-left-color:var(--oxblood)">
+      <span class="m">ν = <span class="fr"><span class="n">ṁ</span><span class="d">ṁ<sub>I</sub></span></span>
+        &nbsp;&nbsp;&nbsp;&nbsp; η = <span class="fr"><span class="n">X − X<sub>eq</sub></span><span class="d">X<sub>kr</sub> − X<sub>eq</sub></span></span></span>
+    </div>
+    <p>Rate bezogen auf die Rate des 1. Abschnitts, Feuchte bezogen auf den Bereich zwischen Knickpunkt und Gleichgewicht. Für ein Gut fallen Kurven bei verschiedenen Trocknungsbedingungen näherungsweise auf eine Kurve ν(η). Das spart Versuche, ist aber keine universelle Materialkurve.</p>
+  </div>
+  <p class="figcap">Quellen: Mujumdar, Lehrunterlagen ME5202 (van-Meel-Normierung); Krischer und Kast; VDI-Wärmeatlas, Kapitel Trocknung.</p>
+</section>
+
+<section id="h03">
+  <div class="shead"><span class="snum">H·03</span><h2>Phasendiagramm von Wasser</h2></div>
+  <p class="lede">Drei Kurven, zwei Punkte. Unterhalb des Tripelpunktdrucks gibt es kein flüssiges Wasser.</p>
+  <div class="fig">
+    <p class="figtitle">p-T-Diagramm von Wasser (Schema, nicht maßstäblich)</p>
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phasendiagramm von Wasser, p über T (Schema, nicht maßstäblich)" viewBox="0 0 400 300" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <line x1="50" y1="260" x2="385" y2="260" stroke="#16232B" stroke-width="1.5"/>
+  <line x1="50" y1="260" x2="50" y2="12" stroke="#16232B" stroke-width="1.5"/>
+  <polygon points="385,260 377,256 377,264" fill="#16232B"/>
+  <polygon points="50,12 46,20 54,20" fill="#16232B"/>
+  <text x="384" y="297" text-anchor="end">Temperatur T</text>
+  <text x="58" y="20">Druck p (log.)</text>
+  <path d="M60,252 Q120,232 170,190" fill="none" stroke="#2E75A8" stroke-width="3"/>
+  <path d="M170,190 L150,22" fill="none" stroke="#16232B" stroke-width="3"/>
+  <path d="M170,190 Q260,150 340,70" fill="none" stroke="#B8323F" stroke-width="3"/>
+  <circle cx="170" cy="190" r="5" fill="#16232B"/>
+  <circle cx="340" cy="70" r="5" fill="#16232B"/>
+  <text x="90" y="110" font-size="14" fill="#4C6070">fest</text>
+  <text x="215" y="80" font-size="14" fill="#4C6070">flüssig</text>
+  <text x="270" y="215" font-size="14" fill="#4C6070">gasförmig</text>
+  <text x="180" y="208" font-size="11">Tripelpunkt</text>
+  <text x="332" y="58" font-size="11" text-anchor="middle">kritischer Punkt</text>
+</svg>
+    <p class="figcap">Blau: Sublimationskurve (fest–gasförmig). Schwarz: Schmelzkurve (fest–flüssig), bei Wasser mit negativer Steigung. Rot: Dampfdruckkurve (flüssig–gasförmig), endet am kritischen Punkt.</p>
+  </div>
+  <table>
+    <thead><tr><th>Punkt</th><th>Temperatur</th><th>Druck</th><th>Bedeutung</th></tr></thead>
+    <tbody>
+      <tr><td>Tripelpunkt</td><td>273,16 K (0,01 °C)</td><td>611,657 Pa</td><td>Eis, Wasser und Dampf im Gleichgewicht</td></tr>
+      <tr><td>Kritischer Punkt</td><td>647,096 K (373,946 °C)</td><td>22,064 MPa</td><td>oberhalb keine Unterscheidung flüssig/gasförmig</td></tr>
+    </tbody>
+  </table>
+  <div class="eq center">
+    <span class="tag">Clausius-Clapeyron (ideales Gas, Kondensatvolumen vernachlässigt)</span>
+    <span class="m">ln <span class="fr"><span class="n">p<sub>2</sub></span><span class="d">p<sub>1</sub></span></span> = −<span class="fr"><span class="n">Δh</span><span class="d">R<sub>W</sub></span></span> · <span class="op">(</span><span class="fr"><span class="n">1</span><span class="d">T<sub>2</sub></span></span> − <span class="fr"><span class="n">1</span><span class="d">T<sub>1</sub></span></span><span class="op">)</span></span>
+  </div>
+  <p>Mit <span class="m">Δh<sub>sub</sub> ≈ 2,83 MJ kg<sup>−1</sup></span> und <span class="m">R<sub>W</sub> = 461,5 J kg<sup>−1</sup> K<sup>−1</sup></span>, ausgehend vom Tripelpunkt, ergibt sich für Eis bei −20 °C ein Sublimationsdruck von etwa 1 mbar. Das ist der Druckbereich der Gefriertrocknung.</p>
+  <p><strong>Schmelzkurve mit negativer Steigung:</strong> Eis hat ein größeres spezifisches Volumen als flüssiges Wasser, Δv beim Schmelzen ist negativ, also auch dp ⁄ dT (Clapeyron). Druck senkt den Schmelzpunkt.</p>
+  <p><strong>Vakuumtrocknung:</strong> Entlang der Dampfdruckkurve sinkt die Siedetemperatur mit dem Druck. Unter Vakuum verdampft Wasser bei niedriger Temperatur, schonend für temperaturempfindliche Produkte.</p>
+  <p class="figcap">Quellen: IAPWS-95, Wagner und Pruß, J. Phys. Chem. Ref. Data 31 (2002) 387 (Tripel- und kritischer Punkt); Clapeyron-Gleichung als Standardthermodynamik.</p>
+</section>
+
+<section id="h04">
+  <div class="shead"><span class="snum">H·04</span><h2>Gefriertrocknung</h2></div>
+  <p class="lede">Erst einfrieren, dann unterhalb des Tripelpunkts sublimieren, dann gebundenes Wasser desorbieren.</p>
+  <ol>
+    <li><strong>Einfrieren:</strong> Das Wasser kristallisiert zu Eis. Die Einfrierbedingungen bestimmen die Eiskristallgröße und damit die Porenstruktur, durch die später der Dampf entweicht.</li>
+    <li><strong>Primärtrocknung:</strong> Kammerdruck unter dem Tripelpunktdruck, das Eis sublimiert. Wärme wird für die Sublimationsenthalpie zugeführt, der Dampf am Kondensator ausgefroren. Die Produkttemperatur muss unter der Kollapstemperatur bleiben.</li>
+    <li><strong>Sekundärtrocknung:</strong> Nach dem Eis wird das an die Matrix gebundene Wasser durch Desorption entfernt, meist bei erhöhter Temperatur und niedrigem Druck.</li>
+  </ol>
+  <p><strong>Kollapstemperatur T<sub>c</sub> und Glasübergang T<sub>g</sub>′:</strong> Bei amorphen Produkten erweicht die gefrierkonzentrierte Matrix oberhalb von T<sub>g</sub>′; oberhalb der Kollapstemperatur verliert die poröse Struktur ihre Form. T<sub>c</sub> liegt meist etwas über T<sub>g</sub>′, beide hängen von der Formulierung ab.</p>
+  <div class="two">
+    <div><h3>Vorteile</h3><ul><li>sehr niedrige Produkttemperatur</li><li>Struktur und Wirkstoffe bleiben erhalten</li><li>poröses, gut rehydrierbares Produkt</li></ul></div>
+    <div><h3>Nachteile</h3><ul><li>lange Prozesszeiten (Stunden bis Tage)</li><li>hoher Energiebedarf für Kälte und Vakuum</li><li>teure Anlagen, Kollapsrisiko</li></ul></div>
+  </div>
+  <p class="figcap">Quellen: Tang und Pikal, Pharm. Res. 21 (2004) 191 (Auslegung der Gefriertrocknung, T<sub>c</sub> und T<sub>g</sub>′); Mujumdar, Handbook of Industrial Drying.</p>
+</section>
+
+<!-- =====================================================================
+     TEIL I
+     ===================================================================== -->
+<div class="part" id="teil-i">
+  <p class="pl">Teil I</p>
+  <h2>Statistik und Messunsicherheit</h2>
+  <p>Jede Zahl in der Verteidigung braucht eine Unsicherheit. Die typischen Nachfragen: Warum n − 1? Was ist der Unterschied zwischen Standardabweichung und Standardfehler? Wie pflanzt sich die Unsicherheit der Porosität in den Kuchenwiderstand fort? Recherchierter Teil, Quellen am Ende jedes Abschnitts.</p>
+</div>
+
+<section id="i01">
+  <div class="shead"><span class="snum">I·01</span><h2>Mittelwert, Standardabweichung, Standardfehler</h2></div>
+  <p class="lede">Die Standardabweichung beschreibt die Streuung der Einzelwerte, der Standardfehler die Unsicherheit des Mittelwerts.</p>
+  <div class="eq center">
+    <span class="tag">Stichprobe x<sub>1</sub> … x<sub>n</sub></span>
+    <span class="m">x̄ = <span class="fr"><span class="n">1</span><span class="d">n</span></span> Σ x<sub>i</sub>
+      &nbsp;&nbsp;&nbsp;&nbsp; s = <span class="op">√</span><span class="fr"><span class="n">Σ (x<sub>i</sub> − x̄)<sup>2</sup></span><span class="d">n − 1</span></span>
+      &nbsp;&nbsp;&nbsp;&nbsp; s<sub>x̄</sub> = <span class="fr"><span class="n">s</span><span class="d">√n</span></span></span>
+  </div>
+  <p><strong>Warum n − 1 (Bessel-Korrektur):</strong> Der Mittelwert wird aus denselben Daten geschätzt. Die Abweichungen x<sub>i</sub> − x̄ summieren sich zu null, nur n − 1 davon sind frei. Mit n im Nenner wäre die Varianz systematisch zu klein.</p>
+  <p><strong>s gegen s<sub>x̄</sub>:</strong> Mehr Messungen ändern s nicht (die Streuung des Verfahrens bleibt), verkleinern aber s<sub>x̄</sub> mit 1 ⁄ √n. Für die halbe Unsicherheit des Mittelwerts braucht man viermal so viele Messungen.</p>
+  <p class="figcap">Quellen: NIST/SEMATECH e-Handbook of Statistical Methods; DIN 1319.</p>
+</section>
+
+<section id="i02">
+  <div class="shead"><span class="snum">I·02</span><h2>Konfidenzintervall mit der t-Verteilung</h2></div>
+  <p class="lede">Bei wenigen Messungen ist s selbst unsicher. Die t-Verteilung macht das Intervall entsprechend breiter.</p>
+  <div class="eq center">
+    <span class="tag">Zweiseitiges Konfidenzintervall des Mittelwerts</span>
+    <span class="m">x̄ ± t<sub>1−α⁄2; n−1</sub> · <span class="fr"><span class="n">s</span><span class="d">√n</span></span></span>
+  </div>
+  <table>
+    <thead><tr><th>n</th><th>Freiheitsgrade f</th><th>t für 95 %, zweiseitig</th></tr></thead>
+    <tbody>
+      <tr><td>3</td><td>2</td><td>4,303</td></tr>
+      <tr><td>5</td><td>4</td><td>2,776</td></tr>
+      <tr><td>10</td><td>9</td><td>2,262</td></tr>
+      <tr><td>∞</td><td>∞</td><td>1,960 (Normalverteilung)</td></tr>
+    </tbody>
+  </table>
+  <p>Bei einer Dreifachbestimmung ist der t-Faktor mehr als doppelt so groß wie bei der Normalverteilung. <strong>Interpretation:</strong> Wird das Verfahren oft wiederholt, überdecken 95 % der so berechneten Intervalle den wahren Mittelwert. Voraussetzung: unabhängige, näherungsweise normalverteilte Messwerte.</p>
+  <div class="note">
+    <h4>Rechenbeispiel</h4>
+    <p>Fünf Nutschenversuche, α in 10<sup>12</sup> m kg<sup>−1</sup>: 2,1; 2,4; 2,2; 2,5; 2,3. Dann x̄ = 2,30, s = 0,158, s<sub>x̄</sub> = 0,071, Halbbreite 2,776 · 0,071 = 0,20. Ergebnis: <span class="m">α = (2,30 ± 0,20) · 10<sup>12</sup> m kg<sup>−1</sup></span> (95 %).</p>
+  </div>
+  <p class="figcap">Quellen: NIST/SEMATECH e-Handbook, Abschnitt Konfidenzintervalle; t-Werte aus der Student-t-Tabelle.</p>
+</section>
+
+<section id="i03">
+  <div class="shead"><span class="snum">I·03</span><h2>Wiederholbarkeit, Vergleichbarkeit, Richtigkeit</h2></div>
+  <p class="lede">Präzision hat Stufen, je nachdem, welche Bedingungen man ändert.</p>
+  <table>
+    <thead><tr><th>Begriff</th><th>Bedingungen</th></tr></thead>
+    <tbody>
+      <tr><td>Wiederholbarkeit (repeatability)</td><td>gleiches Verfahren, gleiches Labor, gleicher Bediener, gleiches Gerät, kurzer Zeitraum</td></tr>
+      <tr><td>Zwischenpräzision (intermediate precision)</td><td>gleiches Labor, aber anderer Tag, Bediener oder anderes Gerät</td></tr>
+      <tr><td>Vergleichbarkeit, Reproduzierbarkeit (reproducibility)</td><td>gleiches Verfahren, verschiedene Labore, Bediener und Geräte</td></tr>
+    </tbody>
+  </table>
+  <p>Die <strong>Wiederholgrenze</strong> <span class="m">r = 2,8 · s<sub>r</sub></span> ist die Differenz, die zwei Einzelwerte unter Wiederholbedingungen mit 95 % Wahrscheinlichkeit nicht überschreiten. Der Faktor kommt aus <span class="m">1,96 · √2 ≈ 2,8</span>: Die Differenz zweier Werte hat die Standardabweichung √2 · s<sub>r</sub>.</p>
+  <div class="two">
+    <div><h3>Zufällige Fehler</h3><p>schwanken unvorhersehbar um den Mittelwert, werden durch Mittelung kleiner. Sie bestimmen die <strong>Präzision</strong>.</p></div>
+    <div><h3>Systematische Fehler</h3><p>gerichtet, durch Mittelung nicht reduzierbar, nur durch Kalibrierung oder Korrektur. Sie bestimmen die <strong>Richtigkeit</strong>.</p></div>
+  </div>
+  <p><strong>Genauigkeit</strong> (accuracy) umfasst beides: die Nähe eines Einzelwertes zum wahren Wert. Präzise heißt nicht richtig: Eng gestreute Werte können gemeinsam danebenliegen.</p>
+  <p class="figcap">Quellen: ISO 5725-1 und -2 (Genauigkeit, Richtigkeit und Präzision von Messverfahren); VIM, JCGM 200.</p>
+</section>
+
+<section id="i04">
+  <div class="shead"><span class="snum">I·04</span><h2>Fehlerfortpflanzung nach GUM</h2></div>
+  <p class="lede">Unsicherheiten addieren sich quadratisch, gewichtet mit der Empfindlichkeit.</p>
+  <div class="eq center">
+    <span class="tag">Kombinierte Standardunsicherheit, unkorrelierte Eingangsgrößen</span>
+    <span class="m">u<sub>c</sub><sup>2</sup>(y) = Σ <span class="op">(</span><span class="fr"><span class="n">∂f</span><span class="d">∂x<sub>i</sub></span></span><span class="op">)</span><sup>2</sup> · u<sup>2</sup>(x<sub>i</sub>)</span>
+  </div>
+  <div class="eq center">
+    <span class="tag">Für Potenzprodukte y = C · Π x<sub>i</sub><sup>p<sub>i</sub></sup></span>
+    <span class="m"><span class="fr"><span class="n">u(y)</span><span class="d">y</span></span> = <span class="op">√</span>Σ <span class="op">(</span>p<sub>i</sub> · <span class="fr"><span class="n">u(x<sub>i</sub>)</span><span class="d">x<sub>i</sub></span></span><span class="op">)</span><sup>2</sup></span>
+  </div>
+  <p><strong>Erweiterte Unsicherheit</strong> <span class="m">U = k · u<sub>c</sub></span>, üblich k = 2 (rund 95 % bei Normalverteilung und genügend Freiheitsgraden). <strong>Größtfehler</strong> dagegen addiert die Beiträge linear, <span class="m">Δy<sub>max</sub> = Σ |∂f ⁄ ∂x<sub>i</sub>| · Δx<sub>i</sub></span>, eine Worst-Case-Abschätzung, die unabhängige Fehler überschätzt.</p>
+  <div class="note">
+    <h4>Anwendung: Porosität im Kuchenwiderstand</h4>
+    <p>Für <span class="m">r<sub>c</sub> ∝ (1 − ε)<sup>2</sup> ⁄ ε<sup>3</sup></span> ist die logarithmische Empfindlichkeit <span class="m">∂ ln r<sub>c</sub> ⁄ ∂ ln ε = −(2ε ⁄ (1 − ε) + 3)</span>, bei ε = 0,45 also etwa −4,6 (vgl. <a class="xref" href="#a06">A·06</a>). Eine Unsicherheit von ±0,01 in ε (2,2 % relativ) ergibt rund 10 % in r<sub>c</sub>. Für <span class="m">r<sub>c</sub> ∝ d<sub>32</sub><sup>−2</sup></span> verdoppelt sich die relative Unsicherheit von d<sub>32</sub>. <strong>Die Porosität ist die kritische Messgröße.</strong></p>
+  </div>
+  <p class="figcap">Quellen: JCGM 100:2008 (GUM), Abschnitte 5 und 6; Größtfehler nach DIN 1319-3.</p>
+</section>
+
+<!-- =====================================================================
+     TEIL J
+     ===================================================================== -->
+<div class="part" id="teil-j">
+  <p class="pl">Teil J</p>
+  <h2>Partikelcharakterisierung</h2>
+  <p>Ein reales Partikel hat nicht den einen Durchmesser. Welcher Durchmesser gemessen wird, entscheidet das Messprinzip; welcher gebraucht wird, entscheidet die Anwendung. Für die Durchströmung ist es d<sub>32</sub> (<a class="xref" href="#a04">A·04</a>). Recherchierter Teil, Quellen am Ende jedes Abschnitts.</p>
+</div>
+
+<section id="j01">
+  <div class="shead"><span class="snum">J·01</span><h2>Äquivalentdurchmesser</h2></div>
+  <p class="lede">Der Durchmesser der Kugel, die in einer gewählten Eigenschaft mit dem Partikel übereinstimmt.</p>
+  <table>
+    <thead><tr><th>Durchmesser</th><th>Gleiche Eigenschaft</th><th>Formel</th><th>Messprinzip</th></tr></thead>
+    <tbody>
+      <tr><td>volumenäquivalent <span class="m">d<sub>V</sub></span></td><td>Volumen</td><td><span class="m">(6V ⁄ π)<sup>1⁄3</sup></span></td><td>Coulter-Zähler, Tomografie</td></tr>
+      <tr><td>oberflächenäquivalent <span class="m">d<sub>S</sub></span></td><td>Oberfläche</td><td><span class="m">(S ⁄ π)<sup>1⁄2</sup></span></td><td>Gasadsorption (integral)</td></tr>
+      <tr><td>projektionsflächenäquivalent <span class="m">d<sub>A</sub></span></td><td>Projektionsfläche</td><td><span class="m">(4A ⁄ π)<sup>1⁄2</sup></span></td><td>Bildanalyse</td></tr>
+      <tr><td>Siebdurchmesser</td><td>passiert gerade die Maschenweite</td><td>–</td><td>Siebanalyse, abhängig von Form und Orientierung</td></tr>
+      <tr><td>Stokes-Durchmesser <span class="m">d<sub>St</sub></span></td><td>Sinkgeschwindigkeit</td><td><span class="m">√(18 η v<sub>s</sub> ⁄ (Δρ g))</span></td><td>Sedimentation, Zentrifuge</td></tr>
+      <tr><td>Sauterdurchmesser <span class="m">d<sub>32</sub></span></td><td>Verhältnis Oberfläche zu Volumen</td><td><span class="m">6V ⁄ S</span></td><td>aus Verteilung oder Durchströmung</td></tr>
+    </tbody>
+  </table>
+  <p>Für eine Kugel sind alle gleich. Für unregelmäßige Partikel weichen sie voneinander ab; bei Angaben immer das Messprinzip nennen. Der Stokes-Durchmesser ist der richtige für Sedimentation und Zentrifugation (Teil D), d<sub>32</sub> der richtige für Durchströmung und Kapillardruck (Teile A und C).</p>
+  <p class="figcap">Quellen: ISO 9276-1; Stieß, Mechanische Verfahrenstechnik – Partikeltechnologie 1.</p>
+</section>
+
+<section id="j02">
+  <div class="shead"><span class="snum">J·02</span><h2>Statistische Durchmesser: Feret und Martin</h2></div>
+  <p class="lede">In der Bildanalyse misst man an der Projektion, und das Ergebnis hängt von der Richtung ab.</p>
+  <ul>
+    <li><strong>Feret-Durchmesser:</strong> Abstand zweier paralleler Tangenten an die Projektion, senkrecht zur Messrichtung. Über alle Richtungen ergeben sich <span class="m">x<sub>F,min</sub></span> und <span class="m">x<sub>F,max</sub></span> (Schieblehren-Durchmesser).</li>
+    <li><strong>Martin-Durchmesser:</strong> Länge der Sehne in fester Messrichtung, die die Projektionsfläche halbiert.</li>
+  </ul>
+  <p>Weil jede Sehne innerhalb der Projektion liegt, gilt <span class="m">x<sub>M</sub> ≤ x<sub>F,max</sub></span>. Bei vielen zufällig orientierten Partikeln werden Feret- und Martin-Durchmesser in einer festen Richtung gemessen und statistisch gemittelt, daher der Name.</p>
+  <p class="figcap">Quellen: ISO 9276-6 (Deskriptoren für Form und Morphologie); Stieß.</p>
+</section>
+
+<section id="j03">
+  <div class="shead"><span class="snum">J·03</span><h2>Formfaktoren</h2></div>
+  <p class="lede">Wie weit ein Partikel von der Kugel abweicht, in einer Zahl.</p>
+  <div class="eq center">
+    <span class="tag">Aspektverhältnis (ISO 9276-6)</span>
+    <span class="m">AR = <span class="fr"><span class="n">x<sub>F,min</sub></span><span class="d">x<sub>F,max</sub></span></span> &nbsp;&nbsp;(0 &lt; AR ≤ 1)</span>
+  </div>
+  <p>Manche Quellen verwenden den Kehrwert (≥ 1); die Konvention nennen.</p>
+  <div class="eq center">
+    <span class="tag">Sphärizität nach Wadell</span>
+    <span class="m">Ψ = <span class="fr"><span class="n">Oberfläche der volumengleichen Kugel</span><span class="d">tatsächliche Oberfläche</span></span> = <span class="op">(</span><span class="fr"><span class="n">d<sub>V</sub></span><span class="d">d<sub>S</sub></span></span><span class="op">)</span><sup>2</sup> ≤ 1</span>
+  </div>
+  <p>Beispiel Würfel mit Kantenlänge a: <span class="m">d<sub>V</sub> = (6 ⁄ π)<sup>1⁄3</sup> a ≈ 1,24 a</span>, <span class="m">Ψ = π d<sub>V</sub><sup>2</sup> ⁄ (6 a<sup>2</sup>) ≈ 0,81</span>.</p>
+  <div class="eq center">
+    <span class="tag">Zirkularität der Projektion</span>
+    <span class="m">C = <span class="fr"><span class="n">4π · A</span><span class="d">P<sup>2</sup></span></span></span>
+  </div>
+  <p>mit Projektionsfläche A und Umfang P; Kreis C = 1. Bildanalyse-Programme definieren Zirkularität teilweise anders.</p>
+  <div class="note">
+    <h4>Bezug zur Durchströmung</h4>
+    <p>Für nicht kugelige Partikel gilt <span class="m">S<sub>v</sub> = 6 ⁄ (Ψ d<sub>V</sub>)</span>, also <span class="m">d<sub>32</sub> = Ψ · d<sub>V</sub></span>. Die Sphärizität geht damit quadratisch in den Kuchenwiderstand ein (<a class="xref" href="#a04">A·04</a>).</p>
+  </div>
+  <p class="figcap">Quellen: ISO 9276-6; Wadell, J. Geol. 1935 (Sphärizität); Stieß.</p>
+</section>
+
+<section id="j04">
+  <div class="shead"><span class="snum">J·04</span><h2>Verteilungen Q<sub>r</sub>, q<sub>r</sub> und ihre Mittelwerte</h2></div>
+  <p class="lede">Dieselbe Probe, vier Mengenarten, vier verschiedene Verteilungen.</p>
+  <table>
+    <thead><tr><th>r</th><th>Mengenart</th><th>typisches Messverfahren</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>Anzahl</td><td>Bildanalyse, Zählverfahren</td></tr>
+      <tr><td>1</td><td>Länge</td><td>selten</td></tr>
+      <tr><td>2</td><td>Fläche bzw. Oberfläche</td><td>Bildanalyse (Projektionsfläche)</td></tr>
+      <tr><td>3</td><td>Volumen bzw. Masse</td><td>Siebung, Laserbeugung</td></tr>
+    </tbody>
+  </table>
+  <div class="eq center">
+    <span class="tag">Summen- und Dichteverteilung</span>
+    <span class="m">Q<sub>r</sub>(x) = ∫<sub>0</sub><sup>x</sup> q<sub>r</sub>(ξ) dξ &nbsp;&nbsp;&nbsp;&nbsp; q<sub>r</sub>(x) = <span class="fr"><span class="n">dQ<sub>r</sub></span><span class="d">dx</span></span></span>
+  </div>
+  <div class="eq center">
+    <span class="tag">Umrechnung Anzahl → Volumen (gleiche Dichte, ähnliche Form)</span>
+    <span class="m">q<sub>3</sub>(x) = <span class="fr"><span class="n">x<sup>3</sup> · q<sub>0</sub>(x)</span><span class="d">∫ x<sup>3</sup> q<sub>0</sub>(x) dx</span></span></span>
+  </div>
+  <p>Der <strong>Median</strong> <span class="m">x<sub>50,3</sub></span> ist die Größe mit <span class="m">Q<sub>3</sub> = 0,5</span>: Die Hälfte des Volumens liegt darunter. Der <strong>Sauterdurchmesser</strong> folgt aus der Anzahlverteilung als Verhältnis von drittem zu zweitem Moment:</p>
+  <div class="eq center">
+    <span class="tag">Sauterdurchmesser</span>
+    <span class="m">d<sub>32</sub> = <span class="fr"><span class="n">Σ n<sub>i</sub> x<sub>i</sub><sup>3</sup></span><span class="d">Σ n<sub>i</sub> x<sub>i</sub><sup>2</sup></span></span> = <span class="fr"><span class="n">M<sub>3,0</sub></span><span class="d">M<sub>2,0</sub></span></span></span>
+  </div>
+  <div class="note">
+    <h4>Warum die Mengenart so viel ausmacht</h4>
+    <p>1000 Partikel mit 1 µm und ein einziges Partikel mit 10 µm: Nach Anzahl ist das große Partikel 0,1 %, nach Volumen 50 % (1000 · 1<sup>3</sup> gegen 1 · 10<sup>3</sup>). Der Sauterdurchmesser ist <span class="m">(1000 + 1000) ⁄ (1000 + 100) ≈ 1,8 µm</span>. Laserbeugung (Volumen) und Bildanalyse (Anzahl) liefern für dieselbe Probe deshalb sehr verschiedene Mediane.</p>
+  </div>
+  <p class="figcap">Quellen: ISO 9276-1 (Darstellung von Partikelgrößenverteilungen) und ISO 9276-2 (Mittelwerte und Momente).</p>
+</section>
+<!-- =====================================================================
+     TEIL K
+     ===================================================================== -->
+<div class="part" id="teil-k">
+  <p class="pl">Teil K</p>
+  <h2>Wärme und Energiebilanz</h2>
+  <p>Grundlagen für Trocknung (Teil H) und jede Apparateauslegung: Bilanz, Leitung, Übergang, Durchgang. Recherchierter Teil, Quellen am Ende jedes Abschnitts.</p>
+</div>
+
+<section id="k01">
+  <div class="shead"><span class="snum">K·01</span><h2>Energiebilanz des offenen Systems</h2></div>
+  <p class="lede">Erster Hauptsatz, stationär, mit Stoffströmen über die Systemgrenze.</p>
+  <div class="eq center">
+    <span class="tag">Stationäres offenes System</span>
+    <span class="m">Q̇ + P = Σ<sub>aus</sub> ṁ · <span class="op">(</span>h + <span class="fr"><span class="n">w<sup>2</sup></span><span class="d">2</span></span> + g z<span class="op">)</span> − Σ<sub>ein</sub> ṁ · <span class="op">(</span>h + <span class="fr"><span class="n">w<sup>2</sup></span><span class="d">2</span></span> + g z<span class="op">)</span></span>
+  </div>
+  <p>Q̇ zugeführter Wärmestrom, P zugeführte technische Leistung (Welle, Pumpe), h spezifische Enthalpie. Die Enthalpie enthält die Verschiebearbeit an den Ein- und Austritten; deshalb steht im offenen System h und nicht u.</p>
+  <table>
+    <thead><tr><th>Vereinfachung</th><th>Ergebnis</th></tr></thead>
+    <tbody>
+      <tr><td>ein Strom, kinetische und potenzielle Energie vernachlässigbar, P = 0</td><td><span class="m">Q̇ = ṁ · Δh</span></td></tr>
+      <tr><td>zusätzlich kein Phasenwechsel, c<sub>p</sub> konstant</td><td><span class="m">Q̇ = ṁ · c<sub>p</sub> · ΔT</span></td></tr>
+      <tr><td>Verdampfung bei konstanter Temperatur</td><td><span class="m">Q̇ = ṁ · Δh<sub>v</sub></span></td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <h4>Rechenbeispiel</h4>
+    <p>0,5 kg s<sup>−1</sup> Wasser von 20 auf 80 °C erwärmen (c<sub>p</sub> = 4,18 kJ kg<sup>−1</sup> K<sup>−1</sup>): <span class="m">Q̇ = 0,5 · 4,18 · 60 ≈ 125 kW</span>. Dieselbe Menge zu verdampfen (Δh<sub>v</sub> ≈ 2,26 MJ kg<sup>−1</sup> bei 100 °C) kostet rund 1,1 MW, fast das Neunfache. Deshalb lohnt mechanische Entfeuchtung vor der thermischen Trocknung.</p>
+  </div>
+  <p class="figcap">Quellen: Baehr und Kabelac, Thermodynamik; Baehr und Stephan, Wärme- und Stoffübertragung.</p>
+</section>
+
+<section id="k02">
+  <div class="shead"><span class="snum">K·02</span><h2>Wärmeleitung nach Fourier</h2></div>
+  <p class="lede">Der Wärmestrom folgt dem Temperaturgradienten, so wie bei Darcy der Volumenstrom dem Druckgradienten.</p>
+  <div class="eq center">
+    <span class="tag">Fourier</span>
+    <span class="m">q̇ = −λ · <span class="fr"><span class="n">dT</span><span class="d">dx</span></span></span>
+  </div>
+  <div class="two">
+    <div><h3>Ebene Wand</h3><div class="eq"><span class="m">Q̇ = <span class="fr"><span class="n">λ · A</span><span class="d">s</span></span> · ΔT</span></div></div>
+    <div><h3>Zylinderwand (Rohr)</h3><div class="eq"><span class="m">Q̇ = <span class="fr"><span class="n">2π · λ · L</span><span class="d">ln (r<sub>a</sub> ⁄ r<sub>i</sub>)</span></span> · ΔT</span></div></div>
+  </div>
+  <table>
+    <thead><tr><th>Stoff</th><th>λ in W m<sup>−1</sup> K<sup>−1</sup>, Größenordnung</th></tr></thead>
+    <tbody>
+      <tr><td>Kupfer</td><td>≈ 400</td></tr>
+      <tr><td>unlegierter Stahl / Edelstahl</td><td>≈ 50 / ≈ 15</td></tr>
+      <tr><td>Wasser</td><td>≈ 0,6</td></tr>
+      <tr><td>Luft</td><td>≈ 0,026</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Analogien:</strong> Fourier (Wärme, λ), Fick (Stoff, D, <a class="xref" href="#l01">L·01</a>), Darcy (Impuls im porösen Medium, k ⁄ η, <a class="xref" href="#a02">A·02</a>) und das Ohmsche Gesetz haben dieselbe Struktur: Strom = Leitfähigkeit × Gradient. Deshalb lassen sich Widerstände in Reihe addieren.</p>
+  <p class="figcap">Quellen: Baehr und Stephan; Incropera et al., Fundamentals of Heat and Mass Transfer; VDI-Wärmeatlas (Stoffwerte).</p>
+</section>
+
+<section id="k03">
+  <div class="shead"><span class="snum">K·03</span><h2>Wärmeübergang und Kennzahlen</h2></div>
+  <p class="lede">An einer Wand zu einem strömenden Fluid fasst ein Koeffizient die gesamte Grenzschicht zusammen.</p>
+  <div class="eq center">
+    <span class="tag">Newton'scher Ansatz</span>
+    <span class="m">Q̇ = α · A · (T<sub>W</sub> − T<sub>F</sub>)</span>
+  </div>
+  <div class="eq center">
+    <span class="tag">Kennzahlen</span>
+    <span class="m">Nu = <span class="fr"><span class="n">α · L</span><span class="d">λ</span></span> &nbsp;&nbsp;&nbsp; Re = <span class="fr"><span class="n">w · L</span><span class="d">ν</span></span> &nbsp;&nbsp;&nbsp; Pr = <span class="fr"><span class="n">ν</span><span class="d">a</span></span> &nbsp;&nbsp;&nbsp; Nu = f(Re, Pr)</span>
+  </div>
+  <p>Nu ist der dimensionslose Wärmeübergangskoeffizient (Verhältnis von Wandlänge zu Grenzschichtdicke), Pr das Verhältnis von Impuls- zu Wärmediffusion (Wasser ≈ 7, Luft ≈ 0,7).</p>
+  <table>
+    <thead><tr><th>Situation</th><th>α in W m<sup>−2</sup> K<sup>−1</sup>, typisch</th></tr></thead>
+    <tbody>
+      <tr><td>freie Konvektion, Gas</td><td>2–25</td></tr>
+      <tr><td>erzwungene Konvektion, Gas</td><td>25–250</td></tr>
+      <tr><td>erzwungene Konvektion, Flüssigkeit</td><td>50–20 000</td></tr>
+      <tr><td>Sieden, Kondensieren</td><td>2 500–100 000</td></tr>
+    </tbody>
+  </table>
+  <p class="figcap">Quellen: Incropera et al. (Tabelle typischer Wärmeübergangskoeffizienten); VDI-Wärmeatlas.</p>
+</section>
+
+<section id="k04">
+  <div class="shead"><span class="snum">K·04</span><h2>Wärmedurchgang</h2></div>
+  <p class="lede">Übergang, Leitung, Übergang: drei Widerstände in Reihe. Der größte bestimmt.</p>
+  <div class="eq center">
+    <span class="tag">Ebene Wand zwischen zwei Fluiden</span>
+    <span class="m"><span class="fr"><span class="n">1</span><span class="d">k · A</span></span> = <span class="fr"><span class="n">1</span><span class="d">α<sub>1</sub> · A</span></span> + <span class="fr"><span class="n">s</span><span class="d">λ · A</span></span> + <span class="fr"><span class="n">1</span><span class="d">α<sub>2</sub> · A</span></span> &nbsp;&nbsp;&nbsp;&nbsp; Q̇ = k · A · ΔT</span>
+  </div>
+  <p>Beispiel: Wasser innen (α<sub>1</sub> = 1000), Stahlwand 2 mm (λ = 50), Luft außen (α<sub>2</sub> = 50, alle in SI): <span class="m">1 ⁄ k = 0,001 + 0,00004 + 0,02</span>, also <span class="m">k ≈ 48 W m<sup>−2</sup> K<sup>−1</sup></span>. Die Luftseite macht 95 % des Widerstands aus; Rippen gehören dorthin.</p>
+  <div class="eq center">
+    <span class="tag">Wärmeübertrager: mittlere logarithmische Temperaturdifferenz</span>
+    <span class="m">ΔT<sub>ln</sub> = <span class="fr"><span class="n">ΔT<sub>gr</sub> − ΔT<sub>kl</sub></span><span class="d">ln (ΔT<sub>gr</sub> ⁄ ΔT<sub>kl</sub>)</span></span> &nbsp;&nbsp;&nbsp; Q̇ = k · A · ΔT<sub>ln</sub></span>
+  </div>
+  <p>ΔT<sub>gr</sub> und ΔT<sub>kl</sub> sind die Temperaturdifferenzen an den beiden Enden. Gegenstrom erreicht bei gleicher Fläche eine höhere Übertragungsleistung als Gleichstrom und erlaubt, dass die kalte Seite wärmer austritt als die warme.</p>
+  <p class="figcap">Quellen: Baehr und Stephan; VDI-Wärmeatlas, Kapitel Wärmeübertrager.</p>
+</section>
+
+<!-- =====================================================================
+     TEIL L
+     ===================================================================== -->
+<div class="part" id="teil-l">
+  <p class="pl">Teil L</p>
+  <h2>Stofftransport</h2>
+  <p>Diffusion bestimmt den langsamen Auslauf der Waschkurve (Teil G), den 2. Trocknungsabschnitt (Teil H) und die Brownsche Bewegung von Nanopartikeln (Teil D). Recherchierter Teil, Quellen am Ende jedes Abschnitts.</p>
+</div>
+
+<section id="l01">
+  <div class="shead"><span class="snum">L·01</span><h2>Fick'sche Gesetze und Diffusionskoeffizient</h2></div>
+  <p class="lede">Erstes Gesetz: Fluss folgt dem Gradienten. Zweites Gesetz: daraus die zeitliche Entwicklung.</p>
+  <div class="two">
+    <div><h3>1. Fick'sches Gesetz</h3><div class="eq"><span class="m">J = −D · <span class="fr"><span class="n">dc</span><span class="d">dx</span></span></span></div><p>stationär, Fluss in mol m<sup>−2</sup> s<sup>−1</sup></p></div>
+    <div><h3>2. Fick'sches Gesetz</h3><div class="eq"><span class="m"><span class="fr"><span class="n">∂c</span><span class="d">∂t</span></span> = D · <span class="fr"><span class="n">∂<sup>2</sup>c</span><span class="d">∂x<sup>2</sup></span></span></span></div><p>instationär, aus Gesetz 1 und Massenbilanz</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Medium</th><th>D in m<sup>2</sup> s<sup>−1</sup>, Größenordnung</th></tr></thead>
+    <tbody>
+      <tr><td>Gase</td><td>10<sup>−5</sup></td></tr>
+      <tr><td>Flüssigkeiten (kleine Moleküle)</td><td>10<sup>−9</sup></td></tr>
+      <tr><td>Feststoffe</td><td>&lt; 10<sup>−12</sup>, stark streuend</td></tr>
+    </tbody>
+  </table>
+  <div class="eq center">
+    <span class="tag">Eindringtiefe bzw. Diffusionszeit</span>
+    <span class="m">δ ∼ √(D · t) &nbsp;&nbsp;⟺&nbsp;&nbsp; t ∼ <span class="fr"><span class="n">δ<sup>2</sup></span><span class="d">D</span></span></span>
+  </div>
+  <p>Ein Salz diffundiert in Wasser (D ≈ 10<sup>−9</sup>) über 10 µm in rund 0,1 s, über 1 mm schon in rund 1000 s. Deshalb ist die Diffusion aus Sackporen und aus porösen Partikeln der langsamste Schritt der Wäsche (<a class="xref" href="#g04">G·04</a>).</p>
+  <div class="eq center">
+    <span class="tag">Stokes-Einstein, Kugel in Flüssigkeit</span>
+    <span class="m">D = <span class="fr"><span class="n">k<sub>B</sub> · T</span><span class="d">6π · η · r</span></span></span>
+  </div>
+  <p>Für ein 200-nm-Partikel in Wasser bei 25 °C (η = 0,89 mPa s, r = 100 nm) ergibt sich <span class="m">D ≈ 2,5 · 10<sup>−12</sup> m<sup>2</sup> s<sup>−1</sup></span>, rund tausendmal kleiner als für ein gelöstes Molekül.</p>
+  <p class="figcap">Quellen: Baehr und Stephan; Bird, Stewart und Lightfoot, Transport Phenomena; Cussler, Diffusion.</p>
+</section>
+
+<section id="l02">
+  <div class="shead"><span class="snum">L·02</span><h2>Zwei-Film-Theorie und Stoffübergang</h2></div>
+  <p class="lede">An einer Phasengrenze sitzen zwei Widerstände in Reihe, einer pro Phase.</p>
+  <p>Die <strong>Zwei-Film-Theorie</strong> (Whitman, 1923) nimmt an: An der Phasengrenze herrscht Gleichgewicht; der gesamte Transportwiderstand liegt in zwei ruhenden Filmen der Dicke δ beiderseits der Grenzfläche, durch die der Stoff stationär diffundiert. Außerhalb ist die Phase ideal durchmischt.</p>
+  <div class="eq center">
+    <span class="tag">Stoffübergangskoeffizient im Filmmodell</span>
+    <span class="m">β = <span class="fr"><span class="n">D</span><span class="d">δ</span></span> &nbsp;&nbsp;&nbsp;&nbsp; ṅ = β · Δc</span>
+  </div>
+  <div class="eq center">
+    <span class="tag">Gesamtwiderstand, flüssigkeitsseitig bezogen (Henry-Gleichgewicht c<sub>G</sub> = H · c<sub>L</sub>)</span>
+    <span class="m"><span class="fr"><span class="n">1</span><span class="d">K<sub>L</sub></span></span> = <span class="fr"><span class="n">1</span><span class="d">β<sub>L</sub></span></span> + <span class="fr"><span class="n">1</span><span class="d">H · β<sub>G</sub></span></span></span>
+  </div>
+  <p>Für schlecht lösliche Gase (großes H, z. B. O<sub>2</sub> in Wasser) dominiert der Flüssigkeitsfilm. Die Form des Gesamtwiderstands hängt von der Definition der Henry-Konstante ab; immer angeben, auf welche Phase bezogen wird.</p>
+  <table>
+    <thead><tr><th>Modell</th><th>Vorstellung</th><th>Skalierung</th></tr></thead>
+    <tbody>
+      <tr><td>Film (Whitman 1923)</td><td>stationäre Diffusion durch ruhenden Film</td><td><span class="m">β ∝ D</span></td></tr>
+      <tr><td>Penetration (Higbie 1935)</td><td>Fluidelemente verweilen die Kontaktzeit t<sub>c</sub> an der Grenzfläche, instationäre Diffusion</td><td><span class="m">β = 2 √(D ⁄ (π t<sub>c</sub>))</span>, also <span class="m">∝ √D</span></td></tr>
+      <tr><td>Oberflächenerneuerung (Danckwerts 1951)</td><td>zufällige Erneuerung mit Rate s</td><td><span class="m">β = √(D s)</span></td></tr>
+    </tbody>
+  </table>
+  <p>Messungen liegen meist zwischen D<sup>0,5</sup> und D<sup>1</sup>; das Filmmodell bleibt wegen seiner Einfachheit das Arbeitsmodell.</p>
+  <p class="figcap">Quellen: Whitman, Chem. Metall. Eng. 29 (1923); Higbie, Trans. AIChE 31 (1935); Danckwerts, Ind. Eng. Chem. 43 (1951); Darstellung nach Baehr und Stephan.</p>
+</section>
+
+<section id="l03">
+  <div class="shead"><span class="snum">L·03</span><h2>Analogie zwischen Wärme- und Stoffübergang</h2></div>
+  <p class="lede">Gleiche Gleichungen, gleiche Lösungen: Ersetze Nu durch Sh und Pr durch Sc.</p>
+  <table>
+    <thead><tr><th>Wärme</th><th>Stoff</th><th>Bedeutung</th></tr></thead>
+    <tbody>
+      <tr><td><span class="m">Nu = α L ⁄ λ</span></td><td><span class="m">Sh = β L ⁄ D</span></td><td>dimensionsloser Übergangskoeffizient</td></tr>
+      <tr><td><span class="m">Pr = ν ⁄ a</span></td><td><span class="m">Sc = ν ⁄ D</span></td><td>Impuls- zu Wärme- bzw. Stoffdiffusion</td></tr>
+      <tr><td><span class="m">Nu = f(Re, Pr)</span></td><td><span class="m">Sh = f(Re, Sc)</span></td><td>gleiche Funktion bei gleicher Geometrie und Strömung</td></tr>
+    </tbody>
+  </table>
+  <p>Die <strong>Lewis-Zahl</strong> <span class="m">Le = a ⁄ D = Sc ⁄ Pr</span> verbindet beide. Für Wasserdampf in Luft ist Le ≈ 1, deshalb ist die Kühlgrenztemperatur praktisch gleich der Feuchtkugeltemperatur (<a class="xref" href="#h02">H·02</a>).</p>
+  <div class="eq center">
+    <span class="tag">Chilton-Colburn-Analogie</span>
+    <span class="m">j<sub>H</sub> = <span class="fr"><span class="n">Nu</span><span class="d">Re · Pr<sup>1⁄3</sup></span></span> = j<sub>D</sub> = <span class="fr"><span class="n">Sh</span><span class="d">Re · Sc<sup>1⁄3</sup></span></span></span>
+  </div>
+  <div class="eq center">
+    <span class="tag">Ranz-Marshall, umströmte Kugel (empirisch)</span>
+    <span class="m">Sh = 2 + 0,6 · Re<sup>1⁄2</sup> · Sc<sup>1⁄3</sup></span>
+  </div>
+  <p>Der Summand 2 ist die exakte Lösung für reine Diffusion um eine Kugel im ruhenden Fluid (Re = 0). Für Partikel im Filterkuchen mit Re<sub>p</sub> ≪ 1 bleibt also Sh ≈ 2.</p>
+  <p class="figcap">Quellen: Chilton und Colburn, Ind. Eng. Chem. 26 (1934); Ranz und Marshall, Chem. Eng. Prog. 48 (1952); Baehr und Stephan.</p>
+</section>
+
+<!-- =====================================================================
+     TEIL M
+     ===================================================================== -->
+<div class="part" id="teil-m">
+  <p class="pl">Teil M</p>
+  <h2>Verweilzeitverteilung</h2>
+  <p>Nicht jedes Fluidelement bleibt gleich lange im Apparat. Die Verweilzeitverteilung beschreibt, wie breit die Verteilung ist, und das Dispersionsmodell fasst sie in eine Kennzahl, die Bodenstein-Zahl. Dieselbe Mathematik beschreibt die Waschfront (Teil G). Recherchierter Teil, Quellen am Ende jedes Abschnitts.</p>
+</div>
+
+<section id="m01">
+  <div class="shead"><span class="snum">M·01</span><h2>E(t) und F(t)</h2></div>
+  <p class="lede">Dichte- und Summenfunktion der Verweilzeit, gemessen mit Tracer.</p>
+  <div class="eq center">
+    <span class="tag">Definitionen</span>
+    <span class="m">∫<sub>0</sub><sup>∞</sup> E(t) dt = 1 &nbsp;&nbsp;&nbsp;&nbsp; F(t) = ∫<sub>0</sub><sup>t</sup> E(t′) dt′ &nbsp;&nbsp;&nbsp;&nbsp; E(t) = <span class="fr"><span class="n">dF</span><span class="d">dt</span></span></span>
+  </div>
+  <p>E(t) dt ist der Anteil des austretenden Stroms, der zwischen t und t + dt im Apparat war. F(t) ist der Anteil, der kürzer als t im Apparat war.</p>
+  <table>
+    <thead><tr><th>Tracer-Aufgabe</th><th>Antwort am Austritt liefert</th></tr></thead>
+    <tbody>
+      <tr><td>Puls (Dirac-Stoß)</td><td><span class="m">E(t) = c(t) ⁄ ∫ c dt</span></td></tr>
+      <tr><td>Sprung (Umschalten auf Tracer)</td><td><span class="m">F(t) = c(t) ⁄ c<sub>0</sub></span></td></tr>
+    </tbody>
+  </table>
+  <div class="eq center">
+    <span class="tag">Dimensionslose Darstellung</span>
+    <span class="m">θ = <span class="fr"><span class="n">t</span><span class="d">t<sub>m</sub></span></span> &nbsp;&nbsp;&nbsp;&nbsp; E(θ) = t<sub>m</sub> · E(t) &nbsp;&nbsp;&nbsp;&nbsp; F(θ) = F(t)</span>
+  </div>
+  <p class="figcap">Quellen: Levenspiel, Chemical Reaction Engineering, Kap. 11; Fogler, Elements of Chemical Reaction Engineering, Kap. 16–18.</p>
+</section>
+
+<section id="m02">
+  <div class="shead"><span class="snum">M·02</span><h2>Momente: mittlere Verweilzeit und Varianz</h2></div>
+  <p class="lede">Erstes Moment: wo die Verteilung liegt. Zweites zentrales Moment: wie breit sie ist.</p>
+  <div class="eq center">
+    <span class="tag">Momente</span>
+    <span class="m">t<sub>m</sub> = ∫<sub>0</sub><sup>∞</sup> t · E(t) dt &nbsp;&nbsp;&nbsp;&nbsp; σ<sup>2</sup> = ∫<sub>0</sub><sup>∞</sup> (t − t<sub>m</sub>)<sup>2</sup> · E(t) dt &nbsp;&nbsp;&nbsp;&nbsp; σ<sub>θ</sub><sup>2</sup> = <span class="fr"><span class="n">σ<sup>2</sup></span><span class="d">t<sub>m</sub><sup>2</sup></span></span></span>
+  </div>
+  <p>Bei Messdaten werden die Integrale numerisch ausgewertet (Trapezregel über die diskreten Konzentrationswerte). Der Auslauf der Kurve geht wegen des Faktors (t − t<sub>m</sub>)<sup>2</sup> stark in σ<sup>2</sup> ein; Rauschen und abgeschnittene Ausläufe verfälschen die Varianz deutlich mehr als den Mittelwert.</p>
+  <div class="note">
+    <h4>Diagnose mit dem ersten Moment</h4>
+    <p>Für einen geschlossenen Apparat ohne Toträume gilt <span class="m">t<sub>m</sub> = τ = V ⁄ V̇</span>. Ist <span class="m">t<sub>m</sub> &lt; τ</span>, nimmt ein Teil des Volumens nicht an der Strömung teil (Totzone). Ein früher scharfer Peak deutet auf Kurzschlussströmung (Bypass).</p>
+  </div>
+  <p class="figcap">Quellen: Levenspiel, Kap. 11; Fogler, Kap. 16.</p>
+</section>
+
+<section id="m03">
+  <div class="shead"><span class="snum">M·03</span><h2>Ideale Reaktoren und Rührkesselkaskade</h2></div>
+  <p class="lede">Zwei Grenzfälle und ein Modell dazwischen mit einem Parameter N.</p>
+  <div class="fig">
+    <p class="figtitle">Summenkurven F(θ) (Schema)</p>
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Summenkurven F(θ) der Verweilzeitverteilung (Schema)" viewBox="0 0 400 300" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <line x1="50" y1="260" x2="385" y2="260" stroke="#16232B" stroke-width="1.5"/>
+  <line x1="50" y1="260" x2="50" y2="12" stroke="#16232B" stroke-width="1.5"/>
+  <polygon points="385,260 377,256 377,264" fill="#16232B"/>
+  <polygon points="50,12 46,20 54,20" fill="#16232B"/>
+  <text x="384" y="297" text-anchor="end">θ = t ⁄ τ</text>
+  <text x="58" y="20">F(θ)</text>
+  <line x1="50" y1="260" x2="50" y2="265" stroke="#16232B"/>
+  <text x="50" y="279" text-anchor="middle">0</text>
+  <line x1="160" y1="260" x2="160" y2="265" stroke="#16232B"/>
+  <text x="160" y="279" text-anchor="middle">1</text>
+  <line x1="270" y1="260" x2="270" y2="265" stroke="#16232B"/>
+  <text x="270" y="279" text-anchor="middle">2</text>
+  <line x1="380" y1="260" x2="380" y2="265" stroke="#16232B"/>
+  <text x="380" y="279" text-anchor="middle">3</text>
+  <text x="44" y="44" text-anchor="end">1</text>
+  <line x1="50" y1="40" x2="380" y2="40" stroke="#C3CDD3" stroke-dasharray="3 4"/>
+  <path d="M50,260 L160,260 L160,40 L380,40" fill="none" stroke="#16232B" stroke-width="2.4"/>
+  <path d="M50.0,260.0 L54.1,251.9 L58.3,244.1 L62.4,236.6 L66.5,229.4 L70.6,222.4 L74.8,215.7 L78.9,209.2 L83.0,203.0 L87.1,197.0 L91.3,191.2 L95.4,185.6 L99.5,180.3 L103.6,175.1 L107.8,170.1 L111.9,165.4 L116.0,160.7 L120.1,156.3 L124.3,152.0 L128.4,147.9 L132.5,143.9 L136.6,140.1 L140.8,136.4 L144.9,132.9 L149.0,129.4 L153.1,126.2 L157.3,123.0 L161.4,119.9 L165.5,117.0 L169.6,114.2 L173.8,111.4 L177.9,108.8 L182.0,106.3 L186.1,103.8 L190.3,101.5 L194.4,99.2 L198.5,97.0 L202.6,94.9 L206.8,92.9 L210.9,91.0 L215.0,89.1 L219.1,87.3 L223.3,85.5 L227.4,83.9 L231.5,82.3 L235.6,80.7 L239.8,79.2 L243.9,77.8 L248.0,76.4 L252.1,75.0 L256.3,73.7 L260.4,72.5 L264.5,71.3 L268.6,70.1 L272.8,69.0 L276.9,68.0 L281.0,66.9 L285.1,65.9 L289.3,65.0 L293.4,64.1 L297.5,63.2 L301.6,62.3 L305.8,61.5 L309.9,60.7 L314.0,60.0 L318.1,59.2 L322.3,58.5 L326.4,57.8 L330.5,57.2 L334.6,56.5 L338.8,55.9 L342.9,55.4 L347.0,54.8 L351.1,54.2 L355.3,53.7 L359.4,53.2 L363.5,52.7 L367.6,52.3 L371.8,51.8 L375.9,51.4 L380.0,51.0" fill="none" stroke="#2E75A8" stroke-width="3"/>
+  <path d="M50.0,260.0 L52.8,260.0 L55.5,260.0 L58.3,260.0 L61.0,260.0 L63.8,259.9 L66.5,259.8 L69.3,259.5 L72.0,259.2 L74.8,258.7 L77.5,258.0 L80.3,257.1 L83.0,255.9 L85.8,254.5 L88.5,252.8 L91.3,250.7 L94.0,248.4 L96.8,245.8 L99.5,242.8 L102.3,239.6 L105.0,236.1 L107.8,232.3 L110.5,228.2 L113.3,223.9 L116.0,219.4 L118.8,214.6 L121.5,209.8 L124.3,204.7 L127.0,199.6 L129.8,194.4 L132.5,189.1 L135.3,183.7 L138.0,178.3 L140.8,173.0 L143.5,167.6 L146.3,162.3 L149.0,157.1 L151.8,151.9 L154.5,146.8 L157.3,141.8 L160.0,136.9 L162.8,132.1 L165.5,127.5 L168.3,123.0 L171.0,118.7 L173.8,114.4 L176.5,110.4 L179.3,106.5 L182.0,102.7 L184.8,99.1 L187.5,95.7 L190.3,92.4 L193.0,89.2 L195.8,86.2 L198.5,83.3 L201.3,80.6 L204.0,78.1 L206.8,75.6 L209.5,73.3 L212.3,71.1 L215.0,69.1 L217.8,67.1 L220.5,65.3 L223.3,63.5 L226.0,61.9 L228.8,60.4 L231.5,59.0 L234.3,57.6 L237.0,56.4 L239.8,55.2 L242.5,54.1 L245.3,53.1 L248.0,52.1 L250.8,51.2 L253.5,50.4 L256.3,49.6 L259.0,48.9 L261.8,48.2 L264.5,47.6 L267.3,47.0 L270.0,46.4 L272.8,45.9 L275.5,45.5 L278.3,45.0 L281.0,44.6 L283.8,44.3 L286.5,43.9 L289.3,43.6 L292.0,43.3 L294.8,43.1 L297.5,42.8 L300.3,42.6 L303.0,42.4 L305.8,42.2 L308.5,42.0 L311.3,41.8 L314.0,41.7 L316.8,41.5 L319.5,41.4 L322.3,41.3 L325.0,41.2 L327.8,41.1 L330.5,41.0 L333.3,40.9 L336.0,40.8 L338.8,40.8 L341.5,40.7 L344.3,40.6 L347.0,40.6 L349.8,40.5 L352.5,40.5 L355.3,40.4 L358.0,40.4 L360.8,40.4 L363.5,40.3 L366.3,40.3 L369.0,40.3 L371.8,40.2 L374.5,40.2 L377.3,40.2 L380.0,40.2" fill="none" stroke="#B8323F" stroke-width="3"/>
+  <text x="69.8" y="167.60000000000002" font-size="12" fill="#2E75A8">A</text>
+  <text x="135.8" y="242.4" font-size="12" fill="#B8323F">B</text>
+  <text x="168.8" y="194" font-size="12" fill="#16232B">C</text>
+</svg>
+    <p class="figcap">A: idealer Rührkessel. B: Kaskade aus fünf Rührkesseln. C: ideales Strömungsrohr.</p>
+  </div>
+  <table>
+    <thead><tr><th>Modell</th><th>E</th><th>F</th><th>σ<sub>θ</sub><sup>2</sup></th></tr></thead>
+    <tbody>
+      <tr><td>ideales Strömungsrohr (PFR)</td><td><span class="m">δ(t − τ)</span></td><td>Sprung bei θ = 1</td><td>0</td></tr>
+      <tr><td>idealer Rührkessel (CSTR)</td><td><span class="m">(1 ⁄ τ) · e<sup>−t⁄τ</sup></span></td><td><span class="m">1 − e<sup>−t⁄τ</sup></span></td><td>1</td></tr>
+      <tr><td>Kaskade aus N gleichen Kesseln</td><td><span class="m">E<sub>θ</sub> = N (Nθ)<sup>N−1</sup> e<sup>−Nθ</sup> ⁄ (N − 1)!</span></td><td>–</td><td><span class="m">1 ⁄ N</span></td></tr>
+    </tbody>
+  </table>
+  <p>Aus einer gemessenen Varianz folgt die äquivalente Kesselzahl direkt: <span class="m">N = 1 ⁄ σ<sub>θ</sub><sup>2</sup></span>. Beim Rührkessel tritt ein Teil des Zulaufs sofort wieder aus: Nach θ = 1 haben bereits 63 % den Kessel verlassen.</p>
+  <p class="figcap">Quellen: Levenspiel, Kap. 11 und 14; Fogler, Kap. 17.</p>
+</section>
+
+<section id="m04">
+  <div class="shead"><span class="snum">M·04</span><h2>Dispersionsmodell und Randbedingungen</h2></div>
+  <p class="lede">Pfropfenströmung plus axiale Vermischung, ausgedrückt durch eine Kennzahl.</p>
+  <div class="eq center">
+    <span class="tag">Dispersionszahl und Bodenstein-Zahl</span>
+    <span class="m"><span class="fr"><span class="n">D</span><span class="d">u · L</span></span> = <span class="fr"><span class="n">1</span><span class="d">Bo</span></span> &nbsp;&nbsp;&nbsp;&nbsp; Bo = <span class="fr"><span class="n">u · L</span><span class="d">D</span></span></span>
+  </div>
+  <p>D ist der axiale Dispersionskoeffizient. <span class="m">D ⁄ (uL) → 0</span>: Pfropfenströmung. <span class="m">D ⁄ (uL) → ∞</span>: Rührkessel. Levenspiel verwendet die Dispersionszahl D ⁄ (uL), im deutschen Sprachraum ist die Bodenstein-Zahl üblich.</p>
+  <h3>Geschlossen-geschlossene Randbedingungen (Danckwerts)</h3>
+  <p>Vor dem Eintritt und hinter dem Austritt herrscht Pfropfenströmung ohne Dispersion; Dispersion nur im Apparat. Am Eintritt springt die Konzentration (Fluss-Bilanz), am Austritt ist der Gradient null. Das passt zu realen Apparaten mit engen Zu- und Abläufen.</p>
+  <div class="eq center">
+    <span class="tag">Varianz, geschlossen-geschlossen</span>
+    <span class="m">σ<sub>θ</sub><sup>2</sup> = <span class="hot"><span class="fr"><span class="n">2</span><span class="d">Bo</span></span> − <span class="fr"><span class="n">2</span><span class="d">Bo<sup>2</sup></span></span> · <span class="op">(</span>1 − e<sup>−Bo</sup><span class="op">)</span></span></span>
+  </div>
+  <table>
+    <thead><tr><th>Fall</th><th>σ<sub>θ</sub><sup>2</sup></th></tr></thead>
+    <tbody>
+      <tr><td>offen-offen (Dispersion auch vor und hinter dem Apparat)</td><td><span class="m">2 ⁄ Bo + 8 ⁄ Bo<sup>2</sup></span></td></tr>
+      <tr><td>kleine Dispersion, beide Randbedingungen (Levenspiel: etwa D ⁄ (uL) &lt; 0,01)</td><td><span class="m">≈ 2 ⁄ Bo = 2 D ⁄ (uL)</span></td></tr>
+    </tbody>
+  </table>
+  <p><strong>Vergleich mit der Kaskade:</strong> Gleichsetzen der Varianzen für große Bo ergibt <span class="m">N ≈ Bo ⁄ 2</span>. Das ist eine Näherung über die Varianz, keine exakte Äquivalenz; in der Literatur findet sich auch <span class="m">Bo = 2(N − 1)</span>.</p>
+  <p class="figcap">Quellen: Levenspiel, Kap. 13 (Dispersionsmodell, Gleichungen für geschlossene und offene Gefäße); Danckwerts, Chem. Eng. Sci. 2 (1953) 1; Fogler, Kap. 18.</p>
+</section>
+
+<section id="m05">
+  <div class="shead"><span class="snum">M·05</span><h2>Bo aus der Varianz: numerische Nullstellensuche</h2></div>
+  <p class="lede">Die Varianzgleichung für geschlossene Gefäße lässt sich nicht nach Bo auflösen. Man sucht die Nullstelle.</p>
+  <div class="eq center">
+    <span class="tag">Nullstellenproblem</span>
+    <span class="m">f(Bo) = <span class="fr"><span class="n">2</span><span class="d">Bo</span></span> − <span class="fr"><span class="n">2</span><span class="d">Bo<sup>2</sup></span></span> · <span class="op">(</span>1 − e<sup>−Bo</sup><span class="op">)</span> − σ<sub>θ,mess</sub><sup>2</sup> = 0</span>
+  </div>
+  <ol>
+    <li><strong>Startwert</strong> aus der Kleindispersionsnäherung: <span class="m">Bo<sub>0</sub> = 2 ⁄ σ<sub>θ</sub><sup>2</sup></span>.</li>
+    <li><strong>Newton-Verfahren:</strong> <span class="m">Bo<sub>k+1</sub> = Bo<sub>k</sub> − f(Bo<sub>k</sub>) ⁄ f′(Bo<sub>k</sub>)</span> mit <span class="m">f′(Bo) = −2 ⁄ Bo<sup>2</sup> + 4 (1 − e<sup>−Bo</sup>) ⁄ Bo<sup>3</sup> − 2 e<sup>−Bo</sup> ⁄ Bo<sup>2</sup></span>.</li>
+    <li><strong>Alternative Bisektion:</strong> σ<sub>θ</sub><sup>2</sup>(Bo) fällt streng monoton von 1 (Bo → 0) gegen 0 (Bo → ∞). Damit gibt es für 0 &lt; σ<sub>θ</sub><sup>2</sup> &lt; 1 genau eine Lösung, und ein Intervallverfahren konvergiert sicher.</li>
+  </ol>
+  <p>Beispiel: <span class="m">σ<sub>θ</sub><sup>2</sup> = 0,1</span> ergibt den Startwert 20 und als Lösung <span class="m">Bo ≈ 18,9</span>; die Näherung 2 ⁄ σ<sub>θ</sub><sup>2</sup> überschätzt Bo also um rund 6 %.</p>
+
+  <div class="fig" id="bo-widget">
+    <p class="figtitle">Interaktiv · Bodenstein-Zahl aus der gemessenen Varianz</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="bo-s"><span>gemessene Varianz σ<sub>θ</sub><sup>2</sup></span> <output id="bo-s-o"></output></label><input id="bo-s" type="range" min="0.01" max="0.95" step="0.01" value="0.1"></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="tl">Bo geschlossen</span><span class="tv" id="bo-t-cc"></span><span class="ts">Nullstelle, Bisektion</span></div>
+      <div class="tile"><span class="tl">Bo offen</span><span class="tv" id="bo-t-oo"></span><span class="ts">2 ⁄ Bo + 8 ⁄ Bo² = σ²</span></div>
+      <div class="tile"><span class="tl">Näherung 2 ⁄ σ²</span><span class="tv" id="bo-t-ap"></span><span class="ts">Kleindispersion</span></div>
+      <div class="tile"><span class="tl">Kesselzahl N</span><span class="tv" id="bo-t-n"></span><span class="ts">N = 1 ⁄ σ²</span></div>
+    </div>
+    <p class="figcap">Die Wahl der Randbedingung muss zum Apparat passen. Erst für sehr kleine Varianzen (σ<sub>θ</sub><sup>2</sup> ≲ 0,01) fallen alle drei Werte innerhalb weniger Prozent zusammen; schon bei 0,1 unterscheiden sich die Randbedingungen um rund 20 %.</p>
+  </div>
+  <p class="figcap">Quellen: Levenspiel, Kap. 13; Newton- und Bisektionsverfahren als Standardnumerik.</p>
+</section>
+
+<!-- =====================================================================
      AUSBAU
      ===================================================================== -->
 <div class="part" id="ausbau">
   <p class="pl">Ausbauplan</p>
   <h2>Was als Nächstes dazukommt</h2>
-  <p>Die folgenden Teile werden schrittweise ergänzt, jeweils mit Herleitung, Einflussgrößen und interaktiven Grafiken.</p>
+  <p>Die Teile E–M sind recherchiert (Stand 12.12.2026) und noch nicht inhaltlich freigegeben. Offen sind:</p>
 </div>
 <section>
   <ol class="roadmap">
-    <li><span class="rl">Teil E</span><div><strong>Filtergleichung und Kompressibilität</strong><span>Ruth-Gleichung aus Darcy, Auswertung t⁄V über V nach VDI 2762-2, Mediumwiderstand, kompressible Kuchen.</span></div></li>
-    <li><span class="rl">Teil F</span><div><strong>Kinetik der mechanischen Entfeuchtung</strong><span>Entfeuchtungskurven, Kapillarzahl, remanente Sättigung, Gasdurchsatz, Schrumpfrisse.</span></div></li>
-    <li><span class="rl">Teil G</span><div><strong>Waschtheorie</strong><span>Waschkurve und ihre Phänomenologie, Verdrängungs- und Dispersionsmodell, Verdünnungs- und Verdrängungswäsche, Mehrstufenwäsche, Waschverhältnis.</span></div></li>
-    <li><span class="rl">Teil H</span><div><strong>Trocknung</strong><span>Konvektive, konduktive und Strahlungstrocknung mit Vor- und Nachteilen; Trocknungsverlaufskurve mit erstem und zweitem Trocknungsabschnitt.</span></div></li>
-    <li><span class="rl">Teil I</span><div><strong>Statistik</strong><span>Standardabweichung, Wiederholbarkeit und Reproduzierbarkeit, Konfidenzintervall, Fehlerfortpflanzung.</span></div></li>
+    <li><span class="rl">Teil N</span><div><strong>Eigene Arbeit</strong><span>Paper I–V, CVSF-Aufbau und -Module, Ergebnisse, Grenzen. Wird aus dem Claude-Projekt geliefert.</span></div></li>
+    <li><span class="rl">Teil O</span><div><strong>Prüferbezug</strong><span>Inhalte aus Publikationen mit Beteiligung des Prüfers. Nur aus gelieferten Inhalten.</span></div></li>
   </ol>
 </section>
 
 <footer>
-  Solid Process Engineering · Lernblatt zur Promotionsprüfung · Rechnungen in A·07 und C·04 basieren auf den Porositäten aus Paper V, Teil D auf der Machbarkeitsbewertung „Nanopartikel (100–300 nm): Grenzen der Vakuumfiltration im CVSF“ vom 11.11.2026.
+  Solid Process Engineering · Lernblatt zur Promotionsprüfung · Rechnungen in A·07 und C·04 basieren auf den Porositäten aus Paper V, Teil D auf der Machbarkeitsbewertung „Nanopartikel (100–300 nm): Grenzen der Vakuumfiltration im CVSF“ vom 11.11.2026. Teile E–M sind Literaturrecherche vom 12.12.2026, Quellen jeweils am Abschnittsende.
 </footer>
 
 </div>
@@ -2605,6 +3619,21 @@ function navSpy(){
   window.addEventListener('scroll',upd,{passive:true});upd();
 }
 
+function boWidget(){
+  var s=$('bo-s');if(!s){return;}
+  function sig(bo){return 2/bo-2/(bo*bo)*(1-Math.exp(-bo));}
+  function solve(v){var lo=1e-6,hi=1e7;for(var i=0;i<200;i++){var m=Math.sqrt(lo*hi);if(sig(m)>v){lo=m;}else{hi=m;}}return Math.sqrt(lo*hi);}
+  function upd(){
+    var v=parseFloat(s.value);
+    $('bo-s-o').textContent=nf(v,2);
+    $('bo-t-cc').textContent=nf(solve(v),3);
+    $('bo-t-oo').textContent=nf((2+Math.sqrt(4+32*v))/(2*v),3);
+    $('bo-t-ap').textContent=nf(2/v,3);
+    $('bo-t-n').textContent=nf(1/v,3);
+  }
+  s.addEventListener('input',upd);upd();
+}
+
 function init(){
   labelTables();navSpy();
   try{drawSpectrum();}catch(e){console.error(e);}
@@ -2613,6 +3642,7 @@ function init(){
   try{cosWidget();}catch(e){console.error(e);}
   try{hyWidget();}catch(e){console.error(e);}
   try{nanoWidget();}catch(e){console.error(e);}
+  try{boWidget();}catch(e){console.error(e);}
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();

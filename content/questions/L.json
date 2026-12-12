@@ -1,0 +1,309 @@
+[
+  {
+    "id": "L01-001",
+    "module": "L",
+    "concept": "diffusionskoeffizient",
+    "type": "match",
+    "section_ref": "l01",
+    "difficulty": 1,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Ordne jedem System die Größenordnung seines Diffusionskoeffizienten in $\\mathrm{m^2\\,s^{-1}}$ zu.",
+    "pairs": [
+      {
+        "left": "Gas",
+        "right": "$10^{-5}$"
+      },
+      {
+        "left": "kleines Molekül in Flüssigkeit",
+        "right": "$10^{-9}$"
+      },
+      {
+        "left": "200-nm-Partikel in Wasser",
+        "right": "$\\approx 2{,}5 \\cdot 10^{-12}$"
+      },
+      {
+        "left": "Fremdatom im Feststoff",
+        "right": "$< 10^{-12}$, stark streuend"
+      }
+    ],
+    "explanation": "Zwischen Gas und Flüssigkeit liegen vier Größenordnungen, Nanopartikel diffundieren noch einmal tausendmal langsamer.",
+    "source": "Lernblatt L·01; Baehr und Stephan, Wärme- und Stoffübertragung",
+    "review": "draft"
+  },
+  {
+    "id": "L01-002",
+    "module": "L",
+    "concept": "stokes-einstein",
+    "type": "numeric",
+    "section_ref": "l01",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Diffusionskoeffizient eines 200-nm-Partikels in Wasser bei 25 °C nach Stokes-Einstein ($\\eta = 0{,}89$ mPa s, $k_B = 1{,}381 \\cdot 10^{-23}$ J/K)? Ergebnis in $\\mathrm{m^2\\,s^{-1}}$.",
+    "answer": 2.45e-12,
+    "tolerance_rel": 0.05,
+    "unit": "m² s⁻¹",
+    "solution_steps": [
+      "$D = k_B T / (6 \\pi \\eta r)$, $r = 100$ nm",
+      "$= 1{,}381 \\cdot 10^{-23} \\cdot 298{,}15 / (6\\pi \\cdot 0{,}89 \\cdot 10^{-3} \\cdot 10^{-7})$",
+      "$\\approx 2{,}5 \\cdot 10^{-12}\\ \\mathrm{m^2\\,s^{-1}}$"
+    ],
+    "explanation": "Radius einsetzen, nicht Durchmesser: ein häufiger Faktor-2-Fehler.",
+    "source": "Lernblatt L·01; Stokes-Einstein-Gleichung",
+    "review": "draft"
+  },
+  {
+    "id": "L01-003",
+    "module": "L",
+    "concept": "diffusionszeit",
+    "type": "numeric",
+    "section_ref": "l01",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Größenordnung der Zeit, in der ein gelöstes Salz ($D = 10^{-9}\\ \\mathrm{m^2\\,s^{-1}}$) über 1 mm diffundiert, nach $t \\sim \\delta^2/D$? Ergebnis in s.",
+    "answer": 1000,
+    "tolerance_rel": 0.1,
+    "unit": "s",
+    "solution_steps": [
+      "$t \\sim (10^{-3})^2 / 10^{-9} = 10^3\\ \\mathrm{s}$"
+    ],
+    "explanation": "Über 10 µm dauert es nur rund 0,1 s. Die quadratische Abhängigkeit erklärt, warum Diffusion aus großen Sackporen die Wäsche bremst.",
+    "source": "Lernblatt L·01, G·04",
+    "review": "draft"
+  },
+  {
+    "id": "L01-004",
+    "module": "L",
+    "concept": "fick",
+    "type": "cloze_formula",
+    "section_ref": "l01",
+    "difficulty": 1,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige das 2. Fick'sche Gesetz (eindimensional, konstantes D).",
+    "template": "\\frac{\\partial c}{\\partial {{1}} } = D \\cdot \\frac{\\partial^{ {{2}} } c}{\\partial x^{2}}",
+    "gaps": {
+      "1": "t",
+      "2": "2"
+    },
+    "distractors": [
+      "x",
+      "1",
+      "3"
+    ],
+    "explanation": "Aus dem 1. Gesetz $J = -D\\,\\partial c/\\partial x$ und der Massenbilanz $\\partial c/\\partial t = -\\partial J/\\partial x$.",
+    "source": "Lernblatt L·01; Baehr und Stephan, Wärme- und Stoffübertragung",
+    "review": "draft"
+  },
+  {
+    "id": "L02-001",
+    "module": "L",
+    "concept": "zwei-film-theorie",
+    "type": "mc",
+    "section_ref": "l02",
+    "difficulty": 1,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Welche Annahmen trifft die Zwei-Film-Theorie nach Whitman?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gleichgewicht an der Phasengrenze",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Gesamter Widerstand in zwei ruhenden Filmen beiderseits der Grenzfläche",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Stationäre Diffusion durch die Filme",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Fluidelemente werden nach einer Kontaktzeit an der Grenzfläche erneuert",
+        "correct": false
+      }
+    ],
+    "multi": true,
+    "explanation": "Die Erneuerung nach einer Kontaktzeit ist die Vorstellung der Penetrationstheorie (Higbie).",
+    "source": "Lernblatt L·02; Whitman 1923",
+    "review": "draft"
+  },
+  {
+    "id": "L02-002",
+    "module": "L",
+    "concept": "stoffuebergangsmodelle",
+    "type": "match",
+    "section_ref": "l02",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Ordne jedem Modell die Abhängigkeit des Stoffübergangskoeffizienten vom Diffusionskoeffizienten zu.",
+    "pairs": [
+      {
+        "left": "Filmtheorie (Whitman)",
+        "right": "$\\beta = D/\\delta$"
+      },
+      {
+        "left": "Penetrationstheorie (Higbie)",
+        "right": "$\\beta = 2\\sqrt{D/(\\pi t_c)}$"
+      },
+      {
+        "left": "Oberflächenerneuerung (Danckwerts)",
+        "right": "$\\beta = \\sqrt{D s}$"
+      }
+    ],
+    "explanation": "Messungen liegen meist zwischen $D^{0{,}5}$ und $D^1$.",
+    "source": "Lernblatt L·02; Whitman 1923; Higbie 1935; Danckwerts 1951",
+    "review": "draft"
+  },
+  {
+    "id": "L02-003",
+    "module": "L",
+    "concept": "zwei-film-theorie",
+    "type": "mc",
+    "section_ref": "l02",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Sauerstoff wird in Wasser absorbiert (schlecht löslich, große Henry-Konstante). Welcher Widerstand dominiert?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Der flüssigkeitsseitige Film",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Der gasseitige Film",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Beide gleich",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Die Phasengrenze selbst",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "$1/K_L = 1/\\beta_L + 1/(H \\beta_G)$: Bei großem $H$ wird der Gasterm klein.",
+    "source": "Lernblatt L·02",
+    "review": "draft"
+  },
+  {
+    "id": "L03-001",
+    "module": "L",
+    "concept": "waerme-stoff-analogie",
+    "type": "match",
+    "section_ref": "l03",
+    "difficulty": 1,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Ordne jeder Größe des Wärmeübergangs ihr Gegenstück im Stoffübergang zu.",
+    "pairs": [
+      {
+        "left": "$Nu = \\alpha L/\\lambda$",
+        "right": "$Sh = \\beta L/D$"
+      },
+      {
+        "left": "$Pr = \\nu/a$",
+        "right": "$Sc = \\nu/D$"
+      },
+      {
+        "left": "Wärmeübergangskoeffizient $\\alpha$",
+        "right": "Stoffübergangskoeffizient $\\beta$"
+      },
+      {
+        "left": "Temperaturleitfähigkeit $a$",
+        "right": "Diffusionskoeffizient $D$"
+      }
+    ],
+    "explanation": "Bei gleicher Geometrie und Strömung gilt $Sh = f(Re, Sc)$ mit derselben Funktion wie $Nu = f(Re, Pr)$.",
+    "source": "Lernblatt L·03; Baehr und Stephan, Wärme- und Stoffübertragung",
+    "review": "draft"
+  },
+  {
+    "id": "L03-002",
+    "module": "L",
+    "concept": "waerme-stoff-analogie",
+    "type": "mc",
+    "section_ref": "l03",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Woher kommt der Summand 2 in der Ranz-Marshall-Korrelation $Sh = 2 + 0{,}6\\,Re^{1/2} Sc^{1/3}$?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Exakte Lösung für reine Diffusion um eine Kugel im ruhenden Fluid ($Re = 0$)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Empirischer Anpassungswert ohne physikalische Bedeutung",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Aus der Zwei-Film-Theorie mit zwei Filmen",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Aus dem Kanalformfaktor $k_0 = 2$",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Für Partikel im Filterkuchen mit $Re_p \\ll 1$ bleibt $Sh \\approx 2$.",
+    "source": "Lernblatt L·03; Ranz und Marshall 1952",
+    "review": "draft"
+  },
+  {
+    "id": "L03-003",
+    "module": "L",
+    "concept": "waerme-stoff-analogie",
+    "type": "oral",
+    "section_ref": "l03",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Erklären Sie die Analogie zwischen Wärme- und Stoffübergang und ein Beispiel, wo sie in der Trocknung gebraucht wird.",
+    "key_points": [
+      "Gleiche Differentialgleichungen für Temperatur und Konzentration",
+      "$Nu \\leftrightarrow Sh$, $Pr \\leftrightarrow Sc$, gleiche Korrelation bei gleicher Strömung",
+      "Lewis-Zahl $Le = a/D = Sc/Pr$",
+      "Wasserdampf in Luft: $Le \\approx 1$, Kühlgrenztemperatur ≈ Feuchtkugeltemperatur",
+      "Chilton-Colburn: $j_H = j_D$"
+    ],
+    "model_answer": "Temperatur- und Konzentrationsfeld gehorchen bei kleinen Stoffströmen denselben Gleichungen. Deshalb gilt mit Sh statt Nu und Sc statt Pr dieselbe Korrelation, wenn Geometrie und Strömung gleich sind. Die Lewis-Zahl a/D verbindet beide. Für Wasserdampf in Luft ist sie etwa 1, deshalb fällt die Kühlgrenztemperatur praktisch mit der Feuchtkugeltemperatur zusammen, und man kann aus einem gemessenen Wärmeübergangskoeffizienten den Stoffübergang im 1. Trocknungsabschnitt berechnen. Chilton-Colburn fasst das als j_H = j_D zusammen.",
+    "explanation": "Ein gemessener Koeffizient liefert den anderen.",
+    "source": "Lernblatt L·03, H·02; Chilton und Colburn 1934",
+    "review": "draft"
+  }
+]

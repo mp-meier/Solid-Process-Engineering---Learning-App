@@ -1,0 +1,367 @@
+[
+  {
+    "id": "F01-001",
+    "module": "F",
+    "concept": "entfeuchtung-ablauf",
+    "type": "order",
+    "section_ref": "f01",
+    "difficulty": 1,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Bringe die Phasen der Gasdifferenzdruck-Entfeuchtung in die richtige Reihenfolge.",
+    "steps": [
+      "Unterhalb des Eintrittsdrucks: keine Entfeuchtung, $S = 1$",
+      "Gas dringt in die größten Poren ein und verdrängt Flüssigkeit",
+      "Gasdurchbruch: durchgehender Gaspfad, Gasstrom steigt stark",
+      "Langsame Annäherung an die remanente Sättigung"
+    ],
+    "explanation": "Erst muss $\\Delta p > p_{ce}$ sein (C·02). Nach dem Durchbruch kostet jede weitere Entfeuchtung viel Gas.",
+    "source": "Lernblatt F·01; Wakeman 1979, Int. J. Miner. Process.; Anlauf, Mechanische Flüssigkeitsabtrennung",
+    "review": "draft"
+  },
+  {
+    "id": "F01-002",
+    "module": "F",
+    "concept": "reduzierte-saettigung",
+    "type": "cloze_formula",
+    "section_ref": "f01",
+    "difficulty": 1,
+    "tags": [
+      "formel",
+      "definition",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die Definition der reduzierten Sättigung.",
+    "template": "S_R = \\frac{S - {{1}} }{ {{2}} - S_\\infty}",
+    "gaps": {
+      "1": "S_\\infty",
+      "2": "1"
+    },
+    "distractors": [
+      "S_0",
+      "0",
+      "\\varepsilon"
+    ],
+    "explanation": "$S_R$ läuft von 1 (gesättigt) bis 0 (remanente Sättigung erreicht).",
+    "source": "Lernblatt F·01; Wakeman 1979, Int. J. Miner. Process.; Anlauf, Mechanische Flüssigkeitsabtrennung",
+    "review": "draft"
+  },
+  {
+    "id": "F02-001",
+    "module": "F",
+    "concept": "kapillarzahl",
+    "type": "cloze_formula",
+    "section_ref": "f02",
+    "difficulty": 2,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die Kapillarzahl für Filterkuchen.",
+    "template": "N_{cap} = \\frac{\\varepsilon^{ {{1}} } \\, d^2 \\, (\\Delta p + \\rho_L g L)}{(1-\\varepsilon)^{ {{2}} } \\, L \\cdot {{3}} }",
+    "gaps": {
+      "1": "3",
+      "2": "2",
+      "3": "\\gamma"
+    },
+    "distractors": [
+      "1",
+      "4",
+      "\\eta"
+    ],
+    "explanation": "Der Faktor $\\varepsilon^3 d^2/(1-\\varepsilon)^2$ ist bis auf die Kozeny-Konstante die Permeabilität. $N_{cap}$ vergleicht die Druckkraft mit der Kapillarkraft.",
+    "source": "Lernblatt F·02; Wakeman 1979; Carleton und Mehta 1983",
+    "review": "draft"
+  },
+  {
+    "id": "F02-002",
+    "module": "F",
+    "concept": "remanente-saettigung",
+    "type": "numeric",
+    "section_ref": "f02",
+    "difficulty": 3,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Schätze die remanente Sättigung eines groben, benetzbaren Kuchens mit $N_{cap} = 10^{-2}$ nach $S_\\infty = 0{,}155\\,(1 + 0{,}031\\,N_{cap}^{-0{,}49})$.",
+    "answer": 0.201,
+    "tolerance_rel": 0.05,
+    "unit": "–",
+    "solution_steps": [
+      "$N_{cap}^{-0{,}49} = 10^{0{,}98} \\approx 9{,}55$",
+      "$0{,}031 \\cdot 9{,}55 \\approx 0{,}296$",
+      "$S_\\infty = 0{,}155 \\cdot 1{,}296 \\approx 0{,}20$"
+    ],
+    "explanation": "Bei größerer Kapillarzahl nähert sich $S_\\infty$ dem Grenzwert 0,155.",
+    "source": "Lernblatt F·02; Carleton und Mehta 1983",
+    "review": "draft"
+  },
+  {
+    "id": "F02-003",
+    "module": "F",
+    "concept": "remanente-saettigung",
+    "type": "mc",
+    "section_ref": "f02",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Die Korrelation $S_\\infty = 0{,}155\\,(1 + 0{,}031\\,N_{cap}^{-0{,}49})$ strebt für große $N_{cap}$ gegen 0,155. Was bedeutet dieser Grenzwert physikalisch?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Zwickelflüssigkeit an Partikelkontakten, die auch bei beliebig hohem Druck nicht mechanisch ausgetragen wird",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Die Flüssigkeit im Filtermedium",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Der Anteil, der durch Verdunstung verloren geht",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Die Sättigung am Eintrittsdruck",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Diese Restflüssigkeit lässt sich nur thermisch entfernen (Teil H).",
+    "source": "Lernblatt F·02",
+    "review": "draft"
+  },
+  {
+    "id": "F03-001",
+    "module": "F",
+    "concept": "entfeuchtungskinetik",
+    "type": "numeric",
+    "section_ref": "f03",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Die Kuchenhöhe wird verdoppelt, alles andere bleibt gleich. Um welchen Faktor verlängert sich die Entfeuchtungszeit bis zur gleichen reduzierten Sättigung?",
+    "answer": 4,
+    "tolerance_rel": 0.01,
+    "unit": "–",
+    "solution_steps": [
+      "$\\theta = k\\,p_b\\,t / (\\eta_L\\,\\varepsilon\\,L^2 (1-S_\\infty))$",
+      "Gleiches $\\theta$ verlangt $t \\propto L^2$",
+      "$2^2 = 4$"
+    ],
+    "explanation": "Doppelter Weg und halber Druckgradient: zweimal Faktor 2.",
+    "source": "Lernblatt F·03; Wakeman 1979",
+    "review": "draft"
+  },
+  {
+    "id": "F03-002",
+    "module": "F",
+    "concept": "entfeuchtungskinetik",
+    "type": "mc",
+    "section_ref": "f03",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Was verkürzt die Entfeuchtungszeit eines inkompressiblen Kuchens bei gleichem Druckverhältnis $\\Delta p/p_b$?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Niedrigere Flüssigkeitsviskosität",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Dünnerer Kuchen",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Feinere Partikel",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Dickerer Kuchen",
+        "correct": false
+      }
+    ],
+    "multi": true,
+    "explanation": "Nach Wakemans dimensionsloser Zeit gilt $t \\propto \\eta_L L^2 / (k\\,p_b)$. Feinere Partikel senken $k \\propto d^2$ stärker, als $p_b \\propto 1/d$ steigt.",
+    "source": "Lernblatt F·03; Wakeman 1979",
+    "review": "draft"
+  },
+  {
+    "id": "F03-003",
+    "module": "F",
+    "concept": "entfeuchtungskinetik",
+    "type": "oral",
+    "section_ref": "f03",
+    "difficulty": 3,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Wie lässt sich die Kinetik der Gasdruckentfeuchtung dimensionslos beschreiben, und was folgt daraus für die Auslegung?",
+    "key_points": [
+      "Reduzierte Sättigung $S_R$ über dimensionsloser Zeit $\\theta$ nach Wakeman",
+      "$\\theta = k\\,p_b\\,t / (\\eta_L\\,\\varepsilon\\,L^2 (1-S_\\infty))$",
+      "Kurvenschar mit Parameter $\\Delta p/p_b$, materialunabhängig",
+      "$t \\propto L^2$, $t \\propto \\eta_L$: dünne Kuchen, niedrige Viskosität",
+      "Begrenzte Verweilzeit (z. B. im CVSF) lässt die Sättigung über dem Gleichgewicht"
+    ],
+    "model_answer": "Wakeman trägt die reduzierte Sättigung über einer dimensionslosen Zeit auf, die Permeabilität, Eintrittsdruck, Viskosität, Porosität, Kuchendicke und remanente Sättigung enthält. Für verschiedene Druckverhältnisse Δp/p_b ergibt sich eine materialunabhängige Kurvenschar. Für die Auslegung heißt das: Die Zeit wächst mit dem Quadrat der Kuchendicke und linear mit der Viskosität. Ist die Verweilzeit begrenzt, wie im Entfeuchtungsmodul des CVSF, erreicht der Kuchen nicht die Gleichgewichtssättigung der Kapillardruckkurve.",
+    "followups": [
+      "Warum ist die Gleichgewichtssättigung im CVSF nicht erreichbar?"
+    ],
+    "explanation": "Die dimensionslose Zeit macht Versuche auf andere Kuchendicken übertragbar.",
+    "source": "Lernblatt F·03; Wakeman 1979",
+    "review": "draft"
+  },
+  {
+    "id": "F04-001",
+    "module": "F",
+    "concept": "gasdurchsatz",
+    "type": "mc",
+    "section_ref": "f04",
+    "difficulty": 3,
+    "tags": [
+      "herleitung",
+      "recherche"
+    ],
+    "prompt": "Warum steht in der Darcy-Gleichung für Gas die Differenz $p_1^2 - p_2^2$ statt $p_1 - p_2$?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Der Massenstrom ist konstant, aber das Gasvolumen wächst mit sinkendem Druck; die Integration über das ideale Gasgesetz ergibt die Quadrate.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Weil die Gasströmung im Kuchen turbulent ist",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Weil die relative Permeabilität quadratisch in den Druck eingeht",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Weil Gas und Flüssigkeit gleichzeitig strömen",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "$\\rho \\propto p$ (isotherm, ideal): $\\dot m \\propto -p\\,dp/dz$, integriert $\\propto (p_1^2 - p_2^2)/(2L)$.",
+    "source": "Lernblatt F·04",
+    "review": "draft"
+  },
+  {
+    "id": "F04-002",
+    "module": "F",
+    "concept": "gasdurchsatz",
+    "type": "mc",
+    "section_ref": "f04",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Wie ändern sich die relativen Permeabilitäten nach Brooks-Corey, wenn die reduzierte Sättigung sinkt?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$k_{r,L}$ fällt steil, $k_{r,G}$ steigt: Gegen Ende strömt fast nur noch Gas.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Beide sinken, der Kuchen wird dichter.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "$k_{r,L}$ steigt, weil die Flüssigkeit beweglicher wird.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Beide bleiben konstant, nur der Kapillardruck ändert sich.",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Deshalb kostet die letzte Entfeuchtung viel Gas bei geringem Gewinn; die Vakuumpumpe wird nach dem Gasdurchsatz ausgelegt.",
+    "source": "Lernblatt F·04; Brooks und Corey 1964",
+    "review": "draft"
+  },
+  {
+    "id": "F05-001",
+    "module": "F",
+    "concept": "schrumpfrisse",
+    "type": "oral",
+    "section_ref": "f05",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Wie entstehen Schrumpfrisse im Filterkuchen, was bewirken sie, und was kann man dagegen tun?",
+    "key_points": [
+      "Kapillarkräfte ziehen Partikel bei Entsättigung zusammen, Kuchen will schrumpfen",
+      "Haftung an Medium und Wand behindert das Schrumpfen, Zugspannungen, Riss",
+      "Gas strömt durch Risse am feuchten Kuchen vorbei: hoher Gasverbrauch, hohe Restfeuchte",
+      "Wäsche kanalisiert",
+      "Gegenmaßnahmen: Kuchen pressen oder glätten, dünne gleichmäßige Kuchen, Oberflächenspannung senken"
+    ],
+    "model_answer": "Beim Entsättigen ziehen Flüssigkeitsbrücken die Partikel zusammen. Der Kuchen will schrumpfen, haftet aber am Filtermedium und an der Wand. Die entstehenden Zugspannungen reißen ihn auf, besonders bei feinen, kompressiblen Kuchen. Durch die Risse strömt das Gas am feuchten Kuchen vorbei, der Gasverbrauch steigt, die Restfeuchte bleibt hoch und eine nachfolgende Wäsche kanalisiert. Dagegen helfen mechanisches Verdichten oder Glätten des Kuchens, dünne gleichmäßige Kuchen und eine Senkung der Oberflächenspannung.",
+    "explanation": "Risse sind ein Kurzschluss für das Gas.",
+    "source": "Lernblatt F·05; Anlauf, Mechanische Flüssigkeitsabtrennung",
+    "review": "draft"
+  },
+  {
+    "id": "F05-002",
+    "module": "F",
+    "concept": "schrumpfrisse",
+    "type": "mc",
+    "section_ref": "f05",
+    "difficulty": 1,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "In welchem Teil der Waschkurve macht sich ein gerissener Kuchen bemerkbar?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Im Dispersionsanteil: frühes Ablösen vom Plateau durch Kanalbildung",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Gar nicht, Risse betreffen nur die Entfeuchtung",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Nur im Diffusionsauslauf",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Durch ein längeres Plateau über W = 1 hinaus",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Waschflüssigkeit fließt bevorzugt durch die Risse; Teile des Kuchens werden kaum durchströmt (G·04).",
+    "source": "Lernblatt F·05, G·04",
+    "review": "draft"
+  }
+]

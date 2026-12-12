@@ -1,0 +1,392 @@
+[
+  {
+    "id": "M01-001",
+    "module": "M",
+    "concept": "verweilzeit-messung",
+    "type": "mc",
+    "section_ref": "m01",
+    "difficulty": 1,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Welche Funktion liefert eine Sprungmarkierung am Austritt direkt?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Die Summenfunktion $F(t) = c(t)/c_0$",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Die Dichtefunktion $E(t)$",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Die Varianz $\\sigma^2$",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Die Bodenstein-Zahl",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Ein Puls liefert $E(t)$, ein Sprung $F(t)$; beide hängen über $E = dF/dt$ zusammen.",
+    "source": "Lernblatt M·01; Levenspiel, Chemical Reaction Engineering",
+    "review": "draft"
+  },
+  {
+    "id": "M01-002",
+    "module": "M",
+    "concept": "verweilzeit-ideal",
+    "type": "graph",
+    "section_ref": "m01",
+    "difficulty": 1,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Tippe auf die Summenkurve des idealen Rührkessels.",
+    "svg": "media/verweilzeit_F.svg",
+    "hotspots": [
+      {
+        "id": "cstr",
+        "label": "Kurve A",
+        "correct": true
+      },
+      {
+        "id": "kaskade",
+        "label": "Kurve B",
+        "correct": false
+      },
+      {
+        "id": "pfr",
+        "label": "Kurve C",
+        "correct": false
+      }
+    ],
+    "explanation": "Beim Rührkessel tritt Tracer sofort aus: $F = 1 - e^{-\\theta}$ steigt bei $\\theta = 0$ mit Steigung 1.",
+    "source": "Lernblatt M·03; Levenspiel, Chemical Reaction Engineering",
+    "review": "draft"
+  },
+  {
+    "id": "M01-003",
+    "module": "M",
+    "concept": "verweilzeit-ideal",
+    "type": "graph",
+    "section_ref": "m01",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Tippe auf die Summenkurve, deren dimensionslose Varianz $\\sigma_\\theta^2 = 0{,}2$ beträgt.",
+    "svg": "media/verweilzeit_F.svg",
+    "hotspots": [
+      {
+        "id": "cstr",
+        "label": "Kurve A",
+        "correct": false
+      },
+      {
+        "id": "kaskade",
+        "label": "Kurve B",
+        "correct": true
+      },
+      {
+        "id": "pfr",
+        "label": "Kurve C",
+        "correct": false
+      }
+    ],
+    "explanation": "$\\sigma_\\theta^2 = 1/N$, also eine Kaskade aus fünf Kesseln. Rührkessel: 1, Strömungsrohr: 0.",
+    "source": "Lernblatt M·03",
+    "review": "draft"
+  },
+  {
+    "id": "M02-001",
+    "module": "M",
+    "concept": "verweilzeit-momente",
+    "type": "cloze_formula",
+    "section_ref": "m02",
+    "difficulty": 1,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die Momente der Verweilzeitverteilung.",
+    "template": "t_m = \\int_0^\\infty {{1}} \\cdot E(t)\\,dt \\qquad \\sigma_\\theta^2 = \\frac{\\sigma^2}{ {{2}} }",
+    "gaps": {
+      "1": "t",
+      "2": "t_m^2"
+    },
+    "distractors": [
+      "t^2",
+      "t_m",
+      "\\tau^3"
+    ],
+    "explanation": "Erstes Moment: mittlere Verweilzeit. Zweites zentrales Moment, auf $t_m^2$ bezogen: dimensionslose Breite.",
+    "source": "Lernblatt M·02; Levenspiel, Chemical Reaction Engineering",
+    "review": "draft"
+  },
+  {
+    "id": "M02-002",
+    "module": "M",
+    "concept": "verweilzeit-momente",
+    "type": "mc",
+    "section_ref": "m02",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Die gemessene mittlere Verweilzeit $t_m$ ist deutlich kleiner als $\\tau = V/\\dot V$. Was folgt daraus?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ein Teil des Volumens nimmt nicht an der Strömung teil (Totzone)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Der Apparat verhält sich wie ein ideales Strömungsrohr",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Der Tracer wurde zu früh aufgegeben",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Die Dispersion ist besonders klein",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Für einen geschlossenen Apparat ohne Totzonen gilt $t_m = \\tau$. Ein früher scharfer Peak deutet zusätzlich auf Bypass.",
+    "source": "Lernblatt M·02; Levenspiel, Chemical Reaction Engineering",
+    "review": "draft"
+  },
+  {
+    "id": "M03-001",
+    "module": "M",
+    "concept": "verweilzeit-ideal",
+    "type": "numeric",
+    "section_ref": "m03",
+    "difficulty": 1,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Welcher Anteil des Zulaufs hat einen idealen Rührkessel nach einer mittleren Verweilzeit ($\\theta = 1$) bereits verlassen? Ergebnis in %.",
+    "answer": 63.2,
+    "tolerance_rel": 0.02,
+    "unit": "%",
+    "solution_steps": [
+      "$F(\\theta) = 1 - e^{-\\theta}$",
+      "$F(1) = 1 - e^{-1} \\approx 0{,}632$"
+    ],
+    "explanation": "Ein großer Teil verlässt den Kessel deutlich vor der mittleren Verweilzeit, ein kleiner Teil bleibt sehr lange.",
+    "source": "Lernblatt M·03",
+    "review": "draft"
+  },
+  {
+    "id": "M03-002",
+    "module": "M",
+    "concept": "rkk-kaskade",
+    "type": "numeric",
+    "section_ref": "m03",
+    "difficulty": 1,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Eine gemessene Verweilzeitverteilung hat $\\sigma_\\theta^2 = 0{,}125$. Wie viele ideale Rührkessel hat die äquivalente Kaskade?",
+    "answer": 8,
+    "tolerance_rel": 0.02,
+    "unit": "–",
+    "solution_steps": [
+      "$\\sigma_\\theta^2 = 1/N$",
+      "$N = 1/0{,}125 = 8$"
+    ],
+    "explanation": "Nach der Näherung $N \\approx Bo/2$ entspräche das $Bo \\approx 16$.",
+    "source": "Lernblatt M·03; Levenspiel, Chemical Reaction Engineering",
+    "review": "draft"
+  },
+  {
+    "id": "M04-001",
+    "module": "M",
+    "concept": "dispersionsmodell-rtd",
+    "type": "cloze_formula",
+    "section_ref": "m04",
+    "difficulty": 2,
+    "tags": [
+      "formel",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die Varianz des Dispersionsmodells für geschlossen-geschlossene Randbedingungen.",
+    "template": "\\sigma_\\theta^2 = \\frac{2}{Bo} - \\frac{ {{1}} }{Bo^2} \\left( 1 - e^{ {{2}} } \\right)",
+    "gaps": {
+      "1": "2",
+      "2": "-Bo"
+    },
+    "distractors": [
+      "8",
+      "Bo",
+      "-1/Bo"
+    ],
+    "explanation": "Für große Bo bleibt $2/Bo$; offen-offen ergäbe $2/Bo + 8/Bo^2$.",
+    "source": "Lernblatt M·04; Levenspiel, Chemical Reaction Engineering, Kap. 13",
+    "review": "draft"
+  },
+  {
+    "id": "M04-002",
+    "module": "M",
+    "concept": "dispersionsmodell-rtd",
+    "type": "match",
+    "section_ref": "m04",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Ordne jedem Fall die dimensionslose Varianz zu.",
+    "pairs": [
+      {
+        "left": "geschlossen-geschlossen",
+        "right": "$2/Bo - 2/Bo^2\\,(1 - e^{-Bo})$"
+      },
+      {
+        "left": "offen-offen",
+        "right": "$2/Bo + 8/Bo^2$"
+      },
+      {
+        "left": "kleine Dispersion",
+        "right": "$\\approx 2/Bo$"
+      },
+      {
+        "left": "Kaskade aus N Kesseln",
+        "right": "$1/N$"
+      }
+    ],
+    "explanation": "Für große Bo fallen beide Randbedingungen auf $2/Bo$ zusammen.",
+    "source": "Lernblatt M·03, M·04; Levenspiel, Chemical Reaction Engineering",
+    "review": "draft"
+  },
+  {
+    "id": "M04-003",
+    "module": "M",
+    "concept": "danckwerts-randbedingungen",
+    "type": "mc",
+    "section_ref": "m04",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Was bedeuten geschlossen-geschlossene Randbedingungen nach Danckwerts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vor und hinter dem Apparat Pfropfenströmung ohne Dispersion; Dispersion nur im Apparat, Konzentrationssprung am Eintritt, Gradient null am Austritt",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Der Apparat ist an beiden Enden verschlossen, es gibt keinen Durchfluss",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Dispersion herrscht auch in Zu- und Ablauf",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Am Ein- und Austritt ist die Konzentration null",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Das passt zu realen Apparaten mit engen Zu- und Abläufen. Offen-offen nimmt Dispersion auch außerhalb an.",
+    "source": "Lernblatt M·04; Danckwerts 1953",
+    "review": "draft"
+  },
+  {
+    "id": "M05-001",
+    "module": "M",
+    "concept": "bo-nullstelle",
+    "type": "numeric",
+    "section_ref": "m05",
+    "difficulty": 3,
+    "tags": [
+      "rechnung",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Gemessen wird $\\sigma_\\theta^2 = 0{,}1$. Bestimme Bo für geschlossen-geschlossene Randbedingungen aus $2/Bo - 2/Bo^2\\,(1 - e^{-Bo}) = 0{,}1$.",
+    "answer": 18.94,
+    "tolerance_rel": 0.03,
+    "unit": "–",
+    "solution_steps": [
+      "Startwert $Bo_0 = 2/\\sigma_\\theta^2 = 20$",
+      "$f(20) = 0{,}1 - 0{,}005 - 0{,}1 = -0{,}005$",
+      "Newton oder Bisektion: $Bo \\approx 18{,}9$"
+    ],
+    "explanation": "Die Kleindispersionsnäherung überschätzt Bo hier um rund 6 %. Der Rechner in M·05 zeigt den Verlauf.",
+    "source": "Lernblatt M·05; Levenspiel, Chemical Reaction Engineering, Kap. 13",
+    "review": "draft"
+  },
+  {
+    "id": "M05-002",
+    "module": "M",
+    "concept": "bo-nullstelle",
+    "type": "order",
+    "section_ref": "m05",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Bringe die Bestimmung von Bo aus einer Tracermessung in die richtige Reihenfolge.",
+    "steps": [
+      "Austrittskonzentration nach Pulsaufgabe messen",
+      "Auf $E(t)$ normieren",
+      "Momente $t_m$ und $\\sigma^2$ numerisch berechnen",
+      "$\\sigma_\\theta^2 = \\sigma^2/t_m^2$ bilden",
+      "Startwert $Bo_0 = 2/\\sigma_\\theta^2$",
+      "Nullstelle der Varianzgleichung iterativ suchen"
+    ],
+    "explanation": "Die Varianzgleichung für geschlossene Gefäße ist implizit in Bo, deshalb der numerische Schritt am Ende.",
+    "source": "Lernblatt M·01–M·05",
+    "review": "draft"
+  },
+  {
+    "id": "M05-003",
+    "module": "M",
+    "concept": "bo-nullstelle",
+    "type": "oral",
+    "section_ref": "m05",
+    "difficulty": 3,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Wie bestimmen Sie die Bodenstein-Zahl aus einer gemessenen Verweilzeitkurve, und worauf müssen Sie achten?",
+    "key_points": [
+      "$E(t)$ aus Pulsantwort normieren, $t_m$ und $\\sigma^2$ als Momente",
+      "$\\sigma_\\theta^2 = \\sigma^2/t_m^2$",
+      "Randbedingung wählen: geschlossen-geschlossen nach Danckwerts für reale Apparate",
+      "Implizite Gleichung $\\sigma_\\theta^2 = 2/Bo - 2/Bo^2(1 - e^{-Bo})$, Newton oder Bisektion, Start $2/\\sigma_\\theta^2$",
+      "Ausläufe und Rauschen gehen stark in $\\sigma^2$ ein; $D/(uL) = 1/Bo$ nach Levenspiel"
+    ],
+    "model_answer": "Aus der Pulsantwort normiere ich die Konzentration zu E(t) und berechne mittlere Verweilzeit und Varianz als Momente, daraus die dimensionslose Varianz. Für einen realen Apparat mit engen Zu- und Abläufen nehme ich geschlossen-geschlossene Randbedingungen nach Danckwerts. Die Varianzgleichung 2/Bo − 2/Bo²(1 − e^−Bo) ist implizit in Bo; ich suche die Nullstelle mit Newton oder Bisektion, Startwert 2/σ_θ². Die Funktion ist monoton, also gibt es genau eine Lösung. Achten muss ich auf den Auslauf der Kurve: Er geht quadratisch gewichtet in die Varianz ein, abgeschnittene Ausläufe oder Rauschen verfälschen Bo. Levenspiel verwendet den Kehrwert, die Dispersionszahl D/(uL).",
+    "followups": [
+      "Warum nicht einfach Bo = 2/σ²?",
+      "Wie vergleichen Sie das Ergebnis mit einer Rührkesselkaskade?"
+    ],
+    "explanation": "Momente, Randbedingung, Nullstellensuche, Fehlerquellen.",
+    "source": "Lernblatt M·02–M·05; Levenspiel, Chemical Reaction Engineering",
+    "review": "draft"
+  }
+]

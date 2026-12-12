@@ -1,0 +1,394 @@
+[
+  {
+    "id": "J01-001",
+    "module": "J",
+    "concept": "aequivalentdurchmesser",
+    "type": "match",
+    "section_ref": "j01",
+    "difficulty": 1,
+    "tags": [
+      "definition",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Ordne jedem Äquivalentdurchmesser die Eigenschaft zu, in der er mit dem Partikel übereinstimmt.",
+    "pairs": [
+      {
+        "left": "$d_V$",
+        "right": "gleiches Volumen"
+      },
+      {
+        "left": "$d_S$",
+        "right": "gleiche Oberfläche"
+      },
+      {
+        "left": "$d_A$",
+        "right": "gleiche Projektionsfläche"
+      },
+      {
+        "left": "$d_{St}$",
+        "right": "gleiche Sinkgeschwindigkeit"
+      },
+      {
+        "left": "$d_{32}$",
+        "right": "gleiches Verhältnis von Oberfläche zu Volumen"
+      }
+    ],
+    "explanation": "Für Kugeln sind alle gleich, für unregelmäßige Partikel nicht. Immer das Messprinzip nennen.",
+    "source": "Lernblatt J·01; ISO 9276-1/-6; Stieß, Partikeltechnologie",
+    "review": "draft"
+  },
+  {
+    "id": "J01-002",
+    "module": "J",
+    "concept": "aequivalentdurchmesser",
+    "type": "mc",
+    "section_ref": "j01",
+    "difficulty": 1,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Welcher Durchmesser ist für die Auslegung einer Zentrifuge maßgeblich?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Der Stokes-Durchmesser",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Der Siebdurchmesser",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Der maximale Feret-Durchmesser",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Der projektionsflächenäquivalente Durchmesser",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Die Zentrifuge trennt nach Sinkgeschwindigkeit (D·07). Für Durchströmung und Kapillardruck ist dagegen $d_{32}$ maßgeblich.",
+    "source": "Lernblatt J·01",
+    "review": "draft"
+  },
+  {
+    "id": "J01-003",
+    "module": "J",
+    "concept": "aequivalentdurchmesser",
+    "type": "cloze_formula",
+    "section_ref": "j01",
+    "difficulty": 1,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige den volumenäquivalenten Durchmesser.",
+    "template": "d_V = \\left( \\frac{ {{1}} \\cdot V}{ {{2}} } \\right)^{1/ {{3}} }",
+    "gaps": {
+      "1": "6",
+      "2": "\\pi",
+      "3": "3"
+    },
+    "distractors": [
+      "4",
+      "2",
+      "\\sqrt{\\pi}"
+    ],
+    "explanation": "Aus $V = \\pi d^3/6$ nach $d$ aufgelöst.",
+    "source": "Lernblatt J·01; ISO 9276-1",
+    "review": "draft"
+  },
+  {
+    "id": "J02-001",
+    "module": "J",
+    "concept": "feret-martin",
+    "type": "mc",
+    "section_ref": "j02",
+    "difficulty": 1,
+    "tags": [
+      "definition",
+      "recherche"
+    ],
+    "prompt": "Wie ist der Martin-Durchmesser definiert?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Länge der Sehne in fester Messrichtung, die die Projektionsfläche halbiert",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Abstand zweier paralleler Tangenten an die Projektion",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Durchmesser des Kreises mit gleicher Projektionsfläche",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Größte Sehne der Projektion in beliebiger Richtung",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Der Abstand paralleler Tangenten ist der Feret-Durchmesser; beide hängen von der Messrichtung ab.",
+    "source": "Lernblatt J·02; ISO 9276-6",
+    "review": "draft"
+  },
+  {
+    "id": "J02-002",
+    "module": "J",
+    "concept": "feret-martin",
+    "type": "mc",
+    "section_ref": "j02",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Welche Beziehung gilt für dieselbe Partikelprojektion?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$x_M \\le x_{F,max}$",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "$x_M \\ge x_{F,max}$",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "$x_M = x_{F,min}$ immer",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "$x_M = d_A$ immer",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Jede Sehne liegt innerhalb der Projektion und kann nicht länger sein als deren größte Ausdehnung.",
+    "source": "Lernblatt J·02",
+    "review": "draft"
+  },
+  {
+    "id": "J03-001",
+    "module": "J",
+    "concept": "sphaerizitaet",
+    "type": "numeric",
+    "section_ref": "j03",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Wie groß ist die Sphärizität nach Wadell eines Würfels?",
+    "answer": 0.806,
+    "tolerance_rel": 0.02,
+    "unit": "–",
+    "solution_steps": [
+      "$d_V = (6/\\pi)^{1/3} a \\approx 1{,}241\\,a$",
+      "$\\Psi = \\pi d_V^2 / (6 a^2) = \\pi \\cdot 1{,}540 / 6$",
+      "$\\approx 0{,}81$"
+    ],
+    "explanation": "Oberfläche der volumengleichen Kugel durch tatsächliche Oberfläche.",
+    "source": "Lernblatt J·03; Wadell 1935",
+    "review": "draft"
+  },
+  {
+    "id": "J03-002",
+    "module": "J",
+    "concept": "sphaerizitaet",
+    "type": "mc",
+    "section_ref": "j03",
+    "difficulty": 3,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Wie geht die Sphärizität $\\Psi$ in den Kuchenwiderstand nach Carman-Kozeny ein?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Über $d_{32} = \\Psi\\,d_V$, also $r_c \\propto 1/\\Psi^2$ bei gleichem $d_V$",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Gar nicht, Carman-Kozeny gilt nur für Kugeln",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Linear über die Porosität",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Über $r_c \\propto \\Psi^2$: kantige Partikel geben kleineren Widerstand",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "$S_v = 6/(\\Psi d_V)$; nicht kugelige Partikel haben bei gleichem Volumen mehr Oberfläche und damit mehr Widerstand.",
+    "source": "Lernblatt J·03, A·04",
+    "review": "draft"
+  },
+  {
+    "id": "J03-003",
+    "module": "J",
+    "concept": "formfaktoren",
+    "type": "cloze_formula",
+    "section_ref": "j03",
+    "difficulty": 1,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die Zirkularität einer Partikelprojektion.",
+    "template": "C = \\frac{ {{1}} \\cdot {{2}} }{ {{3}} }",
+    "gaps": {
+      "1": "4\\pi",
+      "2": "A",
+      "3": "P^2"
+    },
+    "distractors": [
+      "2\\pi",
+      "P",
+      "A^2"
+    ],
+    "explanation": "Für einen Kreis ist $C = 1$, für jede andere Form kleiner.",
+    "source": "Lernblatt J·03; ISO 9276-6",
+    "review": "draft"
+  },
+  {
+    "id": "J04-001",
+    "module": "J",
+    "concept": "verteilung-mengenart",
+    "type": "numeric",
+    "section_ref": "j04",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Eine Probe enthält 1000 Partikel mit 1 µm und ein Partikel mit 10 µm. Wie groß ist der Sauterdurchmesser $d_{32}$ in µm?",
+    "answer": 1.818,
+    "tolerance_rel": 0.03,
+    "unit": "µm",
+    "solution_steps": [
+      "$d_{32} = \\sum n_i x_i^3 / \\sum n_i x_i^2$",
+      "$= (1000 \\cdot 1 + 1 \\cdot 1000)/(1000 \\cdot 1 + 1 \\cdot 100)$",
+      "$= 2000/1100 \\approx 1{,}82\\ \\mathrm{\\mu m}$"
+    ],
+    "explanation": "Der Anzahl-Mittelwert läge bei rund 1 µm, der volumenbezogene Median bei der Grenze zwischen beiden Fraktionen.",
+    "source": "Lernblatt J·04; ISO 9276-2",
+    "review": "draft"
+  },
+  {
+    "id": "J04-002",
+    "module": "J",
+    "concept": "verteilung-mengenart",
+    "type": "mc",
+    "section_ref": "j04",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "1000 Partikel mit 1 µm und ein Partikel mit 10 µm. Welchen Anteil hat das große Partikel an der Volumenverteilung?",
+    "options": [
+      {
+        "id": "a",
+        "text": "50 %",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "0,1 %",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "9 %",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "91 %",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "$1000 \\cdot 1^3$ gegen $1 \\cdot 10^3$: gleich viel Volumen. Nach Anzahl sind es nur 0,1 %.",
+    "source": "Lernblatt J·04",
+    "review": "draft"
+  },
+  {
+    "id": "J04-003",
+    "module": "J",
+    "concept": "verteilung-mengenart",
+    "type": "match",
+    "section_ref": "j04",
+    "difficulty": 1,
+    "tags": [
+      "definition",
+      "recherche"
+    ],
+    "prompt": "Ordne jedem Index $r$ der Verteilung $Q_r$ seine Mengenart zu.",
+    "pairs": [
+      {
+        "left": "$r = 0$",
+        "right": "Anzahl"
+      },
+      {
+        "left": "$r = 1$",
+        "right": "Länge"
+      },
+      {
+        "left": "$r = 2$",
+        "right": "Fläche bzw. Oberfläche"
+      },
+      {
+        "left": "$r = 3$",
+        "right": "Volumen bzw. Masse"
+      }
+    ],
+    "explanation": "Laserbeugung und Siebung liefern $Q_3$, Bildanalyse primär $Q_0$.",
+    "source": "Lernblatt J·04; ISO 9276-1",
+    "review": "draft"
+  },
+  {
+    "id": "J04-004",
+    "module": "J",
+    "concept": "verteilung-mengenart",
+    "type": "oral",
+    "section_ref": "j04",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Warum hängt das Ergebnis einer Partikelgrößenanalyse so stark von Messprinzip und Mengenart ab, und welche Kennzahl brauchen Sie für die Filtration?",
+    "key_points": [
+      "Äquivalentdurchmesser je Messprinzip verschieden (Volumen, Projektion, Sinkgeschwindigkeit)",
+      "Mengenart $r = 0$ bis $3$: Umrechnung mit $x^3$ gewichtet große Partikel stark",
+      "Beispiel: 1 großes Partikel kann 50 % des Volumens ausmachen",
+      "Für Durchströmung zählt die spezifische Oberfläche, also $d_{32}$, nicht $x_{50,3}$",
+      "$d_{32}$ wird von der Feinfraktion dominiert"
+    ],
+    "model_answer": "Jedes Messprinzip misst einen anderen Äquivalentdurchmesser, und jedes liefert eine andere Mengenart: Bildanalyse Anzahl, Laserbeugung und Siebung Volumen. Bei der Umrechnung wird mit x³ gewichtet, deshalb kann ein einzelnes großes Partikel die halbe Volumenverteilung ausmachen. Für die Filtration zählt die spezifische Oberfläche, also d_32, weil der Kuchenwiderstand mit S_v² skaliert. d_32 wird von der Feinfraktion dominiert; der Median x_50,3 kann zwei Kollektive gleich aussehen lassen, die sich in d_32 um den Faktor 2 bis 3 unterscheiden.",
+    "explanation": "Für die Filtrierbarkeit ist $d_{32}$ die richtige Kennzahl.",
+    "source": "Lernblatt J·04, A·04; ISO 9276-1/-2",
+    "review": "draft"
+  }
+]

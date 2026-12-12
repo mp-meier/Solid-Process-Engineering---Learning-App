@@ -1,0 +1,484 @@
+[
+  {
+    "id": "H01-001",
+    "module": "H",
+    "concept": "waermezufuhr-trocknung",
+    "type": "match",
+    "section_ref": "h01",
+    "difficulty": 1,
+    "tags": [
+      "definition",
+      "recherche"
+    ],
+    "prompt": "Ordne jeder Art der Wärmezufuhr beim Trocknen ihr Prinzip zu.",
+    "pairs": [
+      {
+        "left": "Konvektiv",
+        "right": "Heißes Gas überträgt Wärme und trägt den Dampf ab"
+      },
+      {
+        "left": "Konduktiv",
+        "right": "Wärmeleitung von beheizten Flächen ins Gut"
+      },
+      {
+        "left": "Strahlung",
+        "right": "Infrarot wird an der Oberfläche absorbiert"
+      },
+      {
+        "left": "Mikrowelle",
+        "right": "Dielektrische Erwärmung im Inneren des Gutes"
+      }
+    ],
+    "explanation": "In der Praxis werden die Arten kombiniert, z. B. konvektiv vortrocknen und konduktiv unter Vakuum nachtrocknen.",
+    "source": "Lernblatt H·01; Mujumdar, Handbook of Industrial Drying; Krischer und Kast",
+    "review": "draft"
+  },
+  {
+    "id": "H01-002",
+    "module": "H",
+    "concept": "waermezufuhr-trocknung",
+    "type": "mc",
+    "section_ref": "h01",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Ein lösemittelfeuchter Filterkuchen soll schonend getrocknet und das Lösemittel zurückgewonnen werden. Welche Wärmezufuhr passt am besten?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Konduktiv unter Vakuum: kein großer Trägergasstrom, Dampf direkt kondensierbar",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Konvektiv mit Heißluft: großer Abluftstrom mit verdünntem Lösemittel",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Infrarot: gleichmäßige Erwärmung des ganzen Kuchens",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Konvektiv mit Umgebungsluft ohne Erwärmung",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Beim Kontakttrockner fällt der Dampf ohne Trägergas an. Bei konvektiver Trocknung müsste das Lösemittel aus einem großen Gasstrom abgetrennt werden.",
+    "source": "Lernblatt H·01; Mujumdar, Handbook of Industrial Drying; Krischer und Kast",
+    "review": "draft"
+  },
+  {
+    "id": "H02-001",
+    "module": "H",
+    "concept": "trocknungsverlaufskurve",
+    "type": "graph",
+    "section_ref": "h02",
+    "difficulty": 1,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Tippe auf den Abschnitt der Trocknungsverlaufskurve, in dem die Gutsoberfläche die Kühlgrenztemperatur annimmt.",
+    "svg": "media/trocknungsverlauf.svg",
+    "hotspots": [
+      {
+        "id": "anlauf",
+        "label": "Anwärmphase",
+        "correct": false
+      },
+      {
+        "id": "abschnitt1",
+        "label": "Konstante Trocknungsgeschwindigkeit",
+        "correct": true
+      },
+      {
+        "id": "knick",
+        "label": "Knickpunkt",
+        "correct": false
+      },
+      {
+        "id": "abschnitt2",
+        "label": "Fallende Trocknungsgeschwindigkeit",
+        "correct": false
+      },
+      {
+        "id": "xeq",
+        "label": "Gleichgewichtsfeuchte",
+        "correct": false
+      }
+    ],
+    "explanation": "Im 1. Trocknungsabschnitt verhält sich die vollständig benetzte Oberfläche wie eine freie Wasseroberfläche und liegt auf Kühlgrenztemperatur.",
+    "source": "Lernblatt H·02; Mujumdar, Handbook of Industrial Drying; Krischer und Kast",
+    "review": "draft"
+  },
+  {
+    "id": "H02-002",
+    "module": "H",
+    "concept": "trocknungsverlaufskurve",
+    "type": "graph",
+    "section_ref": "h02",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Tippe auf den Punkt, ab dem die Flüssigkeit nicht mehr schnell genug an die Oberfläche nachgeliefert wird.",
+    "svg": "media/trocknungsverlauf.svg",
+    "hotspots": [
+      {
+        "id": "anlauf",
+        "label": "Anwärmphase",
+        "correct": false
+      },
+      {
+        "id": "abschnitt1",
+        "label": "Konstante Trocknungsgeschwindigkeit",
+        "correct": false
+      },
+      {
+        "id": "knick",
+        "label": "Knickpunkt bei der kritischen Gutsfeuchte",
+        "correct": true
+      },
+      {
+        "id": "abschnitt2",
+        "label": "Fallende Trocknungsgeschwindigkeit",
+        "correct": false
+      },
+      {
+        "id": "xeq",
+        "label": "Gleichgewichtsfeuchte",
+        "correct": false
+      }
+    ],
+    "explanation": "Am Knickpunkt $X_{kr}$ trocknet die Oberfläche stellenweise ab. $X_{kr}$ ist keine Stoffkonstante, sondern hängt von Schichtdicke und Trocknungsintensität ab.",
+    "source": "Lernblatt H·02; Mujumdar, Handbook of Industrial Drying; Krischer und Kast",
+    "review": "draft"
+  },
+  {
+    "id": "H02-003",
+    "module": "H",
+    "concept": "trocknungsverlaufskurve",
+    "type": "mc",
+    "section_ref": "h02",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Wovon hängt die Trocknungsgeschwindigkeit im 1. Trocknungsabschnitt ab?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nur von den äußeren Bedingungen: Gastemperatur, Gasfeuchte, Anströmung",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Vor allem von der Porenstruktur des Gutes",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Von der Diffusion im Feststoff",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Von der Sorptionsisotherme des Gutes",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "$\\dot m = \\beta \\rho_G (Y_s - Y_\\infty) = \\alpha (T_G - T_{KG})/\\Delta h_v$: äußerer Wärme- und Stoffübergang. Innere Widerstände bestimmen erst den 2. Abschnitt.",
+    "source": "Lernblatt H·02; Mujumdar, Handbook of Industrial Drying; Krischer und Kast",
+    "review": "draft"
+  },
+  {
+    "id": "H02-004",
+    "module": "H",
+    "concept": "trocknungsrate",
+    "type": "numeric",
+    "section_ref": "h02",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "1. Trocknungsabschnitt: $\\alpha = 30\\ \\mathrm{W\\,m^{-2}\\,K^{-1}}$, Gas 80 °C, Kühlgrenztemperatur 35 °C, $\\Delta h_v = 2{,}4\\ \\mathrm{MJ\\,kg^{-1}}$. Trocknungsgeschwindigkeit in $\\mathrm{kg\\,m^{-2}\\,h^{-1}}$?",
+    "answer": 2.025,
+    "tolerance_rel": 0.05,
+    "unit": "kg m⁻² h⁻¹",
+    "solution_steps": [
+      "$\\dot m = \\alpha (T_G - T_{KG}) / \\Delta h_v = 30 \\cdot 45 / 2{,}4 \\cdot 10^6$",
+      "$= 5{,}6 \\cdot 10^{-4}\\ \\mathrm{kg\\,m^{-2}\\,s^{-1}}$",
+      "$\\cdot 3600 \\approx 2{,}0\\ \\mathrm{kg\\,m^{-2}\\,h^{-1}}$"
+    ],
+    "explanation": "Die gesamte konvektiv übertragene Wärme geht in die Verdampfung, weil die Oberfläche auf Beharrungstemperatur bleibt.",
+    "source": "Lernblatt H·02 (Zahlenwerte als Übungsbeispiel)",
+    "review": "draft"
+  },
+  {
+    "id": "H02-005",
+    "module": "H",
+    "concept": "van-meel",
+    "type": "cloze_formula",
+    "section_ref": "h02",
+    "difficulty": 2,
+    "tags": [
+      "formel",
+      "recherche"
+    ],
+    "prompt": "Vervollständige die normierte Gutsfeuchte nach van Meel.",
+    "template": "\\eta = \\frac{X - {{1}} }{ {{2}} - X_{eq}}",
+    "gaps": {
+      "1": "X_{eq}",
+      "2": "X_{kr}"
+    },
+    "distractors": [
+      "X_0",
+      "X_\\infty"
+    ],
+    "explanation": "Normiert auf den Bereich zwischen Knickpunkt und Gleichgewicht; die Rate wird auf die Rate des 1. Abschnitts bezogen.",
+    "source": "Lernblatt H·02; Mujumdar, Lehrunterlagen ME5202",
+    "review": "draft"
+  },
+  {
+    "id": "H02-006",
+    "module": "H",
+    "concept": "trocknungsverlaufskurve",
+    "type": "oral",
+    "section_ref": "h02",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Erklären Sie die Trocknungsverlaufskurve eines porösen Gutes.",
+    "key_points": [
+      "Trocknungsgeschwindigkeit über Gutsfeuchte X, Verlauf von rechts nach links",
+      "1. Abschnitt: konstante Rate, Oberfläche benetzt, Kühlgrenztemperatur, äußerer Übergang bestimmt",
+      "Knickpunkt $X_{kr}$: Nachlieferung reicht nicht mehr",
+      "2. Abschnitt: Trocknungsspiegel wandert ins Gut, innere Widerstände, Guttemperatur steigt",
+      "Gleichgewichtsfeuchte aus der Sorptionsisotherme, Rate gegen null"
+    ],
+    "model_answer": "Aufgetragen ist die Trocknungsgeschwindigkeit über der Gutsfeuchte. Nach einer kurzen Anwärmphase folgt der 1. Trocknungsabschnitt: Die Oberfläche ist voll benetzt, liegt auf Kühlgrenztemperatur, und die Rate hängt nur vom äußeren Wärme- und Stoffübergang ab. Am Knickpunkt kann die Flüssigkeit nicht mehr schnell genug nachgeliefert werden. Im 2. Abschnitt wandert der Trocknungsspiegel ins Gut, Wärme und Dampf müssen durch die trockene Schicht, die Rate fällt und die Guttemperatur steigt. Schließlich nähert sich die Feuchte der Gleichgewichtsfeuchte, die aus der Sorptionsisotherme folgt.",
+    "followups": [
+      "Wie beschleunigen Sie den 1., wie den 2. Abschnitt?"
+    ],
+    "explanation": "Die Kurve trennt äußere (1. Abschnitt) und innere (2. Abschnitt) Kontrolle.",
+    "source": "Lernblatt H·02; Mujumdar, Handbook of Industrial Drying; Krischer und Kast",
+    "review": "draft"
+  },
+  {
+    "id": "H03-001",
+    "module": "H",
+    "concept": "phasendiagramm-wasser",
+    "type": "graph",
+    "section_ref": "h03",
+    "difficulty": 1,
+    "tags": [
+      "pruefungsrelevant",
+      "recherche"
+    ],
+    "prompt": "Tippe auf den Punkt, unterhalb dessen Druck es kein flüssiges Wasser gibt.",
+    "svg": "media/phasendiagramm_wasser.svg",
+    "hotspots": [
+      {
+        "id": "tripel",
+        "label": "Tripelpunkt",
+        "correct": true
+      },
+      {
+        "id": "kritisch",
+        "label": "Kritischer Punkt",
+        "correct": false
+      },
+      {
+        "id": "sublimation",
+        "label": "Sublimationskurve",
+        "correct": false
+      },
+      {
+        "id": "schmelz",
+        "label": "Schmelzkurve",
+        "correct": false
+      },
+      {
+        "id": "siede",
+        "label": "Dampfdruckkurve",
+        "correct": false
+      }
+    ],
+    "explanation": "Tripelpunkt: 273,16 K und 611,657 Pa. Darunter geht Eis beim Erwärmen direkt in Dampf über.",
+    "source": "Lernblatt H·03; IAPWS-95 (Wagner und Pruß 2002)",
+    "review": "draft"
+  },
+  {
+    "id": "H03-002",
+    "module": "H",
+    "concept": "phasendiagramm-wasser",
+    "type": "graph",
+    "section_ref": "h03",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Tippe auf die Phasengrenze, die bei der Primärtrocknung der Gefriertrocknung überschritten wird.",
+    "svg": "media/phasendiagramm_wasser.svg",
+    "hotspots": [
+      {
+        "id": "tripel",
+        "label": "Tripelpunkt",
+        "correct": false
+      },
+      {
+        "id": "kritisch",
+        "label": "Kritischer Punkt",
+        "correct": false
+      },
+      {
+        "id": "sublimation",
+        "label": "Sublimationskurve",
+        "correct": true
+      },
+      {
+        "id": "schmelz",
+        "label": "Schmelzkurve",
+        "correct": false
+      },
+      {
+        "id": "siede",
+        "label": "Dampfdruckkurve",
+        "correct": false
+      }
+    ],
+    "explanation": "Unter dem Tripelpunktdruck sublimiert das Eis direkt (fest → gasförmig).",
+    "source": "Lernblatt H·03, H·04",
+    "review": "draft"
+  },
+  {
+    "id": "H03-003",
+    "module": "H",
+    "concept": "clausius-clapeyron",
+    "type": "numeric",
+    "section_ref": "h03",
+    "difficulty": 3,
+    "tags": [
+      "rechnung",
+      "recherche"
+    ],
+    "prompt": "Schätze den Sublimationsdruck von Eis bei −20 °C mit Clausius-Clapeyron, ausgehend vom Tripelpunkt (273,16 K; 611,657 Pa). $\\Delta h_{sub} = 2{,}834\\ \\mathrm{MJ\\,kg^{-1}}$, $R_W = 461{,}5\\ \\mathrm{J\\,kg^{-1}\\,K^{-1}}$. Ergebnis in Pa.",
+    "answer": 103.5,
+    "tolerance_rel": 0.05,
+    "unit": "Pa",
+    "solution_steps": [
+      "$\\ln(p_2/p_1) = -(\\Delta h/R_W)(1/T_2 - 1/T_1)$",
+      "$= -6141 \\cdot (1/253{,}15 - 1/273{,}16) \\approx -1{,}777$",
+      "$p_2 = 611{,}657 \\cdot e^{-1{,}777} \\approx 103\\ \\mathrm{Pa}$"
+    ],
+    "explanation": "Rund 1 mbar: der Druckbereich, in dem Gefriertrocknung abläuft.",
+    "source": "Lernblatt H·03; Clapeyron-Gleichung, Stoffwerte Wasser",
+    "review": "draft"
+  },
+  {
+    "id": "H03-004",
+    "module": "H",
+    "concept": "phasendiagramm-wasser",
+    "type": "mc",
+    "section_ref": "h03",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Warum hat die Schmelzkurve von Wasser im p-T-Diagramm eine negative Steigung?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Eis hat ein größeres spezifisches Volumen als flüssiges Wasser; nach Clapeyron ist $dp/dT = \\Delta h/(T\\,\\Delta v)$ mit $\\Delta v < 0$ negativ.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Weil die Schmelzenthalpie von Wasser negativ ist",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Weil der Tripelpunkt unter 1 bar liegt",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Weil Wasser am kritischen Punkt nicht mehr schmilzt",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Druck senkt den Schmelzpunkt von Eis, eine Folge der Dichteanomalie.",
+    "source": "Lernblatt H·03",
+    "review": "draft"
+  },
+  {
+    "id": "H04-001",
+    "module": "H",
+    "concept": "gefriertrocknung",
+    "type": "order",
+    "section_ref": "h04",
+    "difficulty": 1,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Bringe die Schritte der Gefriertrocknung in die richtige Reihenfolge.",
+    "steps": [
+      "Einfrieren: Eiskristalle bestimmen die spätere Porenstruktur",
+      "Kammerdruck unter den Tripelpunktdruck absenken",
+      "Primärtrocknung: Sublimation des Eises unter der Kollapstemperatur",
+      "Sekundärtrocknung: Desorption des gebundenen Wassers bei erhöhter Temperatur"
+    ],
+    "explanation": "Erst die Sublimation des freien Eises, dann die Desorption des gebundenen Wassers.",
+    "source": "Lernblatt H·04; Tang und Pikal 2004",
+    "review": "draft"
+  },
+  {
+    "id": "H04-002",
+    "module": "H",
+    "concept": "gefriertrocknung",
+    "type": "mc",
+    "section_ref": "h04",
+    "difficulty": 2,
+    "tags": [
+      "recherche"
+    ],
+    "prompt": "Was passiert, wenn das Produkt während der Primärtrocknung die Kollapstemperatur überschreitet?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Die gefrierkonzentrierte amorphe Matrix erweicht und die poröse Struktur fällt zusammen",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Das Eis schmilzt sofort vollständig, weil der Druck über dem Tripelpunkt liegt",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Die Sekundärtrocknung beginnt automatisch",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Nichts, die Kollapstemperatur betrifft nur kristalline Produkte",
+        "correct": false
+      }
+    ],
+    "multi": false,
+    "explanation": "Kollaps verschlechtert Aussehen, Restfeuchte und Rekonstitution. $T_c$ liegt meist etwas über $T_g'$.",
+    "source": "Lernblatt H·04; Tang und Pikal 2004",
+    "review": "draft"
+  }
+]
