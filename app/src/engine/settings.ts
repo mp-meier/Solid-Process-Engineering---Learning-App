@@ -11,6 +11,8 @@ export interface Settings {
   tagFilter: string[];
   theme: 'auto' | 'light' | 'dark';
   fontSize: 'normal' | 'large';
+  /** Denkpause im Audio-Modus in Sekunden. */
+  audioPause: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -21,4 +23,5 @@ export const DEFAULT_SETTINGS: Settings = {
   tagFilter: [],
   theme: 'auto',
   fontSize: 'normal',
+  audioPause: 20,
 };

@@ -6,11 +6,23 @@
     "type": "cloze_formula",
     "section_ref": "a01",
     "difficulty": 1,
-    "tags": ["formel", "pruefungsrelevant"],
+    "tags": [
+      "formel",
+      "pruefungsrelevant"
+    ],
     "prompt": "Vervollständige den volumenbezogenen Kuchenwiderstand für kugelige Partikel.",
     "template": "r_c = {{1}} \\cdot \\frac{(1-\\varepsilon)^{ {{2}} }}{\\varepsilon^{ {{3}} } \\cdot d_{32}^{2}}",
-    "gaps": { "1": "180", "2": "2", "3": "3" },
-    "distractors": ["150", "36", "1", "4"],
+    "gaps": {
+      "1": "180",
+      "2": "2",
+      "3": "3"
+    },
+    "distractors": [
+      "150",
+      "36",
+      "1",
+      "4"
+    ],
     "explanation": "Merkanker „drei Poren oben, zwei Feststoffe unten“ gilt für die Permeabilität $k$. Beim Widerstand $r_c = 1/k$ kippt es um: $(1-\\varepsilon)^2$ in den Zähler, $\\varepsilon^3$ in den Nenner. Die 180 ist $K \\cdot 36$ mit $K \\approx 5$.",
     "source": "Lernblatt A·01",
     "review": "draft"
@@ -22,13 +34,32 @@
     "type": "mc",
     "section_ref": "a03",
     "difficulty": 2,
-    "tags": ["herleitung", "pruefungsrelevant"],
+    "tags": [
+      "herleitung",
+      "pruefungsrelevant"
+    ],
     "prompt": "Warum geht die Tortuosität $\\tau = L_{eff}/L$ quadratisch in die Kozeny-Konstante $K = k_0 \\tau^2$ ein?",
     "options": [
-      { "id": "a", "text": "Der gewundene Weg erhöht die Kanalgeschwindigkeit auf $v_{Kanal} = (v/\\varepsilon)\\cdot\\tau$, und zusätzlich wirkt der Druckgradient über die längere Strecke $L_{eff} = \\tau L$.", "correct": true },
-      { "id": "b", "text": "Weil der hydraulische Radius im Hagen-Poiseuille-Ansatz quadriert wird.", "correct": false },
-      { "id": "c", "text": "Weil Ergun den Exponenten empirisch an Festbettdaten angepasst hat.", "correct": false },
-      { "id": "d", "text": "Weil $\\tau$ einmal in die Porosität und einmal in die spezifische Oberfläche eingeht.", "correct": false }
+      {
+        "id": "a",
+        "text": "Der gewundene Weg erhöht die Kanalgeschwindigkeit auf $v_{Kanal} = (v/\\varepsilon)\\cdot\\tau$, und zusätzlich wirkt der Druckgradient über die längere Strecke $L_{eff} = \\tau L$.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Weil der hydraulische Radius im Hagen-Poiseuille-Ansatz quadriert wird.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Weil Ergun den Exponenten empirisch an Festbettdaten angepasst hat.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Weil $\\tau$ einmal in die Porosität und einmal in die spezifische Oberfläche eingeht.",
+        "correct": false
+      }
     ],
     "multi": false,
     "explanation": "Zwei unabhängige Korrekturen in Stufe 2 der Herleitungsleiter: (a) längere Weglänge bei gleicher Leerrohrgeschwindigkeit → höhere Kanalgeschwindigkeit, (b) der Druckabfall verteilt sich auf $\\tau L$. Die beiden $\\tau$ multiplizieren sich. Das Quadrieren von $r_h$ erzeugt dagegen $S_v^2$ und $\\varepsilon^2$.",
@@ -42,11 +73,22 @@
     "type": "cloze_formula",
     "section_ref": "a03",
     "difficulty": 2,
-    "tags": ["herleitung", "formel"],
+    "tags": [
+      "herleitung",
+      "formel"
+    ],
     "prompt": "Drücke den hydraulischen Radius über die Packungsgrößen aus (Stufe 3 der Herleitungsleiter).",
     "template": "r_h = \\frac{V_{Pore}}{A_{benetzt}} = \\frac{ {{1}} }{S_v \\cdot {{2}} }",
-    "gaps": { "1": "\\varepsilon", "2": "(1-\\varepsilon)" },
-    "distractors": ["\\varepsilon^3", "(1-\\varepsilon)^2", "d_{32}", "6"],
+    "gaps": {
+      "1": "\\varepsilon",
+      "2": "(1-\\varepsilon)"
+    },
+    "distractors": [
+      "\\varepsilon^3",
+      "(1-\\varepsilon)^2",
+      "d_{32}",
+      "6"
+    ],
     "explanation": "Je Volumen Filterkuchen: Porenvolumen $\\varepsilon$, Feststoffvolumen $(1-\\varepsilon)$, benetzte Oberfläche $S_v (1-\\varepsilon)$. Da $r_h$ im nächsten Schritt quadriert wird, erscheint $S_v$ am Ende als $S_v^2$.",
     "source": "Lernblatt A·03, Stufe 3",
     "review": "draft"
@@ -58,7 +100,10 @@
     "type": "oral",
     "section_ref": "a03",
     "difficulty": 3,
-    "tags": ["herleitung", "pruefungsrelevant"],
+    "tags": [
+      "herleitung",
+      "pruefungsrelevant"
+    ],
     "prompt": "Leiten Sie die Carman-Kozeny-Gleichung ausgehend von Hagen-Poiseuille her.",
     "key_points": [
       "Kapillarbündelmodell: Kuchen als Bündel gewundener Kapillaren",
@@ -84,13 +129,32 @@
     "type": "mc",
     "section_ref": "a04",
     "difficulty": 2,
-    "tags": ["definition", "pruefungsrelevant"],
+    "tags": [
+      "definition",
+      "pruefungsrelevant"
+    ],
     "prompt": "Warum ist $d_{32}$ und nicht der Median $d_{50,3}$ die richtige Kennzahl für die Filtrierbarkeit?",
     "options": [
-      { "id": "a", "text": "$d_{32}$ ist so definiert, dass $S_v = 6/d_{32}$ exakt gilt; als oberflächengewichteter Mittelwert wird er von der Feinfraktion dominiert, die den Widerstand bestimmt.", "correct": true },
-      { "id": "b", "text": "$d_{32}$ ist volumengewichtet und erfasst damit den Grobanteil, der die Porengröße festlegt.", "correct": false },
-      { "id": "c", "text": "$d_{32}$ ist stets größer als $d_{50,3}$ und liefert damit eine konservative Abschätzung.", "correct": false },
-      { "id": "d", "text": "$d_{50,3}$ ist nur für kugelige Partikel definiert.", "correct": false }
+      {
+        "id": "a",
+        "text": "$d_{32}$ ist so definiert, dass $S_v = 6/d_{32}$ exakt gilt; als oberflächengewichteter Mittelwert wird er von der Feinfraktion dominiert, die den Widerstand bestimmt.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "$d_{32}$ ist volumengewichtet und erfasst damit den Grobanteil, der die Porengröße festlegt.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "$d_{32}$ ist stets größer als $d_{50,3}$ und liefert damit eine konservative Abschätzung.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "$d_{50,3}$ ist nur für kugelige Partikel definiert.",
+        "correct": false
+      }
     ],
     "multi": false,
     "explanation": "$\\sum n_i \\pi d_i^2 / \\sum n_i (\\pi/6) d_i^3 = 6/d_{32}$ mit $d_{32} = \\sum n_i d_i^3 / \\sum n_i d_i^2$. Zwei Kollektive mit gleichem $d_{50,3}$ können sich im $d_{32}$ um Faktor 2 bis 3 unterscheiden.",
@@ -104,13 +168,31 @@
     "type": "mc",
     "section_ref": "a05",
     "difficulty": 1,
-    "tags": ["pruefungsrelevant"],
+    "tags": [
+      "pruefungsrelevant"
+    ],
     "prompt": "Woraus setzt sich der Vorfaktor 180 in $r_c = 180 \\cdot (1-\\varepsilon)^2 / (\\varepsilon^3 d_{32}^2)$ zusammen?",
     "options": [
-      { "id": "a", "text": "Aus $K = k_0 \\tau^2 \\approx 5$ mal $36 = (6/d_{32})^2 \\cdot d_{32}^2$ aus dem Kugelansatz.", "correct": true },
-      { "id": "b", "text": "Es ist eine aus den Navier-Stokes-Gleichungen exakt folgende Naturkonstante.", "correct": false },
-      { "id": "c", "text": "Aus dem laminaren Ergun-Vorfaktor 150 plus einer Wandkorrektur.", "correct": false },
-      { "id": "d", "text": "Aus $K \\approx 4{,}17$ mal $36$ aus dem Kugelansatz.", "correct": false }
+      {
+        "id": "a",
+        "text": "Aus $K = k_0 \\tau^2 \\approx 5$ mal $36 = (6/d_{32})^2 \\cdot d_{32}^2$ aus dem Kugelansatz.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Es ist eine aus den Navier-Stokes-Gleichungen exakt folgende Naturkonstante.",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "Aus dem laminaren Ergun-Vorfaktor 150 plus einer Wandkorrektur.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Aus $K \\approx 4{,}17$ mal $36$ aus dem Kugelansatz.",
+        "correct": false
+      }
     ],
     "multi": false,
     "explanation": "180 = 5 × 36: halbempirischer Strömungsfaktor mal Kugelgeometrie. Nur die 5 ist verhandelbar. $K \\approx 4{,}17$ ergäbe die 150 aus dem laminaren Ergun-Term.",
@@ -124,11 +206,22 @@
     "type": "cloze_formula",
     "section_ref": "a05",
     "difficulty": 1,
-    "tags": ["formel"],
+    "tags": [
+      "formel"
+    ],
     "prompt": "Vervollständige den Kugelansatz, aus dem die 180 herausfällt.",
     "template": "K \\cdot S_v^2 = {{1}} \\cdot \\left(\\frac{ {{2}} }{d_{32}}\\right)^2 = \\frac{ {{3}} }{d_{32}^2}",
-    "gaps": { "1": "5", "2": "6", "3": "180" },
-    "distractors": ["4{,}17", "36", "150", "2"],
+    "gaps": {
+      "1": "5",
+      "2": "6",
+      "3": "180"
+    },
+    "distractors": [
+      "4{,}17",
+      "36",
+      "150",
+      "2"
+    ],
     "explanation": "$K = k_0 \\tau^2 \\approx 2 \\cdot 2{,}5 = 5$ und $S_v = 6/d_{32}$, also $S_v^2 = 36/d_{32}^2$ und $K S_v^2 = 180/d_{32}^2$.",
     "source": "Lernblatt A·03, Stufe 5, und A·05",
     "review": "draft"
@@ -140,13 +233,31 @@
     "type": "mc",
     "section_ref": "a06",
     "difficulty": 2,
-    "tags": ["pruefungsrelevant"],
+    "tags": [
+      "pruefungsrelevant"
+    ],
     "prompt": "Welche Aussagen folgen direkt aus Carman-Kozeny bzw. ihren Zwischenstufen? (Mehrere richtig)",
     "options": [
-      { "id": "a", "text": "Halbe Partikelgröße bedeutet vierfachen Kuchenwiderstand.", "correct": true },
-      { "id": "b", "text": "Die Porengeschwindigkeit $v_i = v/\\varepsilon$ hängt nicht von der Partikelgröße ab.", "correct": true },
-      { "id": "c", "text": "Der kapillare Eintrittsdruck skaliert wie der Kuchenwiderstand mit $1/d_{32}^2$.", "correct": false },
-      { "id": "d", "text": "Kleinere Poren bedeuten eine höhere Porengeschwindigkeit.", "correct": false }
+      {
+        "id": "a",
+        "text": "Halbe Partikelgröße bedeutet vierfachen Kuchenwiderstand.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Die Porengeschwindigkeit $v_i = v/\\varepsilon$ hängt nicht von der Partikelgröße ab.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Der kapillare Eintrittsdruck skaliert wie der Kuchenwiderstand mit $1/d_{32}^2$.",
+        "correct": false
+      },
+      {
+        "id": "d",
+        "text": "Kleinere Poren bedeuten eine höhere Porengeschwindigkeit.",
+        "correct": false
+      }
     ],
     "multi": true,
     "explanation": "$r_c \\propto S_v^2 \\propto 1/d_{32}^2$. $v_i = v/\\varepsilon$ folgt aus Stufe 2a und enthält kein $d$. Der Eintrittsdruck skaliert über Young-Laplace mit $1/d_h \\propto 1/d_{32}$, also nur linear.",
@@ -160,7 +271,9 @@
     "type": "oral",
     "section_ref": "a06",
     "difficulty": 3,
-    "tags": ["pruefungsrelevant"],
+    "tags": [
+      "pruefungsrelevant"
+    ],
     "prompt": "Erklären Sie, warum der Kuchenwiderstand mit $1/d^2$ skaliert, der kapillare Eintrittsdruck aber nur mit $1/d$.",
     "key_points": [
       "Beide hängen am hydraulischen Porendurchmesser $d_h = (2/3)\\,[\\varepsilon/(1-\\varepsilon)]\\, d_{32}$",
@@ -185,7 +298,11 @@
     "type": "oral",
     "section_ref": "a02",
     "difficulty": 2,
-    "tags": ["eigene-arbeit", "rechnung", "pruefungsrelevant"],
+    "tags": [
+      "eigene-arbeit",
+      "rechnung",
+      "pruefungsrelevant"
+    ],
     "prompt": "Begründen Sie quantitativ, warum Darcy und Carman-Kozeny im CVSF angewendet werden dürfen.",
     "key_points": [
       "Kriterium ist die Partikel-Reynoldszahl $Re_p = \\rho v d_p / [\\eta (1-\\varepsilon)]$",
@@ -200,6 +317,118 @@
     ],
     "explanation": "Zuständigkeit über $Re_p$: unter etwa 1 Darcy + Carman-Kozeny, zwischen 1 und 1000 Übergangsbereich mit beiden Ergun-Termen, über 1000 nur noch der quadratische Term.",
     "source": "Lernblatt A·02",
+    "review": "draft"
+  },
+  {
+    "id": "A02-002",
+    "module": "A",
+    "concept": "gleichungen-zustaendigkeit",
+    "type": "match",
+    "section_ref": "a02",
+    "difficulty": 1,
+    "tags": [
+      "pruefungsrelevant"
+    ],
+    "prompt": "Ordne jeder Gleichung ihren Charakter zu.",
+    "pairs": [
+      {
+        "left": "Hagen-Poiseuille",
+        "right": "Analytisch exakt: Lösung der Navier-Stokes-Gleichungen für laminare Rohrströmung, kein angepasster Parameter"
+      },
+      {
+        "left": "Darcy",
+        "right": "Empirisch an Sandsäulen gefunden, später durch Volumenmittelung begründet; Permeabilität als Blackbox"
+      },
+      {
+        "left": "Carman-Kozeny",
+        "right": "Strukturmodell: Kapillarbündel, liefert die Permeabilität aus $\\varepsilon$ und $S_v$"
+      },
+      {
+        "left": "Ergun",
+        "right": "Empirische Erweiterung um einen Trägheitsterm für höhere Geschwindigkeiten"
+      }
+    ],
+    "explanation": "Hagen-Poiseuille beschreibt eine Pore exakt, Carman-Kozeny mittelt daraus ein Porensystem, Darcy beschreibt den Kuchen als Kontinuum und nimmt das Ergebnis als Permeabilität entgegen, Ergun erweitert auf höhere Geschwindigkeiten.",
+    "source": "Lernblatt A·02",
+    "review": "draft"
+  },
+  {
+    "id": "A03-004",
+    "module": "A",
+    "concept": "carman-kozeny-herleitung",
+    "type": "order",
+    "section_ref": "a03",
+    "difficulty": 2,
+    "tags": [
+      "herleitung",
+      "pruefungsrelevant"
+    ],
+    "prompt": "Bringe die Herleitung von Carman-Kozeny in die richtige Reihenfolge.",
+    "steps": [
+      "Hagen-Poiseuille mit hydraulischem Radius und Kanalformfaktor $k_0$",
+      "Kanal- zu Leerrohrgeschwindigkeit: $\\varepsilon$ und $\\tau^2$",
+      "$r_h$ über $\\varepsilon$ und $S_v$ ausdrücken",
+      "Zusammenfassen zu $K = k_0 \\tau^2$, Vergleich mit Darcy",
+      "Kugelansatz $S_v = 6/d_{32}$"
+    ],
+    "explanation": "Jede Stufe tauscht genau eine Größe aus. Am Ende fällt $K S_v^2 = 180/d_{32}^2$ heraus.",
+    "source": "Lernblatt A·03",
+    "review": "draft"
+  },
+  {
+    "id": "A07-001",
+    "module": "A",
+    "concept": "porositaetseffekt",
+    "type": "numeric",
+    "section_ref": "a07",
+    "difficulty": 2,
+    "tags": [
+      "rechnung",
+      "eigene-arbeit"
+    ],
+    "prompt": "Reiner Porositätseffekt auf den Kuchenwiderstand: SP-Fraktion $\\varepsilon = 0{,}425$, LP-Fraktion $\\varepsilon = 0{,}451$. Verhältnis $r_{c,SP}/r_{c,LP}$ bei gleicher Partikelgröße?",
+    "answer": 1.31,
+    "tolerance_rel": 0.03,
+    "unit": "–",
+    "solution_steps": [
+      "$r_c \\propto (1-\\varepsilon)^2/\\varepsilon^3$",
+      "$(0{,}575/0{,}549)^2 \\cdot (0{,}451/0{,}425)^3 = 1{,}10 \\cdot 1{,}20 \\approx 1{,}31$"
+    ],
+    "explanation": "Allein aus dem Porositätsunterschied resultieren rund 31 % höherer Kuchenwiderstand, ohne die Partikelgröße. Lokal um $\\varepsilon \\approx 0{,}45$ verhält sich $r_c$ wie $\\varepsilon^{-4{,}6}$.",
+    "source": "Lernblatt A·07",
+    "review": "draft"
+  },
+  {
+    "id": "A09-001",
+    "module": "A",
+    "concept": "gueltigkeit-carman-kozeny",
+    "type": "match",
+    "section_ref": "a09",
+    "difficulty": 2,
+    "tags": [
+      "pruefungsrelevant"
+    ],
+    "prompt": "Ordne jeder Voraussetzung von Carman-Kozeny zu, was bei ihrer Verletzung passiert.",
+    "pairs": [
+      {
+        "left": "Laminare Durchströmung, $Re_p \\lesssim 1 \\ldots 10$",
+        "right": "Trägheitsanteil fehlt; dafür gibt es den quadratischen Ergun-Term"
+      },
+      {
+        "left": "Inkompressibler Kuchen",
+        "right": "$\\varepsilon$ und $r_c$ werden ortsabhängig"
+      },
+      {
+        "left": "Enge Porengrößenverteilung",
+        "right": "Wenige Kanäle dominieren über $d_h^4$, die Mittelung über ein $d_h$ verliert ihre Berechtigung"
+      },
+      {
+        "left": "Kugelnahe Form",
+        "right": "$\\tau$ steigt mit Elongation; $K$ müsste formabhängig angepasst werden"
+      }
+    ],
+    "explanation": "Außerdem: Porosität etwa 0,3 bis 0,6, sonst ist $K$ nicht näherungsweise konstant. Tien und Ramarao (2013) sehen die Schätzung der Kuchenporosität aus Carman-Kozeny skeptisch; im Projekt dient die Formel qualitativ zur Erklärung von Trends.",
+    "source": "Lernblatt A·09",
     "review": "draft"
   }
 ]

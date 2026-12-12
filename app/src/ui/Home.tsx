@@ -1,7 +1,7 @@
 import { allTags, questions, topics } from '../content';
 import { daysUntil, parseDayKey } from '../engine/dates';
 import { isLeech, type CardState } from '../engine/scheduler';
-import { dueSummary, isNew } from '../engine/session';
+import { dueSummary, EXAM_MODE_DAYS, isNew } from '../engine/session';
 import type { Settings } from '../engine/settings';
 import { SUPPORTED_TYPES } from '../model';
 import { backupOverdue } from '../storage/backup';
@@ -11,6 +11,9 @@ interface Props {
   settings: Settings;
   lastBackupAt?: string;
   onStart: () => void;
+  onExam: () => void;
+  onAudio: () => void;
+  onWeakness: () => void;
   onSettings: () => void;
   onLernblatt: () => void;
   onBackupNow: () => void;
@@ -19,7 +22,7 @@ interface Props {
 
 const fmtDate = (key: string) => parseDayKey(key).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
-export function Home({ cards, settings, lastBackupAt, onStart, onSettings, onLernblatt, onBackupNow, onSettingsChange }: Props) {
+export function Home({ cards, settings, lastBackupAt, onStart, onExam, onAudio, onWeakness, onSettings, onLernblatt, onBackupNow, onSettingsChange }: Props) {
   const now = new Date();
   const days = daysUntil(settings.examDate, now);
   const due = dueSummary(questions, cards, settings, now);
@@ -62,6 +65,15 @@ export function Home({ cards, settings, lastBackupAt, onStart, onSettings, onLer
         </div>
       )}
 
+      {days >= 0 && days <= EXAM_MODE_DAYS && (
+        <div class="banner exam">
+          <span>Die letzten {EXAM_MODE_DAYS} Tage: Übe vor allem frei im Prüfungsmodus.</span>
+          <button type="button" class="btn small primary" onClick={onExam}>
+            Prüfungsmodus
+          </button>
+        </div>
+      )}
+
       <section class="due">
         <p class="due-title">Heute fällig</p>
         <p class="due-count">{total}</p>
@@ -71,6 +83,21 @@ export function Home({ cards, settings, lastBackupAt, onStart, onSettings, onLer
         </p>
         <button type="button" class="btn primary block xl" onClick={onStart} disabled={total === 0}>
           {total === 0 ? 'Für heute erledigt' : 'Lernen'}
+        </button>
+      </section>
+
+      <section class="modes">
+        <button type="button" class="mode-btn" onClick={onExam}>
+          <strong>🎓 Prüfungsmodus</strong>
+          <span>nur mündlich, zufällig, mit Nachfragen</span>
+        </button>
+        <button type="button" class="mode-btn" onClick={onWeakness}>
+          <strong>📉 Schwachstellen</strong>
+          <span>Konzepte nach Fehlerquote</span>
+        </button>
+        <button type="button" class="mode-btn" onClick={onAudio}>
+          <strong>🔊 Audio-Modus</strong>
+          <span>freihändig: Frage, Pause, Musterantwort</span>
         </button>
       </section>
 

@@ -1,14 +1,19 @@
 import { useMemo, useState } from 'preact/hooks';
 import { questions, questionsById } from '../content';
 import { formatInterval, GRADES, isLeech, previewIntervals, Rating, RATING_LABELS, review, type CardState, type Grade } from '../engine/scheduler';
-import { afterAnswer, buildQueue } from '../engine/session';
+import { afterAnswer, buildConceptQueue, buildExamQueue, buildQueue } from '../engine/session';
 import type { Settings } from '../engine/settings';
-import type { ClozeQuestion, McQuestion, OralQuestion, Question } from '../model';
+import { conceptLabel } from '../engine/stats';
+import type { ClozeQuestion, GraphQuestion, MatchQuestion, McQuestion, NumericQuestion, OralQuestion, OrderQuestion, Question } from '../model';
 import { saveBoosted, saveReview } from '../storage/db';
 import { ClozeView } from '../types/ClozeView';
 import type { AnswerResult } from '../types/common';
+import { GraphView } from '../types/GraphView';
+import { MatchView } from '../types/MatchView';
 import { McView } from '../types/McView';
+import { NumericView } from '../types/NumericView';
 import { OralView } from '../types/OralView';
+import { OrderView } from '../types/OrderView';
 import { FeedbackDialog } from './FeedbackDialog';
 import { Tex } from './tex';
 
@@ -22,7 +27,11 @@ const TYPE_LABELS: Record<Question['type'], string> = {
   graph: 'Grafik',
 };
 
+/** learn: fällige und neue Fragen; exam: Prüfungsmodus (nur mündlich, zufällig); concept: gezieltes Üben. */
+export type SessionMode = { kind: 'learn' } | { kind: 'exam' } | { kind: 'concept'; concept: string };
+
 interface Props {
+  mode: SessionMode;
   cards: Map<string, CardState>;
   boosted: string[];
   settings: Settings;
@@ -37,9 +46,17 @@ interface Stats {
   again: number;
 }
 
-export function Session({ cards, boosted, settings, onCardsChange, onOpenLernblatt, onFeedbackSaved, onExit }: Props) {
+function initialQueue(mode: SessionMode, cards: Map<string, CardState>, settings: Settings, boosted: string[]): string[] {
+  if (mode.kind === 'exam') return buildExamQueue(questions, settings.sessionSize);
+  if (mode.kind === 'concept') return buildConceptQueue(questions, mode.concept);
+  return buildQueue(questions, cards, settings, new Date(), boosted);
+}
+
+const MODE_TITLES = { learn: '', exam: 'Prüfungsmodus', concept: 'Gezielt üben' } as const;
+
+export function Session({ mode, cards, boosted, settings, onCardsChange, onOpenLernblatt, onFeedbackSaved, onExit }: Props) {
   // Warteschlange einmal beim Start bilden; danach steuert afterAnswer die Reihenfolge.
-  const [queue, setQueue] = useState<string[]>(() => buildQueue(questions, cards, settings, new Date(), boosted));
+  const [queue, setQueue] = useState<string[]>(() => initialQueue(mode, cards, settings, boosted));
   const [turn, setTurn] = useState(0);
   const [stats, setStats] = useState<Stats>({ answered: 0, again: 0 });
   const [busy, setBusy] = useState(false);
@@ -55,7 +72,7 @@ export function Session({ cards, boosted, settings, onCardsChange, onOpenLernbla
             {stats.answered} Antworten, davon {stats.answered - stats.again} ohne „Nochmal“.
           </p>
         ) : (
-          <p>Für die gewählten Filter ist gerade nichts fällig.</p>
+          <p>{mode.kind === 'learn' ? 'Für die gewählten Filter ist gerade nichts fällig.' : 'Keine passenden Fragen vorhanden.'}</p>
         )}
         <button type="button" class="btn primary block" onClick={onExit}>
           Zur Startseite
@@ -74,7 +91,8 @@ export function Session({ cards, boosted, settings, onCardsChange, onOpenLernbla
 
     const nextCards = new Map(cards);
     nextCards.set(q.id, next);
-    const out = afterAnswer(q, queue.slice(1), next, rating, now, questions, nextCards, settings);
+    // Wiedereinreihen und Konzept-Geschwister nur beim normalen Lernen; Übungsmodi laufen einmal durch.
+    const out = mode.kind === 'learn' ? afterAnswer(q, queue.slice(1), next, rating, now, questions, nextCards, settings) : { queue: queue.slice(1), siblingId: undefined };
 
     let nextBoosted = boosted.filter((id) => id !== q.id);
     if (out.siblingId && !nextBoosted.includes(out.siblingId)) nextBoosted = [...nextBoosted, out.siblingId];
@@ -94,6 +112,7 @@ export function Session({ cards, boosted, settings, onCardsChange, onOpenLernbla
           ✕ Beenden
         </button>
         <span class="progress-text">
+          {mode.kind !== 'learn' && <strong>{mode.kind === 'concept' ? conceptLabel(mode.concept) : MODE_TITLES[mode.kind]} · </strong>}
           {stats.answered} erledigt · {queue.length} offen
         </span>
       </header>
@@ -102,6 +121,7 @@ export function Session({ cards, boosted, settings, onCardsChange, onOpenLernbla
         q={current}
         card={cards.get(current.id)}
         settings={settings}
+        examMode={mode.kind === 'exam'}
         onRate={rate}
         onOpenLernblatt={onOpenLernblatt}
         onFeedbackSaved={onFeedbackSaved}
@@ -112,6 +132,7 @@ export function Session({ cards, boosted, settings, onCardsChange, onOpenLernbla
 
 interface CardProps {
   q: Question;
+  examMode: boolean;
   card: CardState | undefined;
   settings: Settings;
   onRate: (q: Question, rating: Grade, result: AnswerResult) => void;
@@ -119,7 +140,7 @@ interface CardProps {
   onFeedbackSaved: () => void;
 }
 
-function QuestionCard({ q, card, settings, onRate, onOpenLernblatt, onFeedbackSaved }: CardProps) {
+function QuestionCard({ q, card, settings, examMode, onRate, onOpenLernblatt, onFeedbackSaved }: CardProps) {
   const [result, setResult] = useState<AnswerResult | undefined>();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const leech = isLeech(card);
@@ -147,7 +168,7 @@ function QuestionCard({ q, card, settings, onRate, onOpenLernblatt, onFeedbackSa
         <Tex text={q.prompt} />
       </h2>
 
-      <TypeBody q={q} onResult={setResult} />
+      <TypeBody q={q} onResult={setResult} examMode={examMode} />
 
       {result && (
         <section class="after" aria-live="polite">
@@ -191,16 +212,22 @@ function QuestionCard({ q, card, settings, onRate, onOpenLernblatt, onFeedbackSa
   );
 }
 
-function TypeBody({ q, onResult }: { q: Question; onResult: (r: AnswerResult) => void }) {
+function TypeBody({ q, onResult, examMode }: { q: Question; onResult: (r: AnswerResult) => void; examMode: boolean }) {
   switch (q.type) {
     case 'mc':
       return <McView q={q as McQuestion} onResult={onResult} />;
     case 'cloze_formula':
       return <ClozeView q={q as ClozeQuestion} onResult={onResult} />;
     case 'oral':
-      return <OralView q={q as OralQuestion} onResult={onResult} />;
-    default:
-      return <p class="hint">Dieser Fragetyp kommt in Phase 2.</p>;
+      return <OralView q={q as OralQuestion} onResult={onResult} examMode={examMode} />;
+    case 'match':
+      return <MatchView q={q as MatchQuestion} onResult={onResult} />;
+    case 'order':
+      return <OrderView q={q as OrderQuestion} onResult={onResult} />;
+    case 'numeric':
+      return <NumericView q={q as NumericQuestion} onResult={onResult} />;
+    case 'graph':
+      return <GraphView q={q as GraphQuestion} onResult={onResult} />;
   }
 }
 

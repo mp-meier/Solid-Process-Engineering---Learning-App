@@ -157,3 +157,21 @@ export function afterAnswer(
 
   return { queue, siblingId };
 }
+
+/** Prüfungsmodus: nur mündliche Fragen, zufällige Reihenfolge über alle Module, unabhängig von Fälligkeit und Filtern. */
+export function buildExamQueue(questions: Question[], size: number, random: () => number = Math.random): string[] {
+  const oral = questions.filter((q) => q.type === 'oral').map((q) => q.id);
+  for (let i = oral.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [oral[i], oral[j]] = [oral[j], oral[i]];
+  }
+  return oral.slice(0, Math.max(1, size));
+}
+
+/** Gezieltes Üben eines Konzepts: alle Fragen dieses Konzepts, unabhängig von der Fälligkeit. */
+export function buildConceptQueue(questions: Question[], concept: string): string[] {
+  return questions.filter((q) => q.concept === concept && SUPPORTED_TYPES.has(q.type)).map((q) => q.id);
+}
+
+/** Letzte 10 Tage vor der Prüfung (AGENTS.md §6). */
+export const EXAM_MODE_DAYS = 10;

@@ -34,6 +34,7 @@ Sprache von UI und Inhalten: **Deutsch**. Fachbegriffe dürfen englisch in Klamm
 - Eigene neue Fragen sind erlaubt, wenn sie direkt aus dem Lernblatt abgeleitet sind. Sie bekommen `"review": "draft"` und einen `section_ref`.
 - **Niemals** Zahlen, Zitate oder Aussagen erfinden, die einem Paper, einem Autor oder dem Prüfer zugeschrieben werden.
 - Formeln nie „verbessern“, ohne das im Commit zu begründen. Bei Zweifeln: Issue anlegen statt ändern.
+- **Freigabe vom 12.12.2026 (Startversion):** Geforderte Inhalte, die das Lernblatt nicht abdeckt (Module E–M), darf der Coding-Agent selbstständig über den Perplexity-Connector recherchieren und ergänzen, als Lernblatt-Abschnitt und als Fragen. Recherchierte Fragen bekommen `"review": "draft"` und nennen in `source` die Literaturquelle. Marc prüft und verbessert sie während der Nutzung. Zitate oder Aussagen, die einem bestimmten Paper, Autor oder dem Prüfer zugeschrieben werden, nur mit belegter Quelle.
 
 ---
 

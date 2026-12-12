@@ -1,0 +1,343 @@
+[
+  {
+    "id": "C01-001",
+    "module": "C",
+    "concept": "eintrittsdruck-formel",
+    "type": "cloze_formula",
+    "section_ref": "c01",
+    "difficulty": 1,
+    "tags": ["formel", "pruefungsrelevant"],
+    "prompt": "Vervollständige den kapillaren Eintrittsdruck eines Filterkuchens nach Wakeman.",
+    "template": "p_{ce} = k \\cdot \\frac{ {{1}} }{ {{2}} } \\cdot \\frac{\\gamma \\cdot {{3}} }{d_{32}}",
+    "gaps": { "1": "1-\\varepsilon", "2": "\\varepsilon", "3": "\\cos\\theta" },
+    "distractors": ["\\varepsilon^3", "(1-\\varepsilon)^2", "\\sin\\theta", "\\eta"],
+    "explanation": "$k = 6$ aus der Theorie für Kugelpackungen, $k \\approx 4{,}6$ nach Wakemans Messung. Gegenüber dem Kuchenwiderstand fehlen die Quadrate: $p_{ce} \\propto S_v (1-\\varepsilon)/\\varepsilon$.",
+    "source": "Lernblatt C·01 (Wakeman 1976)",
+    "review": "draft"
+  },
+  {
+    "id": "C01-002",
+    "module": "C",
+    "concept": "randwinkel",
+    "type": "mc",
+    "section_ref": "c01",
+    "difficulty": 2,
+    "tags": ["pruefungsrelevant"],
+    "prompt": "Was gilt für eine Pore mit Randwinkel $\\theta > 90°$?",
+    "options": [
+      { "id": "a", "text": "$\\cos\\theta < 0$: Die Flüssigkeit braucht Druck, um einzudringen (LEP); Gas dringt ohne Schwelle ein.", "correct": true },
+      { "id": "b", "text": "Die Pore saugt die Flüssigkeit an; Gas braucht den Eintrittsdruck.", "correct": false },
+      { "id": "c", "text": "Es entsteht kein Kapillardruck, weil der Meniskus eben ist.", "correct": false },
+      { "id": "d", "text": "Der Eintrittsdruck ist maximal, der ungünstigste Fall für die Entfeuchtung.", "correct": false }
+    ],
+    "multi": false,
+    "explanation": "90° ist die Vorzeichengrenze (ebener Meniskus). Darunter braucht Gas Druck (Bubble Point, $p_{ce}$), darüber die Flüssigkeit (LEP). $\\theta = 0°$ ist der ungünstigste Fall für die Entfeuchtung.",
+    "source": "Lernblatt C·01",
+    "review": "draft"
+  },
+  {
+    "id": "C01-003",
+    "module": "C",
+    "concept": "randwinkel",
+    "type": "mc",
+    "section_ref": "c01",
+    "difficulty": 2,
+    "tags": [],
+    "prompt": "Welcher Randwinkel ist bei der Entfeuchtung (Gas verdrängt Flüssigkeit) maßgeblich?",
+    "options": [
+      { "id": "a", "text": "Der zurückweichende Randwinkel $\\theta_r$, weil der Meniskus zurückweicht.", "correct": true },
+      { "id": "b", "text": "Der vorrückende Randwinkel $\\theta_a$, weil das Gas vorrückt.", "correct": false },
+      { "id": "c", "text": "Der Mittelwert aus $\\theta_a$ und $\\theta_r$.", "correct": false },
+      { "id": "d", "text": "Immer $\\theta = 0°$, unabhängig vom System.", "correct": false }
+    ],
+    "multi": false,
+    "explanation": "Randwinkelhysterese: $\\theta_a > \\theta_r$. Beim Benetzen, bei der Imbibition und beim LEP rückt die Flüssigkeit vor, dann zählt $\\theta_a$.",
+    "source": "Lernblatt C·01",
+    "review": "draft"
+  },
+  {
+    "id": "C02-001",
+    "module": "C",
+    "concept": "eintrittsdruck-herleitung",
+    "type": "order",
+    "section_ref": "c02",
+    "difficulty": 2,
+    "tags": ["herleitung", "pruefungsrelevant"],
+    "prompt": "Bringe die Herleitung des kapillaren Eintrittsdrucks in die richtige Reihenfolge.",
+    "steps": [
+      "Kräftebilanz an einer Zylinderpore: $\\pi d \\gamma \\cos\\theta = \\Delta p \\cdot \\pi d^2/4$",
+      "Beliebiger Querschnitt: $\\Delta p_k = \\gamma \\cos\\theta / r_h$",
+      "Übertragung auf den Kuchen: $r_h = \\varepsilon / [S_v (1-\\varepsilon)]$",
+      "Kugelansatz $S_v = 6/d_{32}$ ergibt den Vorfaktor 6",
+      "Anpassung an Messungen: $k \\approx 4{,}6$ nach Wakeman"
+    ],
+    "explanation": "Analog zur Carman-Kozeny-Leiter; Stufe 3 benutzt exakt denselben hydraulischen Radius wie A·03. Die Gegenprobe mit Young-Laplace liefert ebenfalls $4\\gamma\\cos\\theta/d$.",
+    "source": "Lernblatt C·02",
+    "review": "draft"
+  },
+  {
+    "id": "C02-002",
+    "module": "C",
+    "concept": "laplace-druck",
+    "type": "numeric",
+    "section_ref": "c02",
+    "difficulty": 1,
+    "tags": ["rechnung"],
+    "prompt": "Laplace-Druck von Wasser ($\\gamma = 72$ mN/m, $\\theta = 0°$) in einer zylindrischen Pore mit $d = 1$ µm. $\\Delta p_k$ in bar?",
+    "answer": 2.88,
+    "tolerance_rel": 0.05,
+    "unit": "bar",
+    "solution_steps": [
+      "$\\Delta p_k = 4 \\gamma \\cos\\theta / d$",
+      "$= 4 \\cdot 0{,}072 / 10^{-6} = 2{,}88 \\cdot 10^5$ Pa $\\approx 2{,}9$ bar"
+    ],
+    "explanation": "Der Umfang wächst linear mit $d$, die Fläche quadratisch; deshalb bleibt ein $d$ im Nenner.",
+    "source": "Lernblatt C·02, Stufe 1",
+    "review": "draft"
+  },
+  {
+    "id": "C02-003",
+    "module": "C",
+    "concept": "eintrittsdruck-koeffizient",
+    "type": "match",
+    "section_ref": "c02",
+    "difficulty": 3,
+    "tags": [],
+    "prompt": "Ordne den Eintrittsdruckkoeffizienten $k$ dem System zu (Zusammenstellung Hoşten und Şan 2002).",
+    "pairs": [
+      { "left": "$k = 6$", "right": "Kugelpackung, Theorie" },
+      { "left": "$k = 4{,}6$", "right": "Sand und Glaskugeln, zufällig abgelagert (Wakeman 1976)" },
+      { "left": "$k = 3{,}9$", "right": "Hämatitkonzentrat" },
+      { "left": "$k = 0{,}83$", "right": "Kohle-Flotationskonzentrat" }
+    ],
+    "explanation": "$k$ ist keine Naturkonstante. Er fasst zusammen, wie stark eine reale Packung vom idealisierten Kapillarmodell abweicht: Porenhals gegenüber hydraulischem Radius, Packungsstruktur, Größenverteilung, Benetzung. Er spielt dieselbe Rolle wie $K = 5$ bei Carman-Kozeny.",
+    "source": "Lernblatt C·02 (Hoşten und Şan 2002)",
+    "review": "draft"
+  },
+  {
+    "id": "C02-004",
+    "module": "C",
+    "concept": "eintrittsdruck-herleitung",
+    "type": "oral",
+    "section_ref": "c02",
+    "difficulty": 3,
+    "tags": ["herleitung", "pruefungsrelevant"],
+    "prompt": "Leiten Sie den kapillaren Eintrittsdruck eines Filterkuchens her.",
+    "key_points": [
+      "Kräftebilanz am Meniskus: Benetzungskraft $\\pi d \\gamma \\cos\\theta$ gegen Druckkraft $\\Delta p \\pi d^2/4$ → $4\\gamma\\cos\\theta/d$",
+      "Gegenprobe Young-Laplace: $\\Delta p = 2\\gamma\\cos\\theta / r$",
+      "Beliebiger Querschnitt: $U \\gamma \\cos\\theta = \\Delta p A$ → $\\gamma\\cos\\theta/r_h$",
+      "Kuchen: $r_h = \\varepsilon/[S_v(1-\\varepsilon)]$ → $p_{ce} = \\gamma\\cos\\theta \\, S_v (1-\\varepsilon)/\\varepsilon$",
+      "Kugeln: $S_v = 6/d_{32}$ → Vorfaktor 6; Wakeman misst $k \\approx 4{,}6$"
+    ],
+    "model_answer": "An einer Zylinderpore zieht die Oberflächenspannung entlang der Kontaktlinie, axial wirkt $\\gamma\\cos\\theta$ über den Umfang $\\pi d$. Dem steht die Druckdifferenz auf der Querschnittsfläche $\\pi d^2/4$ gegenüber; daraus folgt $\\Delta p_k = 4\\gamma\\cos\\theta/d$, dasselbe liefert Young-Laplace mit $R_1 = R_2 = r/\\cos\\theta$. Für einen beliebigen Querschnitt steht statt $d/4$ der hydraulische Radius: $\\Delta p_k = \\gamma\\cos\\theta / r_h$. Im Kuchen ist $r_h = \\varepsilon/[S_v(1-\\varepsilon)]$, also $p_{ce} = \\gamma\\cos\\theta \\cdot S_v (1-\\varepsilon)/\\varepsilon$. Mit $S_v = 6/d_{32}$ ergibt sich der theoretische Vorfaktor 6; Wakeman hat für zufällig abgelagerte Kuchen $k \\approx 4{,}6$ gemessen.",
+    "followups": [
+      "Warum skaliert der Eintrittsdruck nur mit $1/d$, der Widerstand aber mit $1/d^2$?",
+      "Welcher Durchmesser bestimmt die Schwelle in einer realen Pore?"
+    ],
+    "explanation": "Die spezifische Oberfläche ist die Ursache für beides: Widerstand und Kapillardruck.",
+    "source": "Lernblatt C·02",
+    "review": "draft"
+  },
+  {
+    "id": "C03-001",
+    "module": "C",
+    "concept": "eintrittsdruck-einflussgroessen",
+    "type": "mc",
+    "section_ref": "c03",
+    "difficulty": 2,
+    "tags": ["pruefungsrelevant"],
+    "prompt": "Welche Größen gehen NICHT in den kapillaren Eintrittsdruck ein? (Mehrere richtig)",
+    "options": [
+      { "id": "a", "text": "Viskosität $\\eta$ der Flüssigkeit", "correct": true },
+      { "id": "b", "text": "Kuchenhöhe $h_c$", "correct": true },
+      { "id": "c", "text": "Oberflächenspannung $\\gamma$", "correct": false },
+      { "id": "d", "text": "Porosität $\\varepsilon$", "correct": false },
+      { "id": "e", "text": "Partikelform über $S_v$", "correct": false }
+    ],
+    "multi": true,
+    "explanation": "$p_{ce}$ ist eine statische Gleichgewichtsschwelle. $\\eta$, $h_c$ und $k$ bestimmen nur, wie schnell sich oberhalb der Schwelle die Gleichgewichtssättigung einstellt (Kinetik).",
+    "source": "Lernblatt C·03",
+    "review": "draft"
+  },
+  {
+    "id": "C03-002",
+    "module": "C",
+    "concept": "eintrittsdruck-einflussgroessen",
+    "type": "oral",
+    "section_ref": "c03",
+    "difficulty": 2,
+    "tags": ["pruefungsrelevant"],
+    "prompt": "Welche Rolle spielt das Lösemittel bei der mechanischen Entfeuchtung?",
+    "key_points": [
+      "$\\gamma$ (und $\\theta$) wirken auf die Schwelle $p_{ce}$",
+      "$\\eta$ wirkt auf die Geschwindigkeit (Kinetik), nicht auf die Schwelle",
+      "Dampfdruck wirkt auf die anschließende Trocknung",
+      "Ethanolwäsche senkt $p_{ce}$ über $\\gamma$ etwa um Faktor 3"
+    ],
+    "model_answer": "Man muss Schwelle, Kinetik und Trocknung trennen. Die Oberflächenspannung und der Randwinkel setzen die Schwelle: $p_{ce} \\propto \\gamma\\cos\\theta$. Wasser hat mit 72 mN/m etwa die dreifache Oberflächenspannung von Ethanol mit 22 mN/m, deshalb senkt eine Ethanolwäsche den Eintrittsdruck etwa um den Faktor 3. Die Viskosität geht nicht in die Schwelle ein, sondern bestimmt, wie schnell sich oberhalb der Schwelle die Gleichgewichtssättigung einstellt; grob skaliert die Entfeuchtungszeit mit $\\varepsilon \\eta h_c^2/(k \\Delta p)$. Der Dampfdruck schließlich gehört zur anschließenden thermischen Trocknung.",
+    "followups": ["Wie wird in Paper V die schwierigere Entfernung von Wasser gegenüber Ethanol begründet?"],
+    "explanation": "Wer auf die Frage nach $p_{ce}$ die Viskosität nennt, hat Schwelle und Kinetik verwechselt.",
+    "source": "Lernblatt C·03, C·04",
+    "review": "draft"
+  },
+  {
+    "id": "C04-001",
+    "module": "C",
+    "concept": "eintrittsdruck-rechnung",
+    "type": "numeric",
+    "section_ref": "c04",
+    "difficulty": 2,
+    "tags": ["rechnung", "eigene-arbeit"],
+    "prompt": "Eintrittsdruck der LP-Fraktion: $d_{32} = 450$ µm, $\\varepsilon = 0{,}451$, Wasser ($\\gamma = 72$ mN/m, $\\theta = 0°$), $k = 4{,}6$. $p_{ce}$ in mbar?",
+    "answer": 8.96,
+    "tolerance_rel": 0.1,
+    "unit": "mbar",
+    "solution_steps": [
+      "$p_{ce} = k \\cdot \\frac{1-\\varepsilon}{\\varepsilon} \\cdot \\frac{\\gamma\\cos\\theta}{d_{32}}$",
+      "$= 4{,}6 \\cdot \\frac{0{,}549}{0{,}451} \\cdot \\frac{0{,}072}{4{,}5 \\cdot 10^{-4}} \\approx 896$ Pa $\\approx 9$ mbar"
+    ],
+    "explanation": "Bei den Kristallen liegt $p_{ce}$ ein bis zwei Größenordnungen unter dem verfügbaren Vakuum von rund 800 mbar. Begrenzend sind die Kinetik und die remanente Sättigung, nicht die Schwelle.",
+    "source": "Lernblatt C·04",
+    "review": "draft"
+  },
+  {
+    "id": "C05-001",
+    "module": "C",
+    "concept": "kapillardruckkurve",
+    "type": "graph",
+    "section_ref": "c05",
+    "difficulty": 1,
+    "tags": [],
+    "prompt": "Tippe auf den Bereich der Kapillardruckkurve, der die remanente Sättigung $S_\\infty$ zeigt.",
+    "svg": "media/kapillardruckkurve.svg",
+    "hotspots": [
+      { "id": "gesaettigt", "label": "Senkrechter Ast bei $S = 1$", "correct": false },
+      { "id": "eintritt", "label": "Knick am Ende des senkrechten Asts", "correct": false },
+      { "id": "abfall", "label": "Abfallender Ast", "correct": false },
+      { "id": "remanent", "label": "Annäherung an die gestrichelte Asymptote bei hohem Druck", "correct": true }
+    ],
+    "explanation": "$S_\\infty$ ist Flüssigkeit in Zwickeln und Sackporen, die durch Gasdurchströmung nicht mehr entfernt werden kann, sondern nur thermisch. Die Kurve nähert sich ihr bei hohem Kapillardruck asymptotisch.",
+    "source": "Lernblatt C·05",
+    "review": "draft"
+  },
+  {
+    "id": "C05-002",
+    "module": "C",
+    "concept": "kapillardruckkurve",
+    "type": "graph",
+    "section_ref": "c05",
+    "difficulty": 1,
+    "tags": ["pruefungsrelevant"],
+    "prompt": "Tippe auf den Punkt, an dem der kapillare Eintrittsdruck $p_{ce}$ erreicht wird.",
+    "svg": "media/kapillardruckkurve.svg",
+    "hotspots": [
+      { "id": "gesaettigt", "label": "Senkrechter Ast bei $S = 1$", "correct": false },
+      { "id": "eintritt", "label": "Knick am Ende des senkrechten Asts", "correct": true },
+      { "id": "abfall", "label": "Abfallender Ast", "correct": false },
+      { "id": "remanent", "label": "Annäherung an die gestrichelte Asymptote", "correct": false }
+    ],
+    "explanation": "Bis $p_{ce}$ bleibt $S = 1$: Unterhalb des Eintrittsdrucks findet keine Entfeuchtung statt, nicht nur eine langsame. Erst danach fällt die Sättigung ab.",
+    "source": "Lernblatt C·05",
+    "review": "draft"
+  },
+  {
+    "id": "C05-003",
+    "module": "C",
+    "concept": "kapillardruckkurve",
+    "type": "cloze_formula",
+    "section_ref": "c05",
+    "difficulty": 2,
+    "tags": ["formel"],
+    "prompt": "Vervollständige den Ansatz nach Brooks und Corey für den abfallenden Ast.",
+    "template": "S_R = \\frac{S - {{1}} }{1 - S_\\infty} = \\left(\\frac{ {{2}} }{ {{3}} }\\right)^{\\lambda}",
+    "gaps": { "1": "S_\\infty", "2": "p_{ce}", "3": "p_k" },
+    "distractors": ["S_R", "\\Delta p", "\\gamma", "1"],
+    "explanation": "Gilt für $p_k \\geq p_{ce}$. Der Porengrößenverteilungsindex $\\lambda$ beschreibt die Steilheit: enge Verteilung → großes $\\lambda$, scharfer Knick.",
+    "source": "Lernblatt C·05 (Brooks und Corey 1964)",
+    "review": "draft"
+  },
+  {
+    "id": "C06-001",
+    "module": "C",
+    "concept": "hysterese-kapillardruck",
+    "type": "mc",
+    "section_ref": "c06",
+    "difficulty": 2,
+    "tags": ["pruefungsrelevant"],
+    "prompt": "Warum liegt die Befeuchtungsschwelle $p_{ci}$ immer unter dem Eintrittsdruck $p_{ce}$?",
+    "options": [
+      { "id": "a", "text": "Befeuchten wird von der weiteren Porentaille bestimmt, Entfeuchten vom engen Porenhals, und $\\theta_a > \\theta_r$.", "correct": true },
+      { "id": "b", "text": "Beim Befeuchten ist die Viskosität kleiner.", "correct": false },
+      { "id": "c", "text": "Weil beim Befeuchten der zurückweichende Randwinkel gilt.", "correct": false },
+      { "id": "d", "text": "Weil die remanente Sättigung beim Befeuchten verdampft.", "correct": false }
+    ],
+    "multi": false,
+    "explanation": "$p_{ci}/p_{ce} = (d_{Hals}/d_{Taille}) \\cdot (\\cos\\theta_a/\\cos\\theta_r) < 1$. Beide Faktoren sind kleiner als eins.",
+    "source": "Lernblatt C·06",
+    "review": "draft"
+  },
+  {
+    "id": "C06-002",
+    "module": "C",
+    "concept": "hysterese-kapillardruck",
+    "type": "oral",
+    "section_ref": "c06",
+    "difficulty": 3,
+    "tags": ["pruefungsrelevant", "eigene-arbeit"],
+    "prompt": "Erklären Sie die Hysterese der Kapillardruckkurve und ihre Bedeutung für das Waschen im CVSF.",
+    "key_points": [
+      "Tintenfass-Pore: Entfeuchten über den Porenhals, Befeuchten über die Porentaille",
+      "Randwinkelhysterese $\\theta_a > \\theta_r$",
+      "Eingeschlossenes Gas verhindert vollständige Wiederbefeuchtung",
+      "Haines-Sprünge: schlagartiges Entleeren/Füllen, irreversibel",
+      "Teilentfeuchteter Kuchen (Steenweg et al. 2021: 37–58 % Sättigung) wird beim Waschen auf dem Befeuchtungsast nicht wieder voll gesättigt"
+    ],
+    "model_answer": "Reale Poren haben enge Hälse und weite Bäuche. Beim Entfeuchten muss Gas durch den Porenhals, die Schwelle ist $p_{ce} = 4\\gamma\\cos\\theta_r/d_{Hals}$; danach entleert sich der Bauch schlagartig, ein Haines-Sprung. Beim Befeuchten bleibt der Meniskus am Übergang zum weiten Bauch hängen, die Schwelle ist $p_{ci} = 4\\gamma\\cos\\theta_a/d_{Taille}$, also kleiner. Dazu kommen die Randwinkelhysterese und eingeschlossenes Gas, sodass die Sättigung bei $p_k = 0$ nicht wieder 1 erreicht. Für den CVSF heißt das: Liegt das Vakuum über $p_{ce}$, ist der Kuchen beim Waschen bereits teilentfeuchtet, Steenweg et al. berichten 37–58 % Sättigung für L-Alanin. Die Waschflüssigkeit trifft auf einen Kuchen auf dem Befeuchtungsast, eingeschlossenes Gas blockiert Porenraum, und die Wäsche kann ungleichmäßiger verlaufen.",
+    "followups": ["Was unterscheidet Eintrittsdruck und Durchbruchsdruck?"],
+    "explanation": "Zum selben Kapillardruck gehören zwei Sättigungen; der Zustand hängt von der Vorgeschichte ab.",
+    "source": "Lernblatt C·06",
+    "review": "draft"
+  },
+  {
+    "id": "C07-001",
+    "module": "C",
+    "concept": "lep-bubble-point",
+    "type": "numeric",
+    "section_ref": "c07",
+    "difficulty": 2,
+    "tags": ["rechnung"],
+    "prompt": "Flüssigkeitseintrittsdruck von Wasser ($\\gamma = 72$ mN/m) in eine PTFE-Membran mit $\\theta = 115°$ und $d_{Pore} = 0{,}2$ µm. LEP in bar?",
+    "answer": 6.09,
+    "tolerance_rel": 0.1,
+    "unit": "bar",
+    "solution_steps": [
+      "$\\mathrm{LEP} = -4\\gamma\\cos\\theta / d_{Pore}$",
+      "$\\cos 115° = -0{,}423$",
+      "$\\mathrm{LEP} = 4 \\cdot 0{,}072 \\cdot 0{,}423 / (2 \\cdot 10^{-7}) \\approx 6{,}1 \\cdot 10^5$ Pa $\\approx 6$ bar"
+    ],
+    "explanation": "Deshalb lässt sich Wasser durch hydrophobes PTFE mit Vakuum nicht filtrieren. Abhilfe: Vorbenetzen mit Ethanol oder Isopropanol oder hydrophilisiertes PTFE.",
+    "source": "Lernblatt C·07",
+    "review": "draft"
+  },
+  {
+    "id": "C07-002",
+    "module": "C",
+    "concept": "lep-bubble-point",
+    "type": "mc",
+    "section_ref": "c07",
+    "difficulty": 2,
+    "tags": [],
+    "prompt": "Warum liegen gemessene Bubble Points von 0,2-µm-Membranen bei einigen bar statt bei den rechnerischen rund 14 bar?",
+    "options": [
+      { "id": "a", "text": "Unregelmäßige Porengeometrie und die Nennweite ist eine Rückhaltebewertung, kein Porendurchmesser; der Bubble Point gehört zur größten Pore.", "correct": true },
+      { "id": "b", "text": "Weil beim Bubble-Point-Test der vorrückende Randwinkel gilt.", "correct": false },
+      { "id": "c", "text": "Weil die Viskosität des Gases den Druck senkt.", "correct": false },
+      { "id": "d", "text": "Weil Wasser die Membran nicht benetzt.", "correct": false }
+    ],
+    "multi": false,
+    "explanation": "Der kapillare Eintrittsdruck eines Kuchens ist genau dieser Bubble Point, nur dass die Poren von den Partikeln gebildet werden.",
+    "source": "Lernblatt C·07",
+    "review": "draft"
+  }
+]

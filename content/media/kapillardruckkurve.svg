@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>Kapillardruckkurve (Entfeuchtungsast, Schema)</title>
+  <line x1="50" y1="260" x2="385" y2="260" stroke="#16232B" stroke-width="1.5"/>
+  <line x1="50" y1="260" x2="50" y2="12" stroke="#16232B" stroke-width="1.5"/>
+  <polygon points="385,260 377,256 377,264" fill="#16232B"/>
+  <polygon points="50,12 46,20 54,20" fill="#16232B"/>
+  <text x="378" y="282" text-anchor="end">Sättigung S</text>
+  <text x="46" y="276" text-anchor="middle">0</text>
+  <text x="370" y="276" text-anchor="middle">1</text>
+  <line x1="370" y1="260" x2="370" y2="265" stroke="#16232B"/>
+  <text x="58" y="20">Kapillardruck p<tspan baseline-shift="sub" font-size="10">k</tspan></text>
+  <line x1="98.0" y1="255" x2="98.0" y2="14" stroke="#4C6070" stroke-dasharray="4 4"/>
+  <line x1="50" y1="200.0" x2="370" y2="200.0" stroke="#C3CDD3" stroke-dasharray="3 4"/>
+  <path d="M370.0,260.0 L370.0,200.0 L344.7,197.0 L322.8,194.0 L303.7,191.0 L286.9,188.0 L272.1,185.0 L258.9,182.0 L247.2,179.0 L236.8,176.0 L227.4,173.0 L218.9,170.0 L211.2,167.0 L204.2,164.0 L197.9,161.0 L192.1,158.0 L186.8,155.0 L182.0,152.0 L177.5,149.0 L173.3,146.0 L169.5,143.0 L166.0,140.0 L162.7,137.0 L159.7,134.0 L156.8,131.0 L154.2,128.0 L151.7,125.0 L149.4,122.0 L147.3,119.0 L145.2,116.0 L143.3,113.0 L141.5,110.0 L139.8,107.0 L138.2,104.0 L136.7,101.0 L135.3,98.0 L134.0,95.0 L132.7,92.0 L131.5,89.0 L130.3,86.0 L129.3,83.0 L128.2,80.0 L127.2,77.0 L126.3,74.0 L125.4,71.0 L124.6,68.0 L123.8,65.0 L123.0,62.0 L122.2,59.0 L121.5,56.0 L120.9,53.0 L120.2,50.0 L119.6,47.0 L119.0,44.0 L118.4,41.0 L117.9,38.0 L117.3,35.0 L116.8,32.0 L116.4,29.0 L115.9,26.0 L115.4,23.0 L115.0,20.0" fill="none" stroke="#B8323F" stroke-width="3" stroke-linejoin="round"/>
+  <rect data-hotspot="gesaettigt" x="352" y="208" width="36" height="50" rx="8"/>
+  <circle data-hotspot="eintritt" cx="370" cy="200.0" r="15"/>
+  <ellipse data-hotspot="abfall" cx="215" cy="168" rx="52" ry="24"/>
+  <rect data-hotspot="remanent" x="88" y="14" width="44" height="80" rx="8"/>
+</svg>

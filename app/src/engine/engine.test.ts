@@ -3,7 +3,8 @@ import type { Question } from '../model';
 import { addDays, daysUntil, dayKey } from './dates';
 import { suggestObjective, suggestOral } from './rating';
 import { applyExamCap, capDays, isLeech, Rating, review, State, type CardState } from './scheduler';
-import { afterAnswer, buildQueue, dueSummary, pickSibling } from './session';
+import { afterAnswer, buildConceptQueue, buildExamQueue, buildQueue, dueSummary, pickSibling } from './session';
+import { conceptStats } from './stats';
 import { DEFAULT_SETTINGS, type Settings } from './settings';
 import { createEmptyCard } from 'ts-fsrs';
 
@@ -113,15 +114,14 @@ describe('Bewertungsvorschlag', () => {
 
 describe('Sitzung', () => {
   const now = new Date(2026, 11, 12, 9);
-  const qs = [q('A01-001', 'c1'), q('A01-002', 'c1', 'oral'), q('A02-001', 'c2'), q('A02-002', 'c2', 'cloze_formula'), q('A03-001', 'c3', 'numeric')];
+  const qs = [q('A01-001', 'c1'), q('A01-002', 'c1', 'oral'), q('A02-001', 'c2'), q('A02-002', 'c2', 'cloze_formula'), q('A03-001', 'c3', 'numeric', { answer: 1, tolerance_rel: 0.1, unit: '', solution_steps: ['x'] } as Partial<Question>)];
 
-  it('fällige Wiederholungen vor neuen, Tageslimit, nicht unterstützte Typen raus', () => {
+  it('fällige Wiederholungen vor neuen, Tageslimit', () => {
     const due: CardState = { ...review('A02-001', undefined, Rating.Good, addDays(now, -5), EXAM).next, due: addDays(now, -1).toISOString(), state: State.Review, introducedOn: '2026-12-07' };
     const cards = new Map([[due.questionId, due]]);
     const queue = buildQueue(qs, cards, { ...settings, newPerDay: 2 }, now);
     expect(queue).toEqual(['A02-001', 'A01-001', 'A01-002']);
-    expect(queue).not.toContain('A03-001');
-    expect(dueSummary(qs, cards, { ...settings, newPerDay: 2 }, now)).toEqual({ reviews: 1, newAvailable: 3, newToday: 2 });
+    expect(dueSummary(qs, cards, { ...settings, newPerDay: 2 }, now)).toEqual({ reviews: 1, newAvailable: 4, newToday: 2 });
   });
 
   it('rechnet heute eingeführte Fragen auf das Tageslimit an', () => {
@@ -157,5 +157,29 @@ describe('Sitzung', () => {
     const next = { ...review('A01-001', undefined, Rating.Easy, now, EXAM).next };
     const out = afterAnswer(qs[0], ['A02-001'], next, Rating.Easy, now, qs, new Map(), settings);
     expect(out.queue).toEqual(['A02-001']);
+  });
+});
+
+describe('Übungsmodi und Statistik', () => {
+  const now = new Date(2026, 11, 12, 9);
+  const qs = [q('A01-001', 'c1'), q('A01-002', 'c1', 'oral'), q('B01-001', 'c2', 'oral'), q('B01-002', 'c2')];
+
+  it('Prüfungsmodus: nur mündliche Fragen über alle Module', () => {
+    const queue = buildExamQueue(qs, 10, () => 0.5);
+    expect(queue.sort()).toEqual(['A01-002', 'B01-001']);
+    expect(buildExamQueue(qs, 1)).toHaveLength(1);
+  });
+
+  it('Konzept-Übung: alle Fragen des Konzepts', () => {
+    expect(buildConceptQueue(qs, 'c2')).toEqual(['B01-001', 'B01-002']);
+  });
+
+  it('Schwachstellen nach Fehlerquote sortiert', () => {
+    const bad = review('A01-001', undefined, Rating.Again, now, EXAM).next;
+    const good = review('B01-001', undefined, Rating.Good, now, EXAM).next;
+    const stats = conceptStats(qs, new Map([[bad.questionId, bad], [good.questionId, good]]));
+    expect(stats.map((s) => s.concept)).toEqual(['c1', 'c2']);
+    expect(stats[0].errorRate).toBe(1);
+    expect(stats[1].errorRate).toBe(0);
   });
 });

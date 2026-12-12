@@ -42,16 +42,36 @@ export interface OralQuestion extends QuestionBase {
   followups?: string[];
 }
 
-/** Typen, die in späteren Phasen eine eigene Komponente bekommen. */
-export interface OtherQuestion extends QuestionBase {
-  type: 'match' | 'order' | 'numeric' | 'graph';
-  [key: string]: unknown;
+export interface MatchQuestion extends QuestionBase {
+  type: 'match';
+  pairs: { left: string; right: string }[];
 }
 
-export type Question = McQuestion | ClozeQuestion | OralQuestion | OtherQuestion;
+export interface OrderQuestion extends QuestionBase {
+  type: 'order';
+  /** Schritte in der richtigen Reihenfolge; die App mischt sie. */
+  steps: string[];
+}
 
-/** In Phase 1 von der App darstellbare Typen. */
-export const SUPPORTED_TYPES: ReadonlySet<QuestionType> = new Set(['mc', 'cloze_formula', 'oral']);
+export interface NumericQuestion extends QuestionBase {
+  type: 'numeric';
+  answer: number;
+  tolerance_rel: number;
+  unit: string;
+  solution_steps: string[];
+}
+
+export interface GraphQuestion extends QuestionBase {
+  type: 'graph';
+  /** Pfad relativ zu content/, z. B. media/waschkurve.svg. */
+  svg: string;
+  hotspots: { id: string; label: string; correct: boolean }[];
+}
+
+export type Question = McQuestion | ClozeQuestion | OralQuestion | MatchQuestion | OrderQuestion | NumericQuestion | GraphQuestion;
+
+/** Von der App darstellbare Typen. */
+export const SUPPORTED_TYPES: ReadonlySet<QuestionType> = new Set(['mc', 'cloze_formula', 'oral', 'match', 'order', 'numeric', 'graph']);
 
 export interface Topic {
   id: string;

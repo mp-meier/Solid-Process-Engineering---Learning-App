@@ -8,8 +8,10 @@ import type { TypeProps } from './common';
  * Mündliche Karte: Frage → laut oder im Kopf erklären → Aufdecken → Kernpunkte abhaken.
  * Die abgehakten Kernpunkte schlagen eine Bewertung vor; Nachfragen simulieren den Prüfer.
  */
-export function OralView({ q, onResult }: TypeProps<OralQuestion>) {
+export function OralView({ q, onResult, examMode = false }: TypeProps<OralQuestion> & { examMode?: boolean }) {
   const [revealed, setRevealed] = useState(false);
+  const [asked, setAsked] = useState(0);
+  const followups = q.followups ?? [];
   const [hit, setHit] = useState<Set<number>>(new Set());
   const [showModel, setShowModel] = useState(false);
 
@@ -32,6 +34,23 @@ export function OralView({ q, onResult }: TypeProps<OralQuestion>) {
     return (
       <div class="oral">
         <p class="hint">Erkläre die Antwort laut oder im Kopf, so wie in der Prüfung. Dann aufdecken.</p>
+        {examMode && asked > 0 && (
+          <div class="followups">
+            <p class="label">Nachfragen des Prüfers</p>
+            <ol>
+              {followups.slice(0, asked).map((f, i) => (
+                <li key={i}>
+                  <Tex text={f} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        {examMode && asked < followups.length && (
+          <button type="button" class="btn block" onClick={() => setAsked((n) => n + 1)}>
+            {asked === 0 ? 'Fertig erklärt: Nachfrage stellen' : 'Nächste Nachfrage'}
+          </button>
+        )}
         <button type="button" class="btn primary block" onClick={reveal}>
           Aufdecken
         </button>
@@ -64,11 +83,11 @@ export function OralView({ q, onResult }: TypeProps<OralQuestion>) {
         </div>
       )}
 
-      {q.followups && q.followups.length > 0 && (
+      {followups.length > 0 && (
         <div class="followups">
           <p class="label">Nachfragen des Prüfers</p>
           <ul>
-            {q.followups.map((f, i) => (
+            {followups.map((f, i) => (
               <li key={i}>
                 <Tex text={f} />
               </li>
