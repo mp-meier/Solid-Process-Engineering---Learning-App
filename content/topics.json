@@ -1,0 +1,17 @@
+[
+  { "id": "A", "title": "Durchströmung poröser Systeme", "status": "available" },
+  { "id": "B", "title": "Filtration und Membranverfahren", "status": "available" },
+  { "id": "C", "title": "Kapillarität und Entfeuchtung", "status": "available" },
+  { "id": "D", "title": "Fallstudie Nanopartikel im CVSF", "status": "available" },
+  { "id": "E", "title": "Filtergleichung", "status": "planned" },
+  { "id": "F", "title": "Kinetik der mechanischen Entfeuchtung", "status": "planned" },
+  { "id": "G", "title": "Waschtheorie", "status": "planned" },
+  { "id": "H", "title": "Trocknung", "status": "planned" },
+  { "id": "I", "title": "Statistik", "status": "planned" },
+  { "id": "J", "title": "Partikelcharakterisierung", "status": "planned" },
+  { "id": "K", "title": "Wärme und Energiebilanz", "status": "planned" },
+  { "id": "L", "title": "Stofftransport", "status": "planned" },
+  { "id": "M", "title": "Verweilzeitverteilung", "status": "planned" },
+  { "id": "N", "title": "Eigene Arbeit", "status": "planned" },
+  { "id": "O", "title": "Prüferbezug", "status": "planned" }
+]
