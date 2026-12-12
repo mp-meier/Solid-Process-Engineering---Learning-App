@@ -1,6 +1,7 @@
 import { useRef, useState } from 'preact/hooks';
 import type { Settings } from '../engine/settings';
 import { exportBackup, parseBackup, restoreBackup } from '../storage/backup';
+import { appIssueUrl, REPO_URL } from '../feedback/issue';
 
 interface Props {
   settings: Settings;
@@ -18,6 +19,7 @@ const fmt = (iso?: string) => (iso ? new Date(iso).toLocaleString('de-DE', { dat
 export function SettingsView({ settings, lastBackupAt, feedbackCount, reviewCount, onChange, onBackupDone, onImported, onBack }: Props) {
   const fileInput = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | undefined>();
+  const [appFb, setAppFb] = useState('');
 
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) => onChange({ ...settings, [key]: value });
   const clampInt = (v: string, min: number, max: number, fallback: number) => {
@@ -94,6 +96,26 @@ export function SettingsView({ settings, lastBackupAt, feedbackCount, reviewCoun
           }}
         />
         {msg && <p class={`msg ${msg.kind}`}>{msg.text}</p>}
+      </section>
+
+      <section class="group">
+        <h2>Feedback zur App</h2>
+        <p class="hint">Änderungswunsch oder Fehler, der keine einzelne Frage betrifft. Öffnet ein vorausgefülltes GitHub-Issue.</p>
+        <textarea rows={3} placeholder="Was soll sich ändern?" value={appFb} onInput={(e) => setAppFb((e.target as HTMLTextAreaElement).value)} />
+        <button
+          type="button"
+          class="btn primary block"
+          disabled={!appFb.trim()}
+          onClick={() => {
+            window.open(appIssueUrl(appFb.trim(), __APP_VERSION__), '_blank', 'noopener');
+            setAppFb('');
+          }}
+        >
+          An GitHub senden
+        </button>
+        <a class="btn block" href={`${REPO_URL}/issues?q=is%3Aissue+label%3Afeedback`} target="_blank" rel="noopener">
+          Offene Meldungen ansehen
+        </a>
       </section>
 
       <section class="group">
