@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solid Process Engineering — Lernblatt</title>
+<style>
+  :root{
+    --paper:#EDF0F2;
+    --panel:#FFFFFF;
+    --ink:#16232B;
+    --ink-soft:#4C6070;
+    --rule:#C3CDD3;
+    --prussian:#1F4E6B;
+    --oxblood:#A4303F;
+    --wash:#E2E9ED;
+  }
+
+  *{box-sizing:border-box}
+
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .sheet{max-width:820px;margin:0 auto;padding:0 24px 96px}
+
+  /* ---------- masthead ---------- */
+  .masthead{padding:56px 0 28px;border-bottom:2px solid var(--ink)}
+  .eyebrow{
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--prussian);font-weight:700;margin:0 0 14px
+  }
+  .masthead h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;font-size:clamp(34px,7vw,56px);line-height:1.02;
+    margin:0 0 12px;letter-spacing:-.015em
+  }
+  .masthead p{margin:0;max-width:52ch;color:var(--ink-soft);font-size:15px}
+
+  /* ---------- sections ---------- */
+  section{padding:44px 0 0}
+  .shead{display:flex;align-items:baseline;gap:14px;margin:0 0 22px}
+  .snum{
+    font-family:Georgia,serif;font-size:13px;color:var(--oxblood);
+    font-weight:700;letter-spacing:.06em;flex:none;padding-top:2px
+  }
+  .shead h2{
+    font-family:Georgia,"Times New Roman",serif;font-weight:400;
+    font-size:24px;margin:0;letter-spacing:-.01em
+  }
+  p{margin:0 0 14px;max-width:64ch}
+  .lede{color:var(--ink-soft)}
+
+  /* ---------- math primitives ---------- */
+  .m{
+    font-family:Georgia,"Times New Roman",serif;
+    font-style:italic;white-space:nowrap
+  }
+  .m .op,.m .num,.m sub,.m sup{font-style:normal}
+  .m sub,.m sup{font-size:.66em}
+  .m .up{font-style:normal}
+
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .28em}
+  .fr .n{padding:0 .4em .1em;border-bottom:1.4px solid currentColor}
+  .fr .d{padding:.1em .4em 0}
+
+  .eq{
+    background:var(--panel);
+    border-left:3px solid var(--prussian);
+    padding:20px 22px;margin:0 0 18px;
+    font-size:clamp(17px,3.4vw,21px);
+    overflow-x:auto;
+  }
+  .eq.center{text-align:center}
+  .eq .tag{
+    display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);margin:0 0 12px;font-weight:700
+  }
+  .hot{color:var(--oxblood)}
+
+  /* ---------- the ladder (signature) ---------- */
+  .ladder{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+  .rung{
+    display:grid;grid-template-columns:56px 1fr;gap:0 20px;
+    border-bottom:1px solid var(--rule);padding:26px 0
+  }
+  .rung .step{
+    font-family:Georgia,serif;font-size:30px;line-height:1;
+    color:var(--rule);font-weight:400
+  }
+  .rung h3{
+    font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    margin:0 0 10px;color:var(--prussian);font-weight:700
+  }
+  .rung .body p{font-size:15px;margin:0 0 12px}
+  .rung .body p:last-child{margin-bottom:0}
+  .rung .eq{margin-bottom:12px}
+  .swap{
+    display:inline-block;background:var(--wash);color:var(--prussian);
+    font-size:12px;letter-spacing:.04em;padding:4px 9px;margin:0 0 12px;
+    font-weight:700
+  }
+
+  /* ---------- equation landscape ---------- */
+  .stack{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+  .item{border-bottom:1px solid var(--rule);padding:28px 0}
+  .item .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin:0 0 16px}
+  .item .year{
+    font-family:Georgia,serif;font-size:14px;color:var(--oxblood);
+    font-weight:700;letter-spacing:.04em
+  }
+  .item .head h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:21px;margin:0}
+  .kind{
+    font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);
+    font-weight:700;border:1px solid var(--rule);padding:3px 8px;white-space:nowrap
+  }
+  .kind.exact{border-color:var(--prussian);color:var(--prussian)}
+  .kind.emp{border-color:var(--oxblood);color:var(--oxblood)}
+  .meta{margin:0;font-size:14.5px}
+  .meta dt{
+    font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);
+    font-weight:700;margin:14px 0 4px
+  }
+  .meta dd{margin:0;max-width:64ch}
+
+  .axis{margin:0 0 22px}
+  .axis .bar{display:flex;border:1px solid var(--rule);background:var(--panel)}
+  .axis .seg{flex:1;padding:14px 12px;border-right:1px solid var(--rule)}
+  .axis .seg:last-child{border-right:none}
+  .axis .seg.live{background:var(--wash)}
+  .axis .re{font-family:Georgia,serif;font-size:15px;display:block;margin:0 0 6px}
+  .axis .who{font-size:12px;color:var(--ink-soft);line-height:1.4}
+  .axis .cap{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:0 0 10px}
+
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:15px}
+  caption{
+    text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:700;padding:0 0 10px
+  }
+  th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  td:first-child{width:38%}
+
+  /* ---------- callouts ---------- */
+  .note{
+    background:var(--panel);border:1px solid var(--rule);
+    padding:18px 20px;margin:0 0 18px
+  }
+  .note h4{
+    margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--oxblood);font-weight:700
+  }
+  .note p{font-size:15px;margin:0 0 10px}
+  .note p:last-child{margin-bottom:0}
+
+  /* ---------- the 180 panel ---------- */
+  .mult{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+    gap:18px;background:var(--panel);border:1px solid var(--rule);
+    padding:28px 20px;margin:0 0 18px;text-align:center
+  }
+  .mult .box{min-width:118px}
+  .mult .val{
+    font-family:Georgia,serif;font-size:34px;line-height:1;display:block;margin:0 0 8px
+  }
+  .mult .val.res{color:var(--oxblood)}
+  .mult .lab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+  .mult .sign{font-family:Georgia,serif;font-size:26px;color:var(--rule)}
+
+  /* ---------- memory hooks ---------- */
+  .hooks{list-style:none;margin:0;padding:0}
+  .hooks li{
+    border-left:3px solid var(--oxblood);padding:0 0 0 16px;margin:0 0 18px
+  }
+  .hooks strong{display:block;font-size:15px;margin:0 0 4px}
+  .hooks span{font-size:14px;color:var(--ink-soft)}
+
+  footer{
+    margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);
+    font-size:13px;color:var(--ink-soft)
+  }
+
+  @media (max-width:560px){
+    .sheet{padding:0 18px 64px}
+    .rung{grid-template-columns:36px 1fr;gap:0 14px}
+    .rung .step{font-size:22px}
+    td:first-child{width:auto}
+    table,thead,tbody,th,td,tr{display:block}
+    thead{display:none}
+    td{border:none;padding:2px 0}
+    tr{border-bottom:1px solid var(--rule);padding:12px 0;display:block}
+    td:first-child{font-weight:700}
+  }
+
+  @media print{
+    body{background:#fff}
+    .eq,.note,.mult{background:#fff}
+    section{page-break-inside:avoid}
+  }
+
+  /* =====================================================================
+     Erweiterung: Solid Process Engineering
+     ===================================================================== */
+  :root{--c1:#2E75A8;--c2:#B8323F;--good:#2F7D4F;--amber:#A86B12}
+  html{scroll-behavior:smooth;scroll-padding-top:56px}
+
+  .topnav{position:sticky;top:0;z-index:30;background:rgba(237,240,242,.95);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+  .topnav .in{max-width:820px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:2px;
+    overflow-x:auto;scrollbar-width:none}
+  .topnav .in::-webkit-scrollbar{display:none}
+  .topnav a{flex:none;font-size:12px;letter-spacing:.05em;text-decoration:none;color:var(--ink-soft);
+    padding:13px 10px 11px;font-weight:700;border-bottom:2px solid transparent}
+  .topnav a:hover{color:var(--ink)}
+  .topnav a.on{color:var(--prussian);border-bottom-color:var(--prussian)}
+  .topnav .brand{font-family:Georgia,serif;font-weight:400;letter-spacing:0;font-size:14px;color:var(--ink);padding-right:14px}
+
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1px;background:var(--rule);
+    border:1px solid var(--rule);margin:28px 0 0}
+  .toc a,.toc div{display:block;background:var(--panel);padding:16px 18px;text-decoration:none;color:var(--ink)}
+  .toc a:hover{background:var(--wash)}
+  .toc .pl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--oxblood);font-weight:700;display:block;margin:0 0 5px}
+  .toc .pt{font-family:Georgia,serif;font-size:17px;display:block;margin:0 0 6px;line-height:1.2}
+  .toc .pd{font-size:12.5px;color:var(--ink-soft);line-height:1.4;display:block}
+  .toc .soon{background:var(--paper)}
+  .toc .soon .pl{color:var(--ink-soft)}
+  .toc .soon .pt{color:var(--ink-soft)}
+
+  .part{margin:96px 0 0;padding:30px 0 4px;border-top:2px solid var(--ink)}
+  .part .pl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);font-weight:700;margin:0 0 12px}
+  .part h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,5.4vw,42px);
+    line-height:1.06;margin:0 0 12px;letter-spacing:-.012em}
+  .part p{color:var(--ink-soft);margin:0;max-width:60ch}
+
+  .fig{background:var(--panel);border:1px solid var(--rule);padding:18px 18px 14px;margin:0 0 18px;position:relative}
+  .fig svg{display:block;width:100%;height:auto;overflow:visible}
+  .fig .figtitle{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:0 0 12px;max-width:none}
+  .fig .figcap{font-size:13px;color:var(--ink-soft);margin:12px 0 0;max-width:none}
+  .fig .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-soft);margin:0 0 8px}
+  .fig .legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+  .fig .legend i.dash{border-top-style:dashed}
+
+  .ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 22px;margin:0 0 16px}
+  .ctrl label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;letter-spacing:.03em;
+    color:var(--ink-soft);font-weight:700;margin:0 0 4px}
+  .ctrl output{font-family:Georgia,serif;font-size:14.5px;color:var(--ink);font-weight:400;letter-spacing:0;white-space:nowrap}
+  .ctrl input[type=range]{width:100%;accent-color:var(--prussian);margin:0}
+  .ctrl select{width:100%;font:inherit;font-size:14px;padding:5px 6px;border:1px solid var(--rule);background:#fff;color:var(--ink)}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .presets button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.02em;border:1px solid var(--rule);
+    background:var(--wash);color:var(--prussian);padding:6px 10px;cursor:pointer}
+  .presets button:hover,.presets button:focus-visible{border-color:var(--prussian);outline:none}
+
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:1px;background:var(--rule);
+    border:1px solid var(--rule);margin:0 0 14px}
+  .tile{background:var(--panel);padding:12px 14px}
+  .tile .tl{font-size:12px;letter-spacing:.02em;color:var(--ink-soft);font-weight:700;display:block;margin:0 0 6px}
+  .tile .tv{font-family:Georgia,serif;font-size:21px;line-height:1.1;display:block}
+  .tile .ts{font-size:12px;color:var(--ink-soft);display:block;margin-top:4px;line-height:1.35}
+
+  .verdict{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--rule);background:var(--panel);
+    margin:0 0 12px;font-size:14.5px;line-height:1.45}
+  .verdict .ic{flex:none;font-weight:700;min-width:64px;text-align:center;padding:2px 6px;color:#fff;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .verdict.ok .ic{background:var(--good)}
+  .verdict.no .ic{background:var(--c2)}
+  .verdict.warn .ic{background:var(--amber)}
+
+  .chart-tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:7px 9px;
+    line-height:1.4;white-space:nowrap;opacity:0;transition:opacity .08s;z-index:5}
+  .chart-tip b{font-family:Georgia,serif;font-weight:400;font-size:14px}
+  .chart-tip .k{display:inline-block;width:12px;border-top:2px solid;vertical-align:middle;margin-right:6px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .two > .note{margin:0}
+
+  .qa{border-top:1px solid var(--rule)}
+  .qa details{border-bottom:1px solid var(--rule);padding:14px 0}
+  .qa summary{cursor:pointer;font-family:Georgia,"Times New Roman",serif;font-size:18px;list-style:none;line-height:1.35;padding-left:26px;position:relative}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary::before{content:"+";position:absolute;left:0;top:-1px;color:var(--oxblood);font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:20px}
+  .qa details[open] summary::before{content:"−"}
+  .qa .ans{padding:10px 0 0 26px;font-size:15px}
+  .qa .ans p{margin:0 0 10px}
+
+  .roadmap{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+  .roadmap li{display:grid;grid-template-columns:70px 1fr;gap:0 16px;padding:14px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+  .roadmap .rl{font-family:Georgia,serif;color:var(--oxblood);font-weight:700}
+  .roadmap strong{display:block}
+  .roadmap span{color:var(--ink-soft)}
+
+  .kbd{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink-soft)}
+  .xref{font-size:13px;color:var(--prussian);text-decoration:none;border-bottom:1px solid var(--rule);white-space:nowrap}
+  .xref:hover{border-bottom-color:var(--prussian)}
+  .sp{display:inline-block;width:.6em}
+
+  @media (max-width:640px){
+    .two{grid-template-columns:1fr}
+    .topnav .in{padding:0 12px}
+  }
+  @media (max-width:560px){
+    td[data-l]::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+      color:var(--ink-soft);font-weight:700;margin-top:6px}
+    td:first-child[data-l]::before{display:none}
+  }
+  @media print{
+    .topnav,.ctrls,.presets{display:none}
+    .part{page-break-before:always}
+    .fig,.tile,.verdict{background:#fff}
+  }
+
+  .m,th .m,caption .m{text-transform:none}
+  .ctrl label > span{flex:1}
+
+  .rung .body,.two > *,.item{min-width:0}
+  .note{overflow-x:auto}
+  @media (max-width:560px){.tiles .tile:last-child:nth-child(odd){grid-column:span 2}}
+  .toc .soon{grid-column:1/-1}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Teile">
+  <div class="in">
+    <a class="brand" href="#top">Solid Process Engineering</a>
+    <a href="#teil-a" data-part="teil-a">A · Durchströmung</a>
+    <a href="#teil-b" data-part="teil-b">B · Trennverfahren</a>
+    <a href="#teil-c" data-part="teil-c">C · Kapillarität</a>
+    <a href="#teil-d" data-part="teil-d">D · Nanopartikel</a>
+    <a href="#ausbau" data-part="ausbau">Ausbau</a>
+  </div>
+</nav>
+
+<div class="sheet" id="top">
+
+<header class="masthead">
+  <p class="eyebrow">Lernblatt · Promotionsprüfung · Mechanische Verfahrenstechnik</p>
+  <h1>Solid Process<br>Engineering</h1>
+  <p>Fest-Flüssig-Trennung von der einzelnen Pore bis zum Apparat: Durchströmung, Klassifikation der Trennverfahren, Kapillarität und Entfeuchtung. Jede Formel wird hergeleitet und auf ihre Einflussgrößen heruntergebrochen; die interaktiven Grafiken zeigen, welcher Parameter wie stark wirkt.</p>
+
+  <nav class="toc" aria-label="Inhalt">
+    <a href="#teil-a"><span class="pl">Teil A</span><span class="pt">Durchströmung poröser Systeme</span><span class="pd">Hagen-Poiseuille, Darcy, Carman-Kozeny, Ergun; spezifische Oberfläche und d<sub>32</sub></span></a>
+    <a href="#teil-b"><span class="pl">Teil B</span><span class="pt">Filtration und Membranverfahren</span><span class="pd">Filtrationsarten, Trennspektrum MF/UF/NF/RO, Cut-offs, Filtermedien</span></a>
+    <a href="#teil-c"><span class="pl">Teil C</span><span class="pt">Kapillarität und Entfeuchtung</span><span class="pd">Young-Laplace, kapillarer Eintrittsdruck, Kapillardruckkurve, LEP und Bubble Point</span></a>
+    <a href="#teil-d"><span class="pl">Teil D</span><span class="pt">Fallstudie Nanopartikel im CVSF</span><span class="pd">100–300 nm: Grenzen der Vakuumfiltration, Skalierungsrechner, Optionen</span></a>
+    <a href="#ausbau" class="soon"><span class="pl">Teil E–I · geplant</span><span class="pt">Filtergleichung, Waschen, Trocknung, Statistik</span><span class="pd">wird schrittweise ergänzt</span></a>
+  </nav>
+</header>
+
+<!-- =====================================================================
+     TEIL A
+     ===================================================================== -->
+<div class="part" id="teil-a">
+  <p class="pl">Teil A</p>
+  <h2>Durchströmung poröser Systeme</h2>
+  <p>Von Hagen-Poiseuille zum Filterkuchenwiderstand in fünf Substitutionen. Alles, was in der Verteidigung abgeleitet werden muss, hängt an dieser einen Kette. Teil C greift dieselben Größen ε und S<sub>v</sub> wieder auf, diesmal für den Kapillardruck.</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="a01">
+  <div class="shead"><span class="snum">A·01</span><h2>Die Zielformel in drei Gestalten</h2></div>
+  <p class="lede">Dieselbe Gleichung, dreimal umgestellt. Lerne die mittlere auswendig — die anderen beiden folgen in einer Zeile.</p>
+
+  <div class="eq center">
+    <span class="tag">Permeabilität</span>
+    <span class="m">k =
+      <span class="fr">
+        <span class="n">ε<sup>3</sup></span>
+        <span class="d">K · S<sub>v</sub><sup>2</sup> · (1 − ε)<sup>2</sup></span>
+      </span>
+    </span>
+  </div>
+
+  <div class="eq center">
+    <span class="tag">Volumenbezogener Kuchenwiderstand — die Kernform</span>
+    <span class="m">r<sub>c</sub> = <span class="op">1</span>⁄<span class="op">k</span> = K · S<sub>v</sub><sup>2</sup> ·
+      <span class="fr">
+        <span class="n">(1 − ε)<sup>2</sup></span>
+        <span class="d">ε<sup>3</sup></span>
+      </span>
+    </span>
+  </div>
+
+  <div class="eq center">
+    <span class="tag">Für kugelige Partikel eingesetzt</span>
+    <span class="m">r<sub>c</sub> = <span class="hot">180</span> ·
+      <span class="fr">
+        <span class="n">(1 − ε)<sup>2</sup></span>
+        <span class="d">ε<sup>3</sup> · d<sub>32</sub><sup>2</sup></span>
+      </span>
+    </span>
+  </div>
+
+  <p>Eingebaut in Darcy ergibt das den Druckverlust über den Kuchen:
+    <span class="m">Δp ⁄ L = η · r<sub>c</sub> · v</span>, mit <span class="m">v</span> als Leerrohrgeschwindigkeit (Filtratvolumenstrom je Filterfläche).</p>
+</section>
+
+<!-- ============ NEU: Gleichungslandschaft ============ -->
+<section id="a02">
+  <div class="shead"><span class="snum">A·02</span><h2>Die vier Gleichungen und ihre Zuständigkeit</h2></div>
+  <p class="lede">Zwei davon sind exakt oder rein empirisch, zwei sind Modelle. Wer weiß, welche Sorte er vor sich hat, verteidigt sie richtig.</p>
+
+  <ol class="stack">
+
+    <!-- Hagen-Poiseuille -->
+    <li class="item">
+      <div class="head">
+        <span class="year">1839 / 1846</span>
+        <h3>Hagen-Poiseuille</h3>
+        <span class="kind exact">analytisch exakt</span>
+      </div>
+
+      <div class="eq">
+        <span class="tag">Volumenstrom durch ein Kreisrohr</span>
+        <span class="m">V̇ =
+          <span class="fr">
+            <span class="n">π · d<sup>4</sup> · Δp</span>
+            <span class="d">128 · η · L</span>
+          </span>
+          &nbsp;&nbsp;⟺&nbsp;&nbsp; v̄ =
+          <span class="fr">
+            <span class="n">d<sup>2</sup> · Δp</span>
+            <span class="d">32 · η · L</span>
+          </span>
+        </span>
+      </div>
+
+      <dl class="meta">
+        <dt>Woher abgeleitet</dt>
+        <dd>Exakte Lösung der Navier-Stokes-Gleichungen für die stationäre, ausgebildete, laminare Rohrströmung eines Newtonschen Fluids. Als einzige der vier Gleichungen enthält sie keinen angepassten Parameter. Hagen und Poiseuille fanden sie unabhängig voneinander experimentell; die analytische Herleitung folgte über ein Jahrzehnt später.</dd>
+
+        <dt>Gültigkeitsbedingungen</dt>
+        <dd>Gerader Kanal mit konstantem Kreisquerschnitt, <span class="m">Re &lt; 2300</span>, ausgebildetes Geschwindigkeitsprofil (Einlaufstrecke abgeschlossen), Haftbedingung an der Wand, inkompressibel.</dd>
+
+        <dt>Wofür du sie brauchst</dt>
+        <dd>Erstens als Baustein der Carman-Kozeny-Herleitung, Stufe 1. Zweitens für das <span class="m">Q ∝ d<sub>h</sub><sup>4</sup></span>-Argument, mit dem du erklärst, warum ein inhomogenes Porensystem in dominante Kanäle und stagnierendes Volumen zerfällt. Drittens für die Auslegung der Kapillar-Dosiereinheit, wo tatsächlich eine echte Rohrströmung vorliegt.</dd>
+      </dl>
+    </li>
+
+    <!-- Darcy -->
+    <li class="item">
+      <div class="head">
+        <span class="year">1856</span>
+        <h3>Darcy</h3>
+        <span class="kind emp">empirisch, später fundiert</span>
+      </div>
+
+      <div class="eq">
+        <span class="tag">Durchströmung eines porösen Mediums</span>
+        <span class="m">v =
+          <span class="fr">
+            <span class="n">V̇</span>
+            <span class="d">A</span>
+          </span>
+          =
+          <span class="fr">
+            <span class="n">k</span>
+            <span class="d">η</span>
+          </span>
+          ·
+          <span class="fr">
+            <span class="n">Δp</span>
+            <span class="d">L</span>
+          </span>
+        </span>
+      </div>
+
+      <dl class="meta">
+        <dt>Woher abgeleitet</dt>
+        <dd>Zunächst gar nicht: Darcy fand den linearen Zusammenhang 1856 rein empirisch an Sandsäulen bei der Planung der Wasserversorgung von Dijon. Erst über ein Jahrhundert später wurde er durch Volumenmittelung der Navier-Stokes-Gleichungen über ein repräsentatives Elementarvolumen theoretisch begründet.</dd>
+
+        <dt>Gültigkeitsbedingungen</dt>
+        <dd>Gesättigtes poröses Medium, schleichende Strömung, Newtonsches Fluid, und das Betrachtungsvolumen muss groß gegen die Einzelpore sein — Darcy ist eine Kontinuumsbeschreibung und macht auf Porenebene keine Aussage.</dd>
+
+        <dt>Der entscheidende Punkt</dt>
+        <dd><strong>Darcy enthält keinerlei Strukturinformation.</strong> Die Permeabilität <span class="m">k</span> ist eine Blackbox, die gemessen werden muss. Genau diese Lücke füllt Carman-Kozeny. Wenn dich jemand fragt, in welchem Verhältnis die beiden Gleichungen stehen, ist das die Antwort: Darcy ist der Rahmen, Carman-Kozeny der Inhalt.</dd>
+
+        <dt>Wofür du sie brauchst</dt>
+        <dd>Als Grundlage der Filtergleichung. Mit dem Gesamtwiderstand <span class="m">R<sub>ges</sub> = r<sub>c</sub> · h<sub>c</sub>(t) + R<sub>m</sub></span> und der Auftragung <span class="m">t ⁄ V</span> über <span class="m">V</span> wird daraus die Auswertung nach VDI 2762-2, mit der der Kuchenwiderstand experimentell bestimmt wird.</dd>
+      </dl>
+    </li>
+
+    <!-- Carman-Kozeny -->
+    <li class="item">
+      <div class="head">
+        <span class="year">1927 / 1937</span>
+        <h3>Carman-Kozeny</h3>
+        <span class="kind">Strukturmodell</span>
+      </div>
+
+      <div class="eq">
+        <span class="tag">Die Brücke zwischen beiden</span>
+        <span class="m">k =
+          <span class="fr">
+            <span class="n">ε<sup>3</sup></span>
+            <span class="d">K · S<sub>v</sub><sup>2</sup> · (1 − ε)<sup>2</sup></span>
+          </span>
+        </span>
+      </div>
+
+      <dl class="meta">
+        <dt>Woher abgeleitet</dt>
+        <dd>Aus Hagen-Poiseuille, angewandt auf ein gedachtes Bündel gewundener Kapillaren, und anschließend über die Packungsgrößen <span class="m">ε</span> und <span class="m">S<sub>v</sub></span> ausgedrückt — das ist die Leiter im nächsten Abschnitt. Kozeny legte 1927 das Modell vor, Carman ergänzte 1937 die Tortuosität und die Anpassung von <span class="m">K</span> an Messdaten.</dd>
+
+        <dt>Stellung im Gefüge</dt>
+        <dd>Kein eigenes Strömungsgesetz, sondern eine <strong>Berechnungsvorschrift für die Permeabilität in Darcy</strong>. Deshalb ist ihre Gültigkeit strikt an die von Darcy gekoppelt — plus die zusätzlichen Modellannahmen des Kapillarbündels.</dd>
+
+        <dt>Wofür du sie brauchst</dt>
+        <dd>Für jede Aussage darüber, <em>warum</em> ein Kuchen sich so verhält, wie er sich verhält: Partikelgröße, Verteilungsbreite, Porosität, Partikelform. Darcy allein kann diese Fragen nicht beantworten.</dd>
+      </dl>
+    </li>
+
+    <!-- Ergun -->
+    <li class="item">
+      <div class="head">
+        <span class="year">1952</span>
+        <h3>Ergun</h3>
+        <span class="kind emp">empirische Erweiterung</span>
+      </div>
+
+      <div class="eq">
+        <span class="tag">Zweigliedriger Ansatz für Festbetten</span>
+        <span class="m">
+          <span class="fr">
+            <span class="n">Δp</span>
+            <span class="d">L</span>
+          </span>
+          = <span class="hot">150</span> ·
+          <span class="fr">
+            <span class="n">η · v · (1 − ε)<sup>2</sup></span>
+            <span class="d">ε<sup>3</sup> · d<sub>p</sub><sup>2</sup></span>
+          </span>
+          &nbsp;+&nbsp; 1,75 ·
+          <span class="fr">
+            <span class="n">ρ · v<sup>2</sup> · (1 − ε)</span>
+            <span class="d">ε<sup>3</sup> · d<sub>p</sub></span>
+          </span>
+        </span>
+      </div>
+
+      <dl class="meta">
+        <dt>Woher abgeleitet</dt>
+        <dd>Empirische Zusammenführung zweier Grenzfälle an umfangreichen Festbettdaten. Der erste, in <span class="m">v</span> lineare Term ist der laminare Blake-Kozeny-Anteil und <strong>ist identisch mit Carman-Kozeny für Kugeln</strong>, lediglich mit <span class="m">K = 150 ⁄ 36 ≈ 4,17</span> statt 5. Der zweite, in <span class="m">v</span> quadratische Term ist der Burke-Plummer-Anteil und beschreibt Trägheitsverluste durch fortwährende Umlenkung und Ablösung.</dd>
+
+        <dt>Wann welcher Term regiert</dt>
+        <dd>Über die Partikel-Reynoldszahl <span class="m">Re<sub>p</sub> = ρ · v · d<sub>p</sub> ⁄ [η · (1 − ε)]</span>. Unterhalb etwa 10 trägt der Trägheitsterm nichts bei, oberhalb etwa 1000 dominiert er.</dd>
+
+        <dt>Wofür du sie brauchst</dt>
+        <dd>Vermutlich nie zum Rechnen — aber als Beleg dafür, dass du weißt, wo dein Betriebsbereich endet. Und als Erklärung für die 150-gegen-180-Diskrepanz, die dir sonst als Widerspruch vorgehalten werden könnte.</dd>
+      </dl>
+    </li>
+
+  </ol>
+
+  <div class="axis">
+    <p class="cap">Zuständigkeit über die Partikel-Reynoldszahl</p>
+    <div class="bar">
+      <div class="seg live">
+        <span class="re">Re<sub>p</sub> ≲ 1</span>
+        <span class="who">Schleichende Strömung. Darcy mit Carman-Kozeny beschreibt vollständig. <strong>Hier liegt der CVSF.</strong></span>
+      </div>
+      <div class="seg">
+        <span class="re">1 … 1000</span>
+        <span class="who">Übergangsbereich. Beide Ergun-Terme tragen bei; Darcy allein wird zunehmend unbrauchbar.</span>
+      </div>
+      <div class="seg">
+        <span class="re">&gt; 1000</span>
+        <span class="who">Trägheitsdominiert. Nur noch der quadratische Term zählt; die Permeabilität verliert ihren Sinn.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <h4>Die Zahl, die du nachrechnen und parat haben solltest</h4>
+    <p>Mit <span class="m">v ≈ 2,5 · 10<sup>−5</sup> m s<sup>−1</sup></span> (3 mL min<sup>−1</sup> auf rund 20 cm<sup>2</sup> Filterfläche), <span class="m">d<sub>p</sub> = 450 µm</span>, <span class="m">ε = 0,45</span> und den Stoffdaten von Wasser ergibt sich</p>
+    <p><span class="m">Re<sub>p</sub> = (1000 · 2,5·10<sup>−5</sup> · 4,5·10<sup>−4</sup>) ⁄ (10<sup>−3</sup> · 0,55) ≈ <strong>0,02</strong></span></p>
+    <p>Also rund zwei Größenordnungen unterhalb der Grenze. <strong>Damit ist die Anwendung von Darcy und Carman-Kozeny im CVSF sauber legitimiert</strong> — und zwar quantitativ, nicht behauptet. Setze deine tatsächliche Filterfläche ein; an der Größenordnung ändert sich nichts.</p>
+  </div>
+
+  <div class="note">
+    <h4>Die Hierarchie in einem Satz</h4>
+    <p>Hagen-Poiseuille beschreibt <strong>eine Pore exakt</strong>. Carman-Kozeny mittelt daraus <strong>ein Porensystem</strong>. Darcy beschreibt <strong>den Kuchen als Kontinuum</strong> und nimmt das Ergebnis als Permeabilität entgegen. Ergun erweitert dieselbe Beschreibung auf <strong>höhere Geschwindigkeiten</strong>, die im CVSF nicht auftreten.</p>
+    <p>Die allgemeinere Form von Ergun heißt übrigens Forchheimer-Gleichung: <span class="m">Δp⁄L = (η⁄k) v + β ρ v<sup>2</sup></span>. Ergun ist der Spezialfall, bei dem <span class="m">k</span> und <span class="m">β</span> über die Packungsgrößen ausgedrückt sind.</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="a03">
+  <div class="shead"><span class="snum">A·03</span><h2>Die Herleitungsleiter</h2></div>
+  <p class="lede">Der Kuchen wird als Bündel gewundener Kapillaren modelliert. Jede Stufe tauscht genau eine Größe aus. Der neu eingeführte Term ist rot.</p>
+
+  <ol class="ladder">
+
+    <li class="rung">
+      <span class="step">1</span>
+      <div class="body">
+        <h3>Hagen-Poiseuille, geschrieben mit dem hydraulischen Radius</h3>
+        <p>Für ein Rohr gilt <span class="m">v̄ = d<sup>2</sup>Δp ⁄ (32 η L)</span>. Mit dem hydraulischen Radius <span class="m">r<sub>h</sub> = d ⁄ 4</span> wird daraus <span class="m">v̄ = r<sub>h</sub><sup>2</sup>Δp ⁄ (2 η L)</span>. Die 2 verallgemeinert man zum Kanalformfaktor <span class="m">k<sub>0</sub></span>.</p>
+        <div class="eq">
+          <span class="m">v<sub>Kanal</sub> =
+            <span class="fr">
+              <span class="n">r<sub>h</sub><sup>2</sup> · Δp</span>
+              <span class="d"><span class="hot">k<sub>0</sub></span> · η · L<sub>eff</sub></span>
+            </span>
+          </span>
+        </div>
+        <p><span class="m">k<sub>0</sub> ≈ 2</span> für runde Kanäle, 2,0–2,5 je nach Querschnittsform.</p>
+      </div>
+    </li>
+
+    <li class="rung">
+      <span class="step">2</span>
+      <div class="body">
+        <h3>Von der Kanal- zur Leerrohrgeschwindigkeit — hier entsteht τ²</h3>
+        <span class="swap">v<sub>Kanal</sub> → v</span>
+        <p>Zwei unabhängige Korrekturen, beide über die Tortuosität <span class="m">τ = L<sub>eff</sub> ⁄ L</span>:</p>
+        <p><strong>(a) Dupuit-Forchheimer.</strong> Nur der Anteil <span class="m">ε</span> des Querschnitts ist offen, also <span class="m">v<sub>i</sub> = v ⁄ ε</span>. Auf dem gewundenen Weg legt das Fluid zusätzlich die Strecke <span class="m">τL</span> statt <span class="m">L</span> zurück: <span class="m">v<sub>Kanal</sub> = (v ⁄ ε) · τ</span>.</p>
+        <p><strong>(b) Weglänge im Nenner.</strong> Der Druckgradient wirkt über <span class="m">L<sub>eff</sub> = τL</span>, nicht über <span class="m">L</span>.</p>
+        <div class="eq">
+          <span class="m">(v ⁄ ε) · <span class="hot">τ</span> =
+            <span class="fr">
+              <span class="n">r<sub>h</sub><sup>2</sup> · Δp</span>
+              <span class="d">k<sub>0</sub> · η · <span class="hot">τ</span>L</span>
+            </span>
+            &nbsp;⟹&nbsp; v =
+            <span class="fr">
+              <span class="n">ε · r<sub>h</sub><sup>2</sup> · Δp</span>
+              <span class="d">k<sub>0</sub> · <span class="hot">τ<sup>2</sup></span> · η · L</span>
+            </span>
+          </span>
+        </div>
+        <p>Die beiden τ multiplizieren sich. <strong>Das ist der Grund, warum die Tortuosität quadratisch eingeht</strong> — und damit der Grund, warum anisotrope Partikel so empfindlich sind.</p>
+      </div>
+    </li>
+
+    <li class="rung">
+      <span class="step">3</span>
+      <div class="body">
+        <h3>Der hydraulische Radius wird durch die Packung ausgedrückt</h3>
+        <span class="swap">r<sub>h</sub> → ε, S<sub>v</sub></span>
+        <p>Definition: hydraulischer Radius = durchströmtes Volumen ⁄ benetzte Oberfläche. Je Volumen Filterkuchen ist das Porenvolumen <span class="m">ε</span>, das Feststoffvolumen <span class="m">(1 − ε)</span> und die benetzte Oberfläche <span class="m">S<sub>v</sub> · (1 − ε)</span>.</p>
+        <div class="eq">
+          <span class="m">r<sub>h</sub> =
+            <span class="fr">
+              <span class="n">V<sub>Pore</sub></span>
+              <span class="d">A<sub>benetzt</sub></span>
+            </span>
+            =
+            <span class="fr">
+              <span class="n"><span class="hot">ε</span></span>
+              <span class="d"><span class="hot">S<sub>v</sub></span> · (1 − <span class="hot">ε</span>)</span>
+            </span>
+          </span>
+        </div>
+        <p>Hier tritt die spezifische Oberfläche zum ersten Mal auf — und da <span class="m">r<sub>h</sub></span> quadriert wird, taucht sie am Ende als <span class="m">S<sub>v</sub><sup>2</sup></span> auf.</p>
+      </div>
+    </li>
+
+    <li class="rung">
+      <span class="step">4</span>
+      <div class="body">
+        <h3>Einsetzen und zur Kozeny-Konstante zusammenfassen</h3>
+        <span class="swap">k<sub>0</sub> · τ<sup>2</sup> → K</span>
+        <div class="eq">
+          <span class="m">v =
+            <span class="fr">
+              <span class="n">ε<sup>3</sup></span>
+              <span class="d"><span class="hot">K</span> · S<sub>v</sub><sup>2</sup> · (1 − ε)<sup>2</sup></span>
+            </span>
+            ·
+            <span class="fr">
+              <span class="n">Δp</span>
+              <span class="d">η · L</span>
+            </span>
+          </span>
+        </div>
+        <p>Der Vergleich mit Darcy <span class="m">v = (k ⁄ η) · (Δp ⁄ L)</span> liefert unmittelbar die Permeabilität. <strong>Das <span class="m">ε<sup>3</sup></span> im Zähler entsteht aus <span class="m">ε</span> (Stufe 2) mal <span class="m">ε<sup>2</sup></span> (Quadrat aus Stufe 3)</strong>, das <span class="m">(1 − ε)<sup>2</sup></span> im Nenner allein aus dem Quadrat von Stufe 3.</p>
+        <div class="eq">
+          <span class="m">K = k<sub>0</sub> · τ<sup>2</sup> ≈ 2 · 2,5 = <span class="hot">5</span></span>
+        </div>
+      </div>
+    </li>
+
+    <li class="rung">
+      <span class="step">5</span>
+      <div class="body">
+        <h3>Kugelansatz — und die 180 fällt heraus</h3>
+        <span class="swap">S<sub>v</sub> → 6 ⁄ d<sub>32</sub></span>
+        <div class="eq">
+          <span class="m">S<sub>v</sub><sup>2</sup> = (6 ⁄ d<sub>32</sub>)<sup>2</sup> = <span class="hot">36</span> ⁄ d<sub>32</sub><sup>2</sup>
+          &nbsp;⟹&nbsp; K · S<sub>v</sub><sup>2</sup> = 5 · 36 ⁄ d<sub>32</sub><sup>2</sup> = <span class="hot">180</span> ⁄ d<sub>32</sub><sup>2</sup></span>
+        </div>
+        <p>Fertig. Alle weiteren Aussagen sind reines Ablesen von Exponenten.</p>
+      </div>
+    </li>
+
+  </ol>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="a04">
+  <div class="shead"><span class="snum">A·04</span><h2>Die spezifische Oberfläche</h2></div>
+  <p class="lede">Die kausale Größe der ganzen Gleichung. Wer sie sauber definiert, hat die Hälfte jeder Rückfrage beantwortet.</p>
+
+  <div class="eq center">
+    <span class="tag">Definition — bezogen auf das Feststoffvolumen</span>
+    <span class="m">S<sub>v</sub> =
+      <span class="fr"><span class="n">A<sub>Partikel</sub></span><span class="d">V<sub>Partikel</sub></span></span>
+      &nbsp;&nbsp;[m<sup>−1</sup>]
+    </span>
+  </div>
+
+  <table>
+    <caption>Vier Ausprägungen</caption>
+    <thead><tr><th>Fall</th><th>Ausdruck</th></tr></thead>
+    <tbody>
+      <tr><td>Einzelne Kugel</td><td><span class="m">S<sub>v</sub> = πd<sup>2</sup> ⁄ (πd<sup>3</sup>⁄6) = 6 ⁄ d</span></td></tr>
+      <tr><td>Kugelkollektiv, polydispers</td><td><span class="m">S<sub>v</sub> = 6 ⁄ d<sub>32</sub></span> — der Sauterdurchmesser ist genau so definiert, dass dies exakt gilt</td></tr>
+      <tr><td>Nichtsphärische Partikel</td><td><span class="m">S<sub>v</sub> = 6 ⁄ (ψ · d<sub>V</sub>)</span> mit der Sphärizität <span class="m">ψ ≤ 1</span> und dem volumenäquivalenten Durchmesser <span class="m">d<sub>V</sub></span></td></tr>
+      <tr><td>Auf Schüttungsvolumen bezogen</td><td><span class="m">S<sub>V,Schüttung</sub> = S<sub>v</sub> · (1 − ε)</span> — nicht verwechseln, das ist die Größe, die in Stufe 3 auftaucht</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>Warum d<sub>32</sub> und nicht d<sub>50</sub></h4>
+    <p>Der Sauterdurchmesser ist nichts anderes als die Umrechnung von Gesamtoberfläche zu Gesamtvolumen des Kollektivs:</p>
+    <div class="eq center" style="border-left-color:var(--oxblood)">
+      <span class="m">
+        <span class="fr">
+          <span class="n">Σ n<sub>i</sub> π d<sub>i</sub><sup>2</sup></span>
+          <span class="d">Σ n<sub>i</sub> (π⁄6) d<sub>i</sub><sup>3</sup></span>
+        </span>
+        =
+        <span class="fr">
+          <span class="n">6</span>
+          <span class="d">d<sub>32</sub></span>
+        </span>
+        &nbsp;&nbsp;mit&nbsp;&nbsp;
+        d<sub>32</sub> =
+        <span class="fr">
+          <span class="n">Σ n<sub>i</sub> d<sub>i</sub><sup>3</sup></span>
+          <span class="d">Σ n<sub>i</sub> d<sub>i</sub><sup>2</sup></span>
+        </span>
+      </span>
+    </div>
+    <p>Da <span class="m">d<sub>32</sub></span> oberflächengewichtet ist, wird er von der Feinfraktion dominiert. Zwei Kollektive mit identischem <span class="m">d<sub>50,3</sub></span> können sich im <span class="m">d<sub>32</sub></span> um Faktor 2 bis 3 unterscheiden. <strong>Deshalb ist der Median die falsche Kennzahl für Filtrierbarkeit.</strong></p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="a05">
+  <div class="shead"><span class="snum">A·05</span><h2>Woher die 180 kommt</h2></div>
+
+  <div class="mult">
+    <div class="box"><span class="val">5</span><span class="lab">K = k<sub>0</sub>·τ<sup>2</sup></span></div>
+    <span class="sign">×</span>
+    <div class="box"><span class="val">36</span><span class="lab">aus (6⁄d)<sup>2</sup></span></div>
+    <span class="sign">=</span>
+    <div class="box"><span class="val res">180</span><span class="lab">Vorfaktor</span></div>
+  </div>
+
+  <p>Die 180 ist also <strong>keine Naturkonstante</strong>, sondern das Produkt aus einem halbempirischen Strömungsfaktor und der Kugelgeometrie. Wenn dich jemand darauf anspricht, ist das die Antwort — und gleich hinterher der zweite Punkt:</p>
+
+  <div class="note">
+    <h4>Warum in der Literatur oft 150 steht</h4>
+    <p>Der laminare Term der Ergun-Gleichung trägt den Vorfaktor 150 statt 180 (siehe Abschnitt 02). Das entspricht <span class="m">K = 150 ⁄ 36 ≈ 4,17</span>. Ergun hat den Wert an Schüttungsmessdaten angepasst, während Kozeny und Carman ihn aus dem Kapillarbündelmodell abgeleitet haben. Beide Werte sind gebräuchlich; entscheidend ist, dass du sagen kannst, <em>welcher</em> Anteil variabel ist — nämlich <span class="m">K</span>, nicht die 36.</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="a06">
+  <div class="shead"><span class="snum">A·06</span><h2>Ablesen der Proportionalitäten</h2></div>
+  <p class="lede">Jede Zeile folgt direkt aus einem Exponenten der Zielformel oder aus einer der Zwischenstufen.</p>
+
+  <table>
+    <caption>Was woraus folgt</caption>
+    <thead><tr><th>Aussage</th><th>Herkunft</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="m">r<sub>c</sub> ∝ S<sub>v</sub><sup>2</sup> ∝ 1 ⁄ d<sub>32</sub><sup>2</sup></span></td>
+        <td>Stufe 3, quadriert. Halbe Partikelgröße bedeutet vierfachen Widerstand.</td>
+      </tr>
+      <tr>
+        <td><span class="m">r<sub>c</sub> ∝ (1 − ε)<sup>2</sup> ⁄ ε<sup>3</sup></span></td>
+        <td>Die Porositätsfunktion. Lokal um <span class="m">ε ≈ 0,45</span> verhält sich <span class="m">r<sub>c</sub></span> wie <span class="m">ε<sup>−4,6</sup></span> — der brutalste Hebel der Gleichung.</td>
+      </tr>
+      <tr>
+        <td><span class="m">v<sub>i</sub> = v ⁄ ε</span> — <strong>unabhängig von d</strong></td>
+        <td>Stufe 2a. Die Porengeschwindigkeit hängt nur von der Porosität ab. Kleinere Poren bedeuten <em>nicht</em> höhere Geschwindigkeit.</td>
+      </tr>
+      <tr>
+        <td><span class="m">d<sub>h</sub> = 4 r<sub>h</sub> = (2⁄3) · [ε ⁄ (1 − ε)] · d<sub>32</sub></span></td>
+        <td>Stufe 3 mit <span class="m">S<sub>v</sub> = 6⁄d<sub>32</sub></span>. Der hydraulische Porendurchmesser.</td>
+      </tr>
+      <tr>
+        <td>Scherrate <span class="m">γ̇ ≈ v<sub>i</sub> ⁄ d<sub>h</sub> ∝ 1 ⁄ d<sub>32</sub></span></td>
+        <td>Das ist die eigentliche Ursache der Reibung: gleiche Geschwindigkeit über kürzeren Abstand, an größerer Fläche. Zwei Faktoren <span class="m">1⁄d</span> ergeben das <span class="m">1⁄d<sup>2</sup></span>.</td>
+      </tr>
+      <tr>
+        <td><span class="m">p<sub>ce</sub> ∝ γ cos θ ⁄ d<sub>h</sub> ∝ 1 ⁄ d<sub>32</sub></span></td>
+        <td>Young-Laplace mit <span class="m">d<sub>h</sub></span> als Porenmaß. Der kapillare Eintrittsdruck skaliert nur <em>linear</em>, nicht quadratisch. Herleitung und Zahlen: <a class="xref" href="#c02">C·02</a>.</td>
+      </tr>
+      <tr>
+        <td><span class="m">Q<sub>Einzelpore</sub> ∝ d<sub>h</sub><sup>4</sup></span></td>
+        <td>Hagen-Poiseuille vor jeder Mittelung. Erklärt, warum ein inhomogenes Porensystem in dominante Kanäle und stagnierendes Volumen zerfällt.</td>
+      </tr>
+      <tr>
+        <td>Entfeuchtungszeit <span class="m">∝ 1 ⁄ k ∝ 1 ⁄ d<sub>32</sub><sup>2</sup></span></td>
+        <td>Darcy für die Drainage. Kleine Partikel werden dreifach bestraft: Schwelle (<span class="m">p<sub>ce</sub></span>), Gleichgewicht (<span class="m">S<sub>∞</sub></span>) und Kinetik.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="a07">
+  <div class="shead"><span class="snum">A·07</span><h2>Drei Rechnungen mit deinen Zahlen</h2></div>
+  <p class="lede">Mit ε = 45,1 % für 355–560 µm und ε = 42,5 % für 160–355 µm.</p>
+
+  <div class="note">
+    <h4>Rechnung 1 · Der reine Porositätseffekt</h4>
+    <p><span class="m">r<sub>c,SP</sub> ⁄ r<sub>c,LP</sub> = (0,575 ⁄ 0,549)<sup>2</sup> · (0,451 ⁄ 0,425)<sup>3</sup> = 1,10 · 1,20 ≈ <strong>1,31</strong></span></p>
+    <p>Allein aus dem Porositätsunterschied resultieren rund 31 % höherer Kuchenwiderstand — die Partikelgröße ist dabei noch gar nicht berücksichtigt.</p>
+  </div>
+
+  <div class="note">
+    <h4>Rechnung 2 · Hydraulischer Porendurchmesser und Eintrittsdruck</h4>
+    <p><span class="m">d<sub>h,LP</sub> = (2⁄3) · 0,822 · 450 µm ≈ 246 µm</span></p>
+    <p><span class="m">d<sub>h,SP</sub> = (2⁄3) · 0,739 · 250 µm ≈ 123 µm</span></p>
+    <p>Faktor 2 im Porendurchmesser bedeutet Faktor 2 im kapillaren Eintrittsdruck (Absolutwerte in <a class="xref" href="#c04">C·04</a>). Setze deine eigenen <span class="m">d<sub>32</sub></span>-Werte ein, sobald du sie hast; die hier verwendeten sind grobe Fraktionsmitten.</p>
+  </div>
+
+  <div class="note">
+    <h4>Rechnung 3 · Die Vorhersage deines eigenen WR-Unterschieds</h4>
+    <p>Das Porenvolumen des Kuchens ist <span class="m">V<sub>Pore</sub> = [ε ⁄ (1 − ε)] · V<sub>Feststoff</sub></span>. Bei gleichem Feststoffdurchsatz gilt also für den Porenvolumenstrom:</p>
+    <p><span class="m">Q<sub>Pore,LP</sub> ⁄ Q<sub>Pore,SP</sub> = 0,822 ⁄ 0,739 = <strong>1,111</strong></span></p>
+    <p>Da <span class="m">WR = Q<sub>WL</sub> ⁄ Q<sub>Pore</sub></span> und in beiden Versuchen derselbe Waschflüssigkeitsvolumenstrom von 3 mL min<sup>−1</sup> eingestellt war, folgt zwingend:</p>
+    <p><span class="m">WR<sub>crit,SP</sub> = 4,1 · 1,111 = <strong>4,56</strong></span> &nbsp;·&nbsp; gemessen: <strong>4,5</strong></p>
+    <p><strong>Der gesamte beobachtete Unterschied ist damit rein geometrisch erklärt</strong> — er ist keine Aussage über das Waschverhalten. Genau das behauptest du in Paper V, und mit dieser Rechnung kannst du es in der Verteidigung in zwanzig Sekunden an der Tafel zeigen.</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="a08">
+  <div class="shead"><span class="snum">A·08</span><h2>Merkanker</h2></div>
+  <ul class="hooks">
+    <li>
+      <strong>„Drei Poren oben, zwei Feststoffe unten“</strong>
+      <span>Für die Permeabilität: <span class="m">ε<sup>3</sup></span> im Zähler, <span class="m">(1 − ε)<sup>2</sup></span> im Nenner. Beim Widerstand kippt es um.</span>
+    </li>
+    <li>
+      <strong>Woher jeder Exponent stammt</strong>
+      <span>Das <span class="m">ε<sup>3</sup></span> ist <span class="m">ε</span> aus Dupuit mal <span class="m">ε<sup>2</sup></span> aus dem quadrierten hydraulischen Radius. Das <span class="m">τ<sup>2</sup></span> ist einmal längerer Weg, einmal längerer Druckabfall.</span>
+    </li>
+    <li>
+      <strong>180 = 5 × 36</strong>
+      <span>Strömungsfaktor mal Kugelgeometrie. Nur die 5 ist verhandelbar.</span>
+    </li>
+    <li>
+      <strong>S<sub>v</sub> ist die Ursache, die Porengröße die Folge</strong>
+      <span>Wenn du nach der Wirkung kleiner Partikel gefragt wirst, beginne bei der spezifischen Oberfläche, nicht bei der Pore.</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="a09">
+  <div class="shead"><span class="snum">A·09</span><h2>Gültigkeitsgrenzen</h2></div>
+  <p class="lede">Wer die Formel verteidigt, muss auch sagen können, wo sie versagt.</p>
+  <table>
+    <thead><tr><th>Voraussetzung</th><th>Was passiert bei Verletzung</th></tr></thead>
+    <tbody>
+      <tr><td>Laminare Durchströmung, <span class="m">Re<sub>P</sub> ≲ 1…10</span></td><td>Trägheitsanteil fehlt; dafür existiert der zweite, quadratische Term der Ergun-Gleichung.</td></tr>
+      <tr><td>Inkompressibler Kuchen</td><td><span class="m">ε</span> und <span class="m">r<sub>c</sub></span> werden ortsabhängig; bei anisotropen Partikeln bricht die Porosität unter Δp zusammen.</td></tr>
+      <tr><td>Enge Porengrößenverteilung</td><td>Die Mittelung über einen einzigen <span class="m">d<sub>h</sub></span> verliert ihre Berechtigung, sobald wenige Kanäle über <span class="m">d<sub>h</sub><sup>4</sup></span> dominieren.</td></tr>
+      <tr><td>Porosität etwa 0,3 bis 0,6</td><td>Außerhalb dieses Fensters ist <span class="m">K</span> nicht mehr näherungsweise konstant.</td></tr>
+      <tr><td>Kugelnahe Form</td><td><span class="m">τ</span> steigt monoton mit Elongation; <span class="m">K</span> müsste formabhängig angepasst werden, wofür es keinen allgemeinen Ansatz gibt.</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <h4>Der Rückverweis, den du parat haben solltest</h4>
+    <p>Tien und Ramarao stellen 2013 in <em>Powder Technology</em> explizit die Frage, ob sich die Kuchenporosität überhaupt aus der Carman-Kozeny-Gleichung schätzen lässt — mit skeptischem Ergebnis. Die Arbeit steht bereits in Steenwegs Literaturverzeichnis. Wenn jemand die Formel gegen dich verwenden will, zitierst du sie selbst und stellst klar, dass sie bei dir <strong>qualitativ zur Erklärung von Trends</strong> dient, nicht zur quantitativen Vorhersage.</p>
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     TEIL B
+     ===================================================================== -->
+<div class="part" id="teil-b">
+  <p class="pl">Teil B</p>
+  <h2>Filtration und Membranverfahren einordnen</h2>
+  <p>Welche Filtrationsarten es gibt, wo die Cut-offs zwischen Mikro-, Ultra-, Nanofiltration und Umkehrosmose liegen und an welcher Stelle aus einer Filtration ein Membranverfahren wird.</p>
+</div>
+
+<!-- ============ B·01 ============ -->
+<section id="b01">
+  <div class="shead"><span class="snum">B·01</span><h2>Wo greift die Triebkraft an?</h2></div>
+  <p class="lede">Die erste und wichtigste Unterscheidung der mechanischen Fest-Flüssig-Trennung. Sie entscheidet, ob ein Widerstand mit der Partikelmenge wächst oder nicht.</p>
+
+  <div class="two">
+    <div class="note">
+      <h4>Triebkraft wirkt auf die Partikel</h4>
+      <p><strong>Sedimentation</strong> (Schwerkraft) und <strong>Zentrifugation</strong> (Zentrifugalkraft). Die Partikel bewegen sich relativ zur Flüssigkeit. Widerstand ist nur die Umströmung des einzelnen Partikels.</p>
+      <p>Maß: Sinkgeschwindigkeit nach Stokes, <span class="m">v<sub>s</sub> = Δρ · g · d<sup>2</sup> ⁄ (18 η)</span>.</p>
+    </div>
+    <div class="note">
+      <h4>Triebkraft wirkt auf die Flüssigkeit</h4>
+      <p><strong>Filtration</strong> mit Vakuum, Überdruck, hydrostatischem Druck oder Zentrifugalkraft (Filterzentrifuge). Die Flüssigkeit strömt durch ein ruhendes Haufwerk. Der Widerstand wächst mit der Kuchenhöhe.</p>
+      <p>Maß: Darcy, <span class="m">v = Δp ⁄ [η · (r<sub>c</sub> h<sub>c</sub> + R<sub>m</sub>)]</span>.</p>
+    </div>
+  </div>
+  <p style="margin-top:16px">Beide Wege skalieren mit <span class="m">d<sup>2</sup></span>, aber an verschiedenen Stellen: Bei Stokes steht <span class="m">d<sup>2</sup></span> in der Partikelgeschwindigkeit, bei Carman-Kozeny im Widerstand des Kuchens, den die Partikel selbst aufbauen. <strong>Bei der Filtration bremst sich das Produkt selbst aus, bei der Zentrifugation nicht.</strong> Genau diese Asymmetrie entscheidet die Nanopartikel-Frage in <a class="xref" href="#teil-d">Teil D</a>.</p>
+
+  <table>
+    <caption>Filtrationsarten nach dem Ort der Abscheidung</caption>
+    <thead><tr><th>Art</th><th>Prinzip</th><th>Einsatz und Beispiele</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Kuchenfiltration</strong></td><td>Partikel lagern sich auf dem Filtermedium ab; der wachsende Kuchen übernimmt die Trennung. Das Medium trennt nur in der Anfangsphase, seine Poren dürfen größer als die Partikel sein (Brückenbildung).</td><td>Feststoffgehalte ab etwa 1 Vol.-%, Ziel ist der Feststoff. Nutsche, Kammerfilterpresse, Trommel-, Band- und Scheibenfilter, Filterzentrifugen, <strong>CVSF</strong>.</td></tr>
+      <tr><td><strong>Tiefenfiltration</strong> (Klärfiltration)</td><td>Abscheidung im Inneren eines dicken Mediums durch Sperr-, Trägheits-, Diffusions- und Haftmechanismen. Partikel können deutlich kleiner als die Poren sein.</td><td>Sehr geringe Feststoffgehalte, Ziel ist das klare Filtrat. Sandfilter, Tiefenfilterschichten, Wickelkerzen.</td></tr>
+      <tr><td><strong>Oberflächen- bzw. Siebfiltration</strong> ohne Kuchen</td><td>Partikel, die größer als die Poren sind, werden an der Oberfläche zurückgehalten; die Poren verblocken nach und nach.</td><td>Definierte Rückhaltung bei geringer Feststofffracht. Sterilfiltration 0,2 µm, Siebe, Membranen im Dead-End-Betrieb.</td></tr>
+      <tr><td><strong>Querstromfiltration</strong> (Crossflow)</td><td>Die Überströmung der Membran begrenzt die Deckschicht; es stellt sich ein stationärer Fluss ein statt eines wachsenden Kuchens.</td><td>Aufkonzentrieren, Klären, Diafiltration. Crossflow-MF und -UF in Platten-, Rohr- oder Hohlfasermodulen.</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>Filtration nach Triebkraft</caption>
+    <thead><tr><th>Triebkraft</th><th>Größenordnung</th><th>Apparate</th></tr></thead>
+    <tbody>
+      <tr><td>Schwerkraft (hydrostatisch)</td><td>einige mbar bis etwa 0,1 bar</td><td>Sandfilter, Siebe</td></tr>
+      <tr><td>Vakuum</td><td>theoretisch maximal 1 bar abzüglich Dampfdruck der Flüssigkeit, praktisch etwa 0,5–0,9 bar</td><td>Nutsche, Trommel-, Band-, Scheibenfilter, CVSF</td></tr>
+      <tr><td>Überdruck</td><td>einige bar bis über 10 bar</td><td>Drucknutsche, Kammer- und Membranfilterpresse, Kerzenfilter</td></tr>
+      <tr><td>Zentrifugalkraft</td><td>Hunderte bis Tausende g, erzeugen den hydraulischen Druck im Kuchen</td><td>Schäl-, Schub-, Siebschnecken-, Stülpfilterzentrifuge</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>Diagnose aus der Filtrationskurve: die Blockierungsgesetze nach Hermia</h4>
+    <p>Welcher Mechanismus gerade abläuft, lässt sich aus einem einfachen Nutschenversuch ablesen. Hermia (1982) hat die klassischen Verblockungsmodelle in einer Gleichung zusammengefasst:</p>
+    <div class="eq center" style="border-left-color:var(--oxblood)">
+      <span class="m">
+        <span class="fr"><span class="n">d<sup>2</sup>t</span><span class="d">dV<sup>2</sup></span></span>
+        = K ·
+        <span class="fr"><span class="n">dt</span><span class="d">dV</span></span><sup>n</sup>
+      </span>
+    </div>
+    <table style="margin-bottom:10px">
+      <thead><tr><th>Exponent <span class="m">n</span></th><th>Mechanismus</th></tr></thead>
+      <tbody>
+        <tr><td><span class="m">n = 2</span></td><td>vollständige Porenverblockung: jedes Partikel verschließt eine Pore</td></tr>
+        <tr><td><span class="m">n = 1,5</span></td><td>Standardverblockung: Porenverengung im Inneren (Tiefenfiltration)</td></tr>
+        <tr><td><span class="m">n = 1</span></td><td>Zwischenverblockung: Partikel lagern sich auch auf bereits abgeschiedenen ab</td></tr>
+        <tr><td><span class="m">n = 0</span></td><td>Kuchenfiltration: <span class="m">t ⁄ V</span> linear in <span class="m">V</span> (Ruth-Gleichung, Auswertung nach VDI 2762-2)</td></tr>
+      </tbody>
+    </table>
+    <p>Doppellogarithmisch aufgetragen liefert die Steigung direkt <span class="m">n</span>. Bei Nanopartikeln auf Membranen beginnt der Verlauf typischerweise mit <span class="m">n &gt; 0</span> und geht erst in <span class="m">n = 0</span> über, wenn ein geschlossener Kuchen entstanden ist. <strong>So lässt sich im Nutschenversuch prüfen, ob überhaupt Kuchenfiltration vorliegt</strong>, bevor ein Kuchenwiderstand ausgewertet wird.</p>
+  </div>
+</section>
+
+<!-- ============ B·02 ============ -->
+<section id="b02">
+  <div class="shead"><span class="snum">B·02</span><h2>Das Trennspektrum und seine Cut-offs</h2></div>
+  <p class="lede">Eingeteilt wird nach der Größe der zurückgehaltenen Spezies. Die Grenzen sind fließend und unterscheiden sich je nach Quelle etwa um den Faktor 2. Fahre mit der Maus über die Balken.</p>
+
+  <div class="fig">
+    <p class="figtitle">Trennspektrum der Fest-Flüssig- und Membranverfahren</p>
+    <svg id="spectrum" viewBox="0 0 760 360" role="img" aria-label="Logarithmische Größenskala von 0,1 nm bis 1 mm mit den Bereichen von Umkehrosmose, Nanofiltration, Ultrafiltration, Mikrofiltration und Kuchenfiltration"></svg>
+    <p class="figcap">Logarithmische Größenachse. Rot markiert: das Nanopartikel-Projekt (100–300 nm) und die bisher im CVSF verarbeiteten Kristallfraktionen. Dazwischen liegen drei Größenordnungen.</p>
+  </div>
+
+  <table>
+    <caption>Die Membranverfahren im Vergleich zur Kuchenfiltration</caption>
+    <thead><tr><th>Verfahren</th><th>Trenngrenze</th><th>Spezifiziert über</th><th>Mechanismus</th><th>Typischer Druck</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Kuchenfiltration</strong></td><td>ab etwa 1 µm, praktisch meist &gt; 5–10 µm</td><td>Partikelgröße, Kuchenwiderstand</td><td>Kuchen als Trennschicht, Porenströmung</td><td>&lt; 1 bar (Vakuum) bis über 10 bar</td></tr>
+      <tr><td><strong>Mikrofiltration</strong> (MF)</td><td>ca. 0,1–10 µm</td><td>nominelle Porengröße in µm</td><td>Siebeffekt, Porenströmung</td><td>0,1–2 bar</td></tr>
+      <tr><td><strong>Ultrafiltration</strong> (UF)</td><td>ca. 2–100 nm</td><td>Trenngrenze MWCO, etwa 1–1000 kDa</td><td>Siebeffekt, Porenströmung</td><td>1–10 bar</td></tr>
+      <tr><td><strong>Nanofiltration</strong> (NF)</td><td>ca. 1 nm</td><td>MWCO etwa 200–1000 Da, Rückhalt mehrwertiger Ionen</td><td>Sieb- und Ladungseffekt (Donnan)</td><td>5–40 bar</td></tr>
+      <tr><td><strong>Umkehrosmose</strong> (RO)</td><td>&lt; 1 nm, keine Poren</td><td>Salzrückhalt, NaCl &gt; 99 %</td><td>Lösungs-Diffusion durch dichte Membran</td><td>10–100 bar</td></tr>
+    </tbody>
+  </table>
+
+  <p>Die <strong>MWCO</strong> (molecular weight cut-off) ist die Molmasse eines Testmoleküls, meist Dextran oder PEG, das zu 90 % zurückgehalten wird. Sie ist eine Kennzahl, kein Porendurchmesser. Auch die „0,2 µm“ einer Mikrofiltrationsmembran sind eine Rückhaltebewertung (Bakterienrückhalt), keine gemessene Porenweite.</p>
+
+  <div class="note">
+    <h4>Warum der Druck nach unten hin so stark steigt</h4>
+    <p><strong>Erstens Hagen-Poiseuille.</strong> Bei gleicher Porosität sinkt der Fluss durch eine Pore mit <span class="m">d<sup>2</sup></span>. Eine Dekade kleinere Poren verlangt bei gleichem Fluss die hundertfache Druckdifferenz. Das ist dieselbe Skalierung wie bei Carman-Kozeny in Teil A.</p>
+    <p><strong>Zweitens der osmotische Druck.</strong> Werden gelöste Stoffe zurückgehalten (NF, RO), muss die Triebkraft zusätzlich deren osmotischen Druck überwinden. Nach van ’t Hoff gilt <span class="m">π = i · c · R · T</span>; für Meerwasser mit etwa 0,6 mol L<sup>−1</sup> NaCl (<span class="m">i = 2</span>) ergibt das rund 30 bar. Wirksam ist nur <span class="m">Δp − Δπ</span>.</p>
+  </div>
+
+  <div class="note">
+    <h4>Wo die Grenze physikalisch sauber liegt</h4>
+    <p>Die Porengröße allein trennt Filtration und Membranverfahren nicht. Physikalisch sauber wird die Grenze erst dort, wo der Transportmechanismus wechselt:</p>
+    <p><strong>Kuchenfiltration, MF und UF</strong> sind Porenströmung und gehorchen Darcy mit Widerständen in Reihe. Für eine Membran mit Deckschicht lautet das Widerstandsmodell</p>
+    <div class="eq center" style="border-left-color:var(--oxblood)">
+      <span class="m">J =
+        <span class="fr"><span class="n">TMP</span><span class="d">η · (R<sub>m</sub> + R<sub>c</sub>)</span></span>
+      </span>
+    </div>
+    <p>und das ist formal identisch mit der Filtergleichung aus A·02, <span class="m">R<sub>ges</sub> = r<sub>c</sub> h<sub>c</sub> + R<sub>m</sub></span>. <strong>Diese drei unterscheiden sich in Apparat und Ziel, nicht in der Physik.</strong></p>
+    <p><strong>Umkehrosmose</strong> dagegen hat keine Poren im hydrodynamischen Sinn. Wasser löst sich in der Membran und diffundiert hindurch; der Wasserfluss folgt <span class="m">J<sub>w</sub> = A · (Δp − Δπ)</span>. <strong>Hier wechselt die Physik.</strong> Die Nanofiltration liegt dazwischen.</p>
+  </div>
+</section>
+
+<!-- ============ B·03 ============ -->
+<section id="b03">
+  <div class="shead"><span class="snum">B·03</span><h2>Kuchenfiltration oder Membranverfahren?</h2></div>
+  <p class="lede">Nach der Porengröße liegt die Abtrennung von 100–300 nm in der Mikrofiltration, die formal zu den Membranverfahren zählt. Der eigentliche Unterschied liegt aber im Wirkprinzip und im Ziel.</p>
+
+  <div class="fig">
+    <p class="figtitle">Dead-End gegen Crossflow</p>
+    <svg viewBox="0 0 720 230" role="img" aria-label="Schema: links Dead-End-Filtration mit wachsendem Kuchen auf dem Filtermedium, rechts Crossflow-Filtration mit tangentialer Überströmung und dünner Deckschicht">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#16232B"/>
+        </marker>
+        <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+          <rect width="9" height="9" fill="#E2E9ED"/>
+          <circle cx="4.5" cy="4.5" r="3.3" fill="#9FB3C0"/>
+        </pattern>
+        <pattern id="medium" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="#4C6070"/>
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#16232B" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#16232B">
+        <!-- Dead-End -->
+        <text x="180" y="18" text-anchor="middle" font-weight="700" font-size="11" letter-spacing="1.4">DEAD-END · KUCHENFILTRATION</text>
+        <rect x="40" y="32" width="280" height="68" fill="#F4F7F8" stroke="#C3CDD3"/>
+        <text x="56" y="56" fill="#4C6070">Suspension</text>
+        <line x1="180" y1="40" x2="180" y2="92" stroke="#16232B" stroke-width="2" marker-end="url(#ah)"/>
+        <rect x="40" y="100" width="280" height="40" fill="url(#dots)"/>
+        <rect x="118" y="111" width="124" height="18" fill="#FFFFFF" opacity=".88"/>
+        <text x="180" y="124" text-anchor="middle" font-size="11.5">Kuchen = trennt, wächst</text>
+        <rect x="40" y="140" width="280" height="9" fill="url(#medium)"/>
+        <text x="44" y="166" font-size="11" fill="#4C6070">Filtermedium</text>
+        <line x1="120" y1="152" x2="120" y2="192" stroke="#2E75A8" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="180" y1="152" x2="180" y2="192" stroke="#2E75A8" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="240" y1="152" x2="240" y2="192" stroke="#2E75A8" stroke-width="2" marker-end="url(#ah)"/>
+        <text x="180" y="214" text-anchor="middle" fill="#4C6070">Filtrat · Produkt: Feststoff</text>
+
+        <!-- Crossflow -->
+        <text x="540" y="18" text-anchor="middle" font-weight="700" font-size="11" letter-spacing="1.4">CROSSFLOW · MEMBRANFILTRATION</text>
+        <rect x="400" y="32" width="280" height="98" fill="#F4F7F8" stroke="#C3CDD3"/>
+        <line x1="412" y1="76" x2="666" y2="76" stroke="#16232B" stroke-width="2" marker-end="url(#ah)"/>
+        <text x="412" y="64" fill="#4C6070">Feed</text>
+        <text x="668" y="64" text-anchor="end" fill="#4C6070">Retentat</text>
+        <text x="540" y="100" text-anchor="middle" font-size="11" fill="#4C6070">Überströmung begrenzt die Deckschicht</text>
+        <rect x="400" y="130" width="280" height="10" fill="url(#dots)"/>
+        <rect x="400" y="140" width="280" height="9" fill="url(#medium)"/>
+        <text x="404" y="166" font-size="11" fill="#4C6070">Membran</text>
+        <line x1="480" y1="152" x2="480" y2="192" stroke="#2E75A8" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="540" y1="152" x2="540" y2="192" stroke="#2E75A8" stroke-width="2" marker-end="url(#ah)"/>
+        <line x1="600" y1="152" x2="600" y2="192" stroke="#2E75A8" stroke-width="2" marker-end="url(#ah)"/>
+        <text x="540" y="214" text-anchor="middle" fill="#4C6070">Permeat · Produkt: Permeat oder Konzentrat</text>
+      </g>
+    </svg>
+  </div>
+
+  <table>
+    <caption>Kuchenfiltration gegen Membranfiltration</caption>
+    <thead><tr><th>Merkmal</th><th>Kuchenfiltration (klassisch)</th><th>Membranfiltration</th></tr></thead>
+    <tbody>
+      <tr><td>Trennendes Element</td><td>der Kuchen; das Medium nur in der Anfangsphase</td><td>die Membran über die gesamte Laufzeit (Siebeffekt)</td></tr>
+      <tr><td>Kuchen</td><td>erwünscht, ist das Produkt</td><td>unerwünscht (Fouling, Konzentrationspolarisation)</td></tr>
+      <tr><td>Betriebsweise</td><td>Dead-End</td><td>meist Crossflow</td></tr>
+      <tr><td>Produkt</td><td>Feststoff: gewaschen, entfeuchtet, ausgetragen</td><td>Permeat und/oder aufkonzentriertes Retentat (Suspension)</td></tr>
+      <tr><td>Medium</td><td>Poren dürfen größer als die Partikel sein (Brückenbildung)</td><td>definierte, „absolute“ Rückhaltung</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Konzentrationspolarisation</strong> ist die reversible Anreicherung zurückgehaltener Stoffe in einer Grenzschicht vor der Membran; sie verschwindet, wenn der Druck weggenommen wird. <strong>Fouling</strong> ist Ablagerung oder Adsorption auf und in der Membran und ist teilweise irreversibel. Beide sind aus Sicht der Membrantechnik Störungen. In der Kuchenfiltration ist der Kuchen dagegen das Produkt.</p>
+
+  <div class="note">
+    <h4>Die Einordnung für den CVSF mit Membran</h4>
+    <p>Ein CVSF mit eingesetzter Membran ist am treffendsten eine <strong>Kuchenfiltration mit Mikrofiltrationsmembran als Filtermedium</strong> (englisch „dead-end microfiltration“ oder „membrane-supported cake filtration“). Begrifflich bleibt das mechanische Fest-Flüssig-Trennung, solange ein Kuchen bewusst gebildet und als Produkt ausgetragen wird.</p>
+    <p><strong>Verwechslungsgefahr:</strong> Die „Membranfilterpresse“ ist eine Kammerfilterpresse mit elastischen Pressmembranen, mit denen der Kuchen nach der Filtration ausgepresst wird. Mit Filtermembranen hat sie nichts zu tun.</p>
+  </div>
+</section>
+
+<!-- ============ B·04 ============ -->
+<section id="b04">
+  <div class="shead"><span class="snum">B·04</span><h2>Filtermedien für 100–300 nm</h2></div>
+  <p class="lede">Glasfritten scheiden aus. Für Primärpartikel dieser Größe sind Porenweiten von etwa 0,05–0,2 µm nötig.</p>
+
+  <table>
+    <thead><tr><th>Medium</th><th>Porenweite</th><th>Eignung</th></tr></thead>
+    <tbody>
+      <tr><td>Glasfritte (P1.6 / Por. 5)</td><td>1–1,6 µm</td><td>nur bei µm-Agglomeraten oder sicherer Brückenbildung; Filtrat anfangs trüb</td></tr>
+      <tr><td>Polymermembranen (PTFE, PVDF, PES, Nylon, MCE, regenerierte Cellulose)</td><td>0,05–0,2 µm</td><td>geeignet; PTFE und PVDF am lösemittelbeständigsten, PES verträgt viele aprotische Lösemittel nicht</td></tr>
+      <tr><td>Kernspurmembran (Polycarbonat)</td><td>definiert, zylindrisch</td><td>reine Oberflächenabscheidung, gut für Modellversuche; dünn und empfindlich</td></tr>
+      <tr><td>Anodisches Aluminiumoxid</td><td>20–200 nm</td><td>sehr enge Porenverteilung, aber spröde</td></tr>
+      <tr><td>Keramische Membran (Al<sub>2</sub>O<sub>3</sub>, TiO<sub>2</sub>, ZrO<sub>2</sub> auf Sinterträger)</td><td>0,05–0,2 µm</td><td>naheliegendster Fritten-Ersatz: starr, abriebfest, lösemittel- und temperaturbeständig, rückspülbar. Nachteile: Abdichtung, Kosten, Reinigung</td></tr>
+      <tr><td>Glasfaser- bzw. Tiefenfilter</td><td>ca. 0,7 µm</td><td>eher ungeeignet: Tiefenabscheidung, schlecht regenerierbar</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>Drei Punkte speziell für den CVSF</h4>
+    <p><strong>Abrieb.</strong> Die Schnecke fördert über die Medienoberfläche. Weiche Polymermembranen halten das nur mit ausreichendem Spalt aus.</p>
+    <p><strong>Stützung.</strong> Eine Membran kann auf die vorhandene Fritte gelegt und am Rand eingespannt werden. Die Fritte dient dann als Stützschicht.</p>
+    <p><strong>Benetzung.</strong> Hydrophobe Membranen lassen wässrige Phasen unter Vakuum nicht durch. Der Grund ist der Flüssigkeitseintrittsdruck, siehe <a class="xref" href="#c07">C·07</a>.</p>
+  </div>
+
+  <div class="note">
+    <h4>Vakuum reicht für die Membran, nicht für den Kuchen</h4>
+    <p>Mikrofiltration läuft typisch bei 0,1–2 bar Transmembrandruck; Vakuum-Filtrationshalter und 0,2-µm-Bottle-Top-Sterilfilter sind Alltagsbeispiele. Für Ultrafiltration wird Vakuum knapp, für Nanofiltration und Umkehrosmose reicht es nicht.</p>
+    <p>Der Widerstand der sauberen Membran ist gegenüber einem Nanopartikelkuchen praktisch vernachlässigbar. Reinwasserflüsse von 0,2-µm-Membranen liegen in der Größenordnung 10<sup>4</sup> L m<sup>−2</sup> h<sup>−1</sup> bar<sup>−1</sup>, also <span class="m">R<sub>m</sub> ≈ 10<sup>10</sup> m<sup>−1</sup></span>. Ein 1 mm hoher Kuchen aus 200-nm-Partikeln hat dagegen <span class="m">R<sub>c</sub> = h<sub>c</sub> ⁄ k ≈ 2,5 · 10<sup>13</sup> m<sup>−1</sup></span>. <strong>Den Fluss begrenzt der Kuchen, nicht das Medium</strong> — mit fast drei Größenordnungen Abstand.</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     TEIL C
+     ===================================================================== -->
+<div class="part" id="teil-c">
+  <p class="pl">Teil C</p>
+  <h2>Kapillarität und Entfeuchtung</h2>
+  <p>Der kapillare Eintrittsdruck ist die Schwelle, ab der ein Gas überhaupt in einen flüssigkeitsgesättigten Kuchen eindringt. Er entsteht aus denselben Größen wie der Kuchenwiderstand, aber mit anderem Exponenten.</p>
+</div>
+
+<!-- ============ C·01 ============ -->
+<section id="c01">
+  <div class="shead"><span class="snum">C·01</span><h2>Die Formel und ihre Parameter</h2></div>
+  <p class="lede">Erst die Formel mit allen Größen, dann die beiden Grenzflächengrößen γ und θ im Detail.</p>
+
+  <div class="eq center">
+    <span class="tag">Kapillarer Eintrittsdruck eines Filterkuchens (Wakeman 1976)</span>
+    <span class="m">p<sub>ce</sub> = k ·
+      <span class="fr"><span class="n">1 − ε</span><span class="d">ε</span></span> ·
+      <span class="fr"><span class="n">γ · cos θ</span><span class="d">d<sub>32</sub></span></span>
+    </span>
+  </div>
+  <p>mit <span class="m">k = 6</span> aus der Theorie für Kugelpackungen und <span class="m">k ≈ 4,6</span> aus der Messung nach Wakeman. Die Herleitung folgt in C·02.</p>
+
+  <table>
+    <caption>Formelzeichen</caption>
+    <thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead>
+    <tbody>
+      <tr><td><span class="m">p<sub>ce</sub></span></td><td>Kapillarer Eintrittsdruck (capillary entry pressure, auch threshold pressure): Gasdifferenzdruck, ab dem Gas in die größten Poren des gesättigten Kuchens eindringt</td><td>Pa</td></tr>
+      <tr><td><span class="m">k</span></td><td>Eintrittsdruckkoeffizient. Theoretisch 6 für Kugelpackungen, von Wakeman (1976) zu 4,6 gemessen; systemabhängig (C·02, Stufe 5)</td><td>–</td></tr>
+      <tr><td><span class="m">ε</span></td><td>Porosität des Kuchens: Porenvolumen durch Kuchenvolumen</td><td>–</td></tr>
+      <tr><td><span class="m">γ</span></td><td>Oberflächenspannung der Flüssigkeit gegen Gas (Grenzflächenspannung flüssig–gasförmig)</td><td>N m<sup>−1</sup> = J m<sup>−2</sup></td></tr>
+      <tr><td><span class="m">θ</span></td><td>Randwinkel (Benetzungs-, Kontaktwinkel) der Flüssigkeit auf dem Feststoff, gemessen durch die Flüssigkeit</td><td>°</td></tr>
+      <tr><td><span class="m">d<sub>32</sub></span></td><td>Sauterdurchmesser der Partikeln, der über <span class="m">S<sub>v</sub> = 6 ⁄ d<sub>32</sub></span> die spezifische Oberfläche festlegt (A·04)</td><td>m</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>γ · Oberflächenspannung</h4>
+    <p>γ ist die Grenzflächenspannung zwischen Flüssigkeit und Gas. Zwei gleichwertige Lesarten:</p>
+    <p><strong>Kraft pro Länge (N m<sup>−1</sup>).</strong> Entlang jeder Linie, die die Grenzfläche begrenzt, zieht die Oberfläche mit γ Newton pro Meter Linienlänge. So geht γ in die Kräftebilanz ein: Die Kontaktlinie am Porenrand hat die Länge π d, dort wirkt die Kraft π d γ.</p>
+    <p><strong>Energie pro Fläche (J m<sup>−2</sup>).</strong> Um einen Quadratmeter neue Oberfläche zu erzeugen, ist die Arbeit γ nötig. Diese Lesart braucht man für Energiebilanzen.</p>
+    <p><strong>Molekularer Ursprung.</strong> Ein Molekül im Inneren ist rundum von anziehenden Nachbarn umgeben, ein Molekül an der Oberfläche nur einseitig. Ihm fehlen Bindungspartner, es sitzt energetisch höher. Jede Flüssigkeit minimiert deshalb ihre Oberfläche.</p>
+    <table style="margin:6px 0 10px">
+      <thead><tr><th>Flüssigkeit (25 °C)</th><th>γ in mN m<sup>−1</sup></th></tr></thead>
+      <tbody>
+        <tr><td>Wasser</td><td>72 (Wasserstoffbrücken); bei 100 °C rund 59</td></tr>
+        <tr><td>Aceton</td><td>ca. 23</td></tr>
+        <tr><td>Ethanol</td><td>22</td></tr>
+        <tr><td>Isopropanol</td><td>ca. 22</td></tr>
+        <tr><td>Quecksilber (zum Vergleich)</td><td>ca. 485</td></tr>
+      </tbody>
+    </table>
+    <p>γ sinkt mit steigender Temperatur. Tenside senken γ stark, was bei Nanosuspensionen mit Stabilisatoren zählt. Gemessen wird γ mit Wilhelmy-Platte, Du-Noüy-Ring oder hängendem Tropfen.</p>
+  </div>
+
+  <div class="note">
+    <h4>θ · Randwinkel (Benetzungswinkel)</h4>
+    <p>θ ist der Winkel an der Dreiphasen-Kontaktlinie zwischen Feststoffoberfläche und Flüssigkeit-Gas-Grenzfläche, <strong>gemessen durch die Flüssigkeit</strong>. Er ergibt sich aus dem Kräftegleichgewicht der drei Grenzflächenspannungen, der Young-Gleichung:</p>
+    <div class="eq center" style="border-left-color:var(--oxblood)">
+      <span class="m">γ · cos θ = γ<sub>SG</sub> − γ<sub>SL</sub></span>
+    </div>
+    <p>mit <span class="m">γ<sub>SG</sub></span> für die Grenzfläche Feststoff–Gas und <span class="m">γ<sub>SL</sub></span> für Feststoff–Flüssigkeit. Das Produkt <span class="m">γ cos θ</span> heißt <strong>Adhäsionsspannung</strong>. Die eigentliche Triebkraft ist also der Energiegewinn, wenn Flüssigkeit statt Gas die Feststoffoberfläche bedeckt. Deshalb steht in jeder Kapillarformel <span class="m">γ cos θ</span> und nie γ allein: Eine Flüssigkeit mit hohem γ, die schlecht benetzt, kann einen kleineren Eintrittsdruck erzeugen als eine mit niedrigem γ, die vollständig benetzt.</p>
+  </div>
+
+  <table>
+    <caption>Wertebereiche von θ und das Vorzeichen von cos θ</caption>
+    <thead><tr><th>θ</th><th>cos θ</th><th>Benetzung</th><th>Folge für Pore und Kuchen</th></tr></thead>
+    <tbody>
+      <tr><td><span class="m">θ = 0°</span></td><td>1</td><td>vollständig benetzend</td><td>Maximaler Eintrittsdruck. Ungünstigster Fall für die Entfeuchtung und Annahme in allen Abschätzungen dieses Lernblatts.</td></tr>
+      <tr><td><span class="m">0° &lt; θ &lt; 90°</span></td><td>1 … 0, positiv</td><td>benetzend (bei Wasser: hydrophil)</td><td>Die Pore saugt die Flüssigkeit an. Gas braucht den Druck <span class="m">p<sub>ce</sub></span> bzw. den Bubble Point, um einzudringen. <span class="m">p<sub>ce</sub></span> sinkt mit wachsendem θ.</td></tr>
+      <tr><td><span class="m">θ = 90°</span></td><td>0</td><td>neutral</td><td><strong>Vorzeichengrenze.</strong> Ebener Meniskus, kein Kapillardruck. Weder Gas noch Flüssigkeit werden gesperrt.</td></tr>
+      <tr><td><span class="m">90° &lt; θ &lt; 180°</span></td><td>0 … −1, negativ</td><td>nicht benetzend (bei Wasser: hydrophob)</td><td>Die Pore stößt die Flüssigkeit ab. Jetzt braucht die <em>Flüssigkeit</em> Druck, um einzudringen: der Flüssigkeitseintrittsdruck (LEP, C·07). Gas dringt ohne Schwelle ein.</td></tr>
+      <tr><td><span class="m">θ → 180°</span></td><td>−1</td><td>vollständig nicht benetzend</td><td>Grenzfall. Quecksilber auf den meisten Feststoffen liegt bei etwa 130–140°; darauf beruht die Quecksilberporosimetrie, die genau das LEP-Prinzip nutzt.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fig" id="cos-widget">
+    <p class="figtitle">cos θ über dem Randwinkel</p>
+    <div class="legend"><span><i style="border-color:var(--c1)"></i>cos θ = Faktor auf den Kapillardruck</span><span><i class="dash" style="border-color:var(--ink-soft)"></i>θ = 90°, Vorzeichenwechsel</span></div>
+    <svg id="cos-chart" viewBox="0 0 680 260" role="img" aria-label="Kosinus des Randwinkels von 0 bis 180 Grad mit Vorzeichenwechsel bei 90 Grad"></svg>
+    <p class="figcap">Links von 90° (blau hinterlegt) braucht Gas Druck, rechts davon (rot hinterlegt) die Flüssigkeit. Fahre mit der Maus über die Kurve.</p>
+  </div>
+
+  <div class="note">
+    <h4>Wann θ wirklich zählt</h4>
+    <p><strong>Unter etwa 30° kaum.</strong> cos 20° = 0,94, cos 30° = 0,87. Der Eintrittsdruck ändert sich um weniger als 15 %. Flüssigkeiten mit niedriger Oberflächenspannung wie Ethanol oder Aceton benetzen die meisten Feststoffe nahezu vollständig; θ = 0° ist dann eine gute, konservative Annahme.</p>
+    <p><strong>Ab etwa 60° deutlich.</strong> cos 60° = 0,50, cos 75° = 0,26. Der Eintrittsdruck halbiert bzw. viertelt sich.</p>
+    <p><strong>Kritisch um 90°, etwa 70–110°.</strong> Hier entscheiden kleine Änderungen, etwa eine Verunreinigung, ein Tensid oder eine Oberflächenbehandlung, über das Vorzeichen. Aus „Gas braucht Druck“ wird „Flüssigkeit braucht Druck“. Das ist der Bereich, in dem hydrophilisiertes PTFE oder ein Vorbenetzen mit Alkohol den Unterschied macht.</p>
+    <p><strong>Randwinkelhysterese.</strong> Der Randwinkel einer vorrückenden Flüssigkeit (θ<sub>a</sub>, advancing) ist größer als der einer zurückweichenden (θ<sub>r</sub>, receding). Bei der Entfeuchtung verdrängt Gas die Flüssigkeit, der Meniskus weicht zurück, also zählt θ<sub>r</sub>. Beim Benetzen, bei der Imbibition und beim LEP rückt die Flüssigkeit vor, also zählt θ<sub>a</sub>. Folge für die Kapillardruckkurve: <a class="xref" href="#c06">C·06</a>.</p>
+  </div>
+</section>
+
+<!-- ============ C·02 ============ -->
+<section id="c02">
+  <div class="shead"><span class="snum">C·02</span><h2>Herleitung: vom Meniskus zum Eintrittsdruck</h2></div>
+  <p class="lede">Fünf Stufen, analog zur Carman-Kozeny-Leiter in A·03. Stufe 4 benutzt exakt denselben hydraulischen Radius. Der neu eingeführte Term ist rot.</p>
+
+  <ol class="ladder">
+    <li class="rung">
+      <span class="step">1</span>
+      <div class="body">
+        <h3>Kräftebilanz an einer Zylinderpore</h3>
+        <div class="fig" style="margin-bottom:14px">
+          <p class="figtitle">Kräftebilanz am Meniskus</p>
+          <svg viewBox="0 0 680 400" role="img" aria-label="Längsschnitt einer Pore vom Durchmesser d: unten Flüssigkeit, oben Gas, gekrümmter Meniskus. Am Meniskusrand wirkt die Oberflächenspannung gamma unter dem Randwinkel theta, ihre axiale Komponente gamma cos theta zieht nach oben. Von oben drückt die Druckdifferenz auf den Querschnitt.">
+            <defs>
+              <marker id="mk-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#16232B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+              <marker id="mk-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#B8323F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+              <marker id="mk-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0C447C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+            </defs>
+            <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#16232B">
+              <path d="M270 380 L270 190 A91.4 91.4 0 0 0 410 190 L410 380 Z" fill="#BFD6E6"/>
+              <path d="M270 190 A91.4 91.4 0 0 0 410 190" fill="none" stroke="#2E75A8" stroke-width="2.5"/>
+              <rect x="230" y="40" width="40" height="340" fill="#C3CDD3" stroke="#4C6070" stroke-width="0.8"/>
+              <rect x="410" y="40" width="40" height="340" fill="#C3CDD3" stroke="#4C6070" stroke-width="0.8"/>
+              <line x1="315" y1="72" x2="315" y2="208" stroke="#16232B" stroke-width="1.5" marker-end="url(#mk-ink)"/>
+              <line x1="340" y1="72" x2="340" y2="212" stroke="#16232B" stroke-width="1.5" marker-end="url(#mk-ink)"/>
+              <line x1="365" y1="72" x2="365" y2="208" stroke="#16232B" stroke-width="1.5" marker-end="url(#mk-ink)"/>
+              <line x1="270" y1="190" x2="225" y2="136" stroke="#B8323F" stroke-width="2.5" marker-end="url(#mk-red)"/>
+              <line x1="410" y1="190" x2="455" y2="136" stroke="#B8323F" stroke-width="2.5" marker-end="url(#mk-red)"/>
+              <line x1="277" y1="190" x2="277" y2="138" stroke="#B8323F" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#mk-red)"/>
+              <path d="M270 216 A26 26 0 0 0 286.7 209.9" fill="none" stroke="#B8323F" stroke-width="1.5"/>
+              <text x="284" y="238" font-size="16" font-weight="700" fill="#0C447C" font-family="Georgia, serif">θ</text>
+              <text x="214" y="130" text-anchor="end" font-size="16" font-weight="700" fill="#B8323F" font-family="Georgia, serif">γ</text>
+              <text x="222" y="178" text-anchor="end" font-size="13" fill="#B8323F">γ · cos θ</text>
+              <line x1="273" y1="350" x2="407" y2="350" stroke="#0C447C" stroke-width="1" marker-start="url(#mk-blue)" marker-end="url(#mk-blue)"/>
+              <text x="340" y="340" text-anchor="middle" font-size="16" font-weight="700" fill="#0C447C" font-family="Georgia, serif">d</text>
+              <g stroke="#4C6070" stroke-width="0.8" stroke-dasharray="3 3">
+                <line x1="404" y1="100" x2="494" y2="100"/>
+                <line x1="404" y1="196" x2="494" y2="196"/>
+                <line x1="404" y1="290" x2="494" y2="290"/>
+                <line x1="450" y1="370" x2="494" y2="370"/>
+              </g>
+              <g font-size="13" fill="#4C6070">
+                <text x="500" y="104">Gas, Druck p<tspan dy="4" font-size="10">G</tspan></text>
+                <text x="500" y="200">Meniskus</text>
+                <text x="500" y="294">Flüssigkeit, Druck p<tspan dy="4" font-size="10">L</tspan></text>
+                <text x="500" y="374">Porenwand</text>
+                <text x="60" y="230" font-size="12">θ: gemessen durch</text>
+                <text x="60" y="246" font-size="12">die Flüssigkeit</text>
+              </g>
+            </g>
+          </svg>
+          <p class="figcap">Rot: Oberflächenspannung am Meniskusrand und ihre axiale Komponente. Schwarz: Druckdifferenz von der Gasseite auf den Querschnitt. Die Querkomponenten γ sin θ heben sich über den Umfang auf.</p>
+        </div>
+        <p><strong>Benetzungskraft (rot).</strong> An der Kontaktlinie von Flüssigkeit, Gas und Wand zieht die Oberflächenspannung γ entlang der Grenzfläche, im Randwinkel θ zur Wand. Für die Bilanz entlang der Porenachse zählt nur die Komponente <span class="m">γ cos θ</span>. Da γ eine Kraft pro Länge ist, wirkt sie entlang der gesamten Kontaktlinie, also am Umfang π d.</p>
+        <p><strong>Druckkraft (schwarz).</strong> Der Gasdruck <span class="m">p<sub>G</sub></span> drückt von oben, der Flüssigkeitsdruck <span class="m">p<sub>L</sub></span> hält von unten dagegen. Die Differenz Δp wirkt auf die Querschnittsfläche π d² ⁄ 4.</p>
+        <div class="eq">
+          <span class="m">π d · γ <span class="hot">cos θ</span> = (p<sub>G</sub> − p<sub>L</sub>) · <span class="op">π d<sup>2</sup> ⁄ 4</span>
+            &nbsp;⟹&nbsp; Δp<sub>k</sub> =
+            <span class="fr"><span class="n">4 γ cos θ</span><span class="d">d</span></span>
+          </span>
+        </div>
+        <p>Der Umfang wächst linear mit d, die Fläche quadratisch, deshalb bleibt ein d im Nenner. Das ist der Laplace-Druck einer zylindrischen Pore. Bei θ &lt; 90° saugt die Pore die Flüssigkeit an; erst wenn der Gasdruck diesen Wert übersteigt, wird der Meniskus nach unten gedrückt und die Pore entleert. Zahlenbeispiel: Wasser (72 mN m<sup>−1</sup>, θ = 0°) in einer 1-µm-Pore ergibt rund 2,9 bar.</p>
+        <p>Im Ullmann steht die Gleichung genau in dieser Form mit dem <strong>Porenhals</strong>: <span class="m">p<sub>ce</sub> = 4 γ cos θ ⁄ d<sub>Porenhals</sub></span>. Beim Entleeren bestimmt die engste Stelle der Pore die Schwelle. Für das Wiederaufsaugen (Imbibition) steht dort dieselbe Form mit dem Durchmesser der Porentaille, also der weitesten Stelle. Warum das so ist und was daraus für das Entfeuchtungsdiagramm folgt: <a class="xref" href="#c06">C·06</a>.</p>
+      </div>
+    </li>
+
+    <li class="rung">
+      <span class="step">2</span>
+      <div class="body">
+        <h3>Gegenprobe mit Young-Laplace</h3>
+        <span class="swap">allgemeine Krümmung</span>
+        <p>Allgemein gilt für eine gekrümmte Grenzfläche <span class="m">Δp = γ · (1⁄R<sub>1</sub> + 1⁄R<sub>2</sub>)</span>. Ein kugelförmiger Meniskus in einer Pore vom Radius <span class="m">r</span> hat <span class="m">R<sub>1</sub> = R<sub>2</sub> = r ⁄ cos θ</span>:</p>
+        <div class="eq">
+          <span class="m">Δp<sub>k</sub> = <span class="fr"><span class="n">2 γ cos θ</span><span class="d">r</span></span> = <span class="fr"><span class="n">4 γ cos θ</span><span class="d">d</span></span></span>
+        </div>
+        <p>Beide Wege liefern dasselbe. Die Kräftebilanz ist an der Tafel schneller.</p>
+      </div>
+    </li>
+
+    <li class="rung">
+      <span class="step">3</span>
+      <div class="body">
+        <h3>Beliebiger Querschnitt: der hydraulische Radius erscheint</h3>
+        <span class="swap">d → r<sub>h</sub></span>
+        <p>Mit Umfang <span class="m">U</span> und Fläche <span class="m">A</span> lautet die Kräftebilanz <span class="m">U · γ cos θ = Δp<sub>k</sub> · A</span>. Das Verhältnis <span class="m">A ⁄ U</span> ist der hydraulische Radius:</p>
+        <div class="eq">
+          <span class="m">Δp<sub>k</sub> = γ cos θ ·
+            <span class="fr"><span class="n">U</span><span class="d">A</span></span> =
+            <span class="fr"><span class="n">γ cos θ</span><span class="d"><span class="hot">r<sub>h</sub></span></span></span>
+          </span>
+        </div>
+        <p>Für den Kreis ist <span class="m">r<sub>h</sub> = d ⁄ 4</span>, die Gleichung aus Stufe 1 folgt sofort. Diese Stufe ist nötig, weil sich der Porenhals im Kuchen nicht messen lässt, der hydraulische Radius aber schon.</p>
+      </div>
+    </li>
+
+    <li class="rung">
+      <span class="step">4</span>
+      <div class="body">
+        <h3>Übertragung auf den Kuchen</h3>
+        <span class="swap">r<sub>h</sub> → ε, S<sub>v</sub></span>
+        <p>Der hydraulische Radius eines Haufwerks ist aus A·03, Stufe 3 bekannt: <span class="m">r<sub>h</sub> = ε ⁄ [S<sub>v</sub> (1 − ε)]</span>. Eingesetzt:</p>
+        <div class="eq">
+          <span class="m">p<sub>ce</sub> = γ cos θ · <span class="hot">S<sub>v</sub></span> ·
+            <span class="fr"><span class="n"><span class="hot">1 − ε</span></span><span class="d"><span class="hot">ε</span></span></span>
+          </span>
+        </div>
+        <p>Hier sitzt wieder die spezifische Oberfläche. <strong>Sie ist die Ursache für beides: Widerstand und Kapillardruck.</strong></p>
+      </div>
+    </li>
+
+    <li class="rung">
+      <span class="step">5</span>
+      <div class="body">
+        <h3>Kugelansatz und der empirische Koeffizient nach Wakeman</h3>
+        <span class="swap">S<sub>v</sub> → 6 ⁄ d<sub>32</sub></span>
+        <div class="eq">
+          <span class="tag">Theorie für Kugelpackungen</span>
+          <span class="m">p<sub>ce,ideal</sub> = <span class="hot">6</span> ·
+            <span class="fr"><span class="n">1 − ε</span><span class="d">ε</span></span> ·
+            <span class="fr"><span class="n">γ cos θ</span><span class="d">d<sub>32</sub></span></span>
+          </span>
+        </div>
+        <div class="eq">
+          <span class="tag">Wakeman (1976), an Messungen angepasst</span>
+          <span class="m">p<sub>ce</sub> = <span class="hot">k</span> ·
+            <span class="fr"><span class="n">1 − ε</span><span class="d">ε</span></span> ·
+            <span class="fr"><span class="n">γ cos θ</span><span class="d">d<sub>m</sub></span></span>
+            &nbsp;&nbsp;mit&nbsp; k ≈ <span class="hot">4,6</span>
+          </span>
+        </div>
+        <p>Wakeman hat diese Form als Erweiterung der Young-Laplace-Gleichung eingeführt und für zufällig abgelagerte Kuchen aus vollständig benetzbarem Sand und Glaskugeln (cos θ = 1) den Koeffizienten <strong>k = 4,6</strong> gemessen. Puttock et al. (1986) fanden bei der Vakuumentfeuchtung von Aluminiumoxidtrihydrat-Kuchen gute Übereinstimmung mit diesem Wert.</p>
+        <p><strong>k ist keine Naturkonstante.</strong> Hoşten und Şan (2002) haben Literaturwerte zusammengestellt:</p>
+        <table style="margin:4px 0 12px">
+          <thead><tr><th>System</th><th>k</th></tr></thead>
+          <tbody>
+            <tr><td>Kugelpackung, Theorie</td><td>6</td></tr>
+            <tr><td>Sand und Glaskugeln, zufällig abgelagert (Wakeman 1976)</td><td>4,6</td></tr>
+            <tr><td>enge Größenverteilungen (Schubert 1984)</td><td>6–8</td></tr>
+            <tr><td>breite Größenverteilungen (Schubert 1984)</td><td>1,9–14,5</td></tr>
+            <tr><td>Hämatitkonzentrat (Hoşten und Sastry 1989)</td><td>3,9</td></tr>
+            <tr><td>Kohle-Flotationskonzentrat (Condie et al. 1996)</td><td>0,83</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Wie man k einordnet.</strong> k fasst zusammen, wie stark eine reale Packung vom idealisierten Kapillarmodell abweicht: Porenhals gegenüber hydraulischem Radius, Packungsstruktur, Größenverteilung und Benetzung. Damit spielt k dieselbe Rolle wie die Kozeny-Konstante K = 5 in der 180 von Carman-Kozeny: Die Geometrie ist fest, der Vorfaktor empirisch.</p>
+        <p><strong>Offener Punkt.</strong> Wakeman verwendet eine mittlere Partikelgröße <span class="m">d<sub>m</sub></span>; welcher Mittelwert gemeint ist, geht aus der Sekundärquelle nicht hervor. Für die Herleitung über <span class="m">S<sub>v</sub></span> ist <span class="m">d<sub>32</sub></span> konsistent und wird in diesem Lernblatt durchgehend verwendet. Ob die 4,6 mit <span class="m">d<sub>32</sub></span> angepasst wurde, ist im Originalpaper zu prüfen.</p>
+        <p>Dieselbe Rechnung steckt in der Zeile <span class="m">p<sub>ce</sub> ∝ γ cos θ ⁄ d<sub>h</sub></span> in A·06: Mit <span class="m">d<sub>h</sub> = (2⁄3) · [ε ⁄ (1 − ε)] · d<sub>32</sub></span> ergibt <span class="m">4 γ cos θ ⁄ d<sub>h</sub></span> genau den Vorfaktor 6.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="note" style="margin-top:22px">
+    <h4>Quellen zu C·01 und C·02</h4>
+    <p>R. J. Wakeman: Vacuum dewatering and residual saturation of incompressible filter cakes. <em>Int. J. Miner. Process.</em> 3 (1976) 193–206. · S. J. Puttock et al.: Vacuum filtration and dewatering of alumina trihydrate. <em>Int. J. Miner. Process.</em> (1986). · Ç. Hoşten, O. Şan: Reassessment of correlations for the dewatering characteristics of filter cakes. <em>Minerals Engineering</em> 15 (2002) 347–353. · S. Ripperger, W. Gösele, C. Alt: Filtration, 1. Fundamentals. In: <em>Ullmann’s Encyclopedia of Industrial Chemistry</em>, Wiley-VCH, Abschnitt 4.1. · H. Schubert: <em>Kapillarität in porösen Feststoffsystemen</em>. Springer, 1982.</p>
+  </div>
+
+  <div class="note" style="margin-top:22px">
+    <h4>Quadratisch gegen linear — der wichtigste Vergleich in Teil C</h4>
+    <table style="margin:4px 0 12px">
+      <thead><tr><th>Größe</th><th>Abhängigkeit</th><th>Halbe Partikelgröße</th></tr></thead>
+      <tbody>
+        <tr><td>Kuchenwiderstand <span class="m">r<sub>c</sub></span></td><td><span class="m">∝ S<sub>v</sub><sup>2</sup> · (1 − ε)<sup>2</sup> ⁄ ε<sup>3</sup> ∝ 1 ⁄ d<sup>2</sup></span></td><td>vierfacher Widerstand</td></tr>
+        <tr><td>Eintrittsdruck <span class="m">p<sub>ce</sub></span></td><td><span class="m">∝ S<sub>v</sub> · (1 − ε) ⁄ ε ∝ 1 ⁄ d</span></td><td>doppelter Eintrittsdruck</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Warum der Unterschied?</strong> Der Widerstand ist Reibung: Wandfläche mal Scherrate, zwei Faktoren <span class="m">1⁄d</span> (siehe A·06). Der Kapillardruck ist reine Grenzflächengeometrie, Umfang durch Fläche, ein Faktor <span class="m">1⁄d</span>. Beide hängen am selben <span class="m">r<sub>h</sub></span>, die Permeabilität aber an <span class="m">r<sub>h</sub><sup>2</sup></span>.</p>
+  </div>
+</section>
+
+<!-- ============ C·03 ============ -->
+<section id="c03">
+  <div class="shead"><span class="snum">C·03</span><h2>Was in den Eintrittsdruck eingeht — und was nicht</h2></div>
+  <p class="lede"><strong>Definition:</strong> Der kapillare Eintrittsdruck ist die Druckdifferenz, die nötig ist, damit Gas in die größten Poren eines flüssigkeitsgesättigten Kuchens eindringt. Er entspricht dem Laplace-Druck in den Porenhälsen.</p>
+
+  <table>
+    <thead><tr><th>Einflussgröße</th><th>Wie sie eingeht</th><th>Konsequenz</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Partikelgröße</strong> <span class="m">d<sub>32</sub></span></td><td><span class="m">∝ 1 ⁄ d<sub>32</sub></span>, über <span class="m">S<sub>v</sub></span></td><td>Halbe Partikelgröße, doppelter Eintrittsdruck. Der Feinanteil dominiert, weil <span class="m">d<sub>32</sub></span> oberflächengewichtet ist (A·04).</td></tr>
+      <tr><td><strong>Porosität</strong> <span class="m">ε</span></td><td><span class="m">∝ (1 − ε) ⁄ ε</span></td><td>Von ε = 0,45 auf 0,40: Faktor 1,22 → 1,50, also +23 %. Deutlich schwächer als beim Widerstand.</td></tr>
+      <tr><td><strong>Oberflächenspannung</strong> <span class="m">γ</span></td><td>linear</td><td>Bei 25 °C: Wasser 72, Aceton etwa 23, Ethanol 22, Isopropanol 21–22 mN m<sup>−1</sup>. Eine Ethanolwäsche senkt <span class="m">p<sub>ce</sub></span> etwa um den Faktor 3.</td></tr>
+      <tr><td><strong>Randwinkel</strong> <span class="m">θ</span></td><td><span class="m">∝ cos θ</span></td><td>θ = 0° ist für die Entfeuchtung der ungünstigste Fall. Unter etwa 30° kaum relevant, ab 60° deutlich; bei θ &gt; 90° kehrt sich das Vorzeichen um. Wertebereiche: C·01, Membranen: C·07.</td></tr>
+      <tr><td><strong>Partikelform</strong></td><td>über <span class="m">S<sub>v</sub> = 6 ⁄ (ψ d<sub>V</sub>)</span></td><td>Nadeln und Plättchen haben bei gleichem Volumen mehr Oberfläche und damit höheren Eintrittsdruck. Der Effekt auf ε hängt von der Packung ab.</td></tr>
+      <tr><td><strong>Verteilungsbreite</strong></td><td>über <span class="m">d<sub>32</sub></span> und <span class="m">ε</span></td><td>Feinanteil füllt die Zwickel: kleineres <span class="m">d<sub>32</sub></span> und kleineres <span class="m">ε</span>, beides erhöht <span class="m">p<sub>ce</sub></span>.</td></tr>
+      <tr><td><strong>Temperatur</strong></td><td>über <span class="m">γ(T)</span></td><td>Wasser: 72 mN m<sup>−1</sup> bei 25 °C, rund 59 mN m<sup>−1</sup> bei 100 °C. Warmes Entfeuchten senkt <span class="m">p<sub>ce</sub></span> nur moderat.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>Was nicht eingeht: Viskosität und Kuchenhöhe</h4>
+    <p>Der Eintrittsdruck ist eine <strong>statische Gleichgewichtsschwelle</strong>. Viskosität <span class="m">η</span>, Kuchenhöhe <span class="m">h<sub>c</sub></span> und Permeabilität <span class="m">k</span> bestimmen nur, <em>wie schnell</em> sich oberhalb der Schwelle die Gleichgewichtssättigung einstellt. Das ist die Entfeuchtungskinetik; über Darcy skaliert die Entfeuchtungszeit grob mit <span class="m">ε · η · h<sub>c</sub><sup>2</sup> ⁄ (k · Δp)</span>.</p>
+    <p>Wer auf die Frage nach <span class="m">p<sub>ce</sub></span> die Viskosität nennt, hat Schwelle und Kinetik verwechselt. Diese Trennung ist eine gute Antwort, wenn nach der Rolle des Lösemittels bei der Entfeuchtung gefragt wird: <span class="m">γ</span> wirkt auf die Schwelle, <span class="m">η</span> auf die Geschwindigkeit, der Dampfdruck auf die anschließende Trocknung.</p>
+  </div>
+</section>
+
+<!-- ============ C·04 ============ -->
+<section id="c04">
+  <div class="shead"><span class="snum">C·04</span><h2>Wo der Eintrittsdruck entscheidet</h2></div>
+  <p class="lede">Unterhalb des kapillaren Eintrittsdrucks findet keine Entfeuchtung statt, nicht nur eine langsame. Der Kuchen bleibt vollständig gesättigt, S = 1.</p>
+
+  <table>
+    <thead><tr><th>Situation</th><th>Rolle des Eintrittsdrucks</th></tr></thead>
+    <tbody>
+      <tr><td>Mechanische Entfeuchtung durch Gasdifferenzdruck</td><td>Schwelle für jede Entsättigung. Erst oberhalb von <span class="m">p<sub>ce</sub></span> fällt die Kapillardruckkurve ab und Gas verdrängt Porenflüssigkeit.</td></tr>
+      <tr><td>Übergang Filtration → Waschen</td><td>Liegt das Vakuum über <span class="m">p<sub>ce</sub></span>, entsättigt der Kuchen bereits am Ende der Filtration. Steenweg et al. (2021) berichten für L-Alanin nach dem Filtrationsmodul einen Sättigungsgrad von 37–58 %, also bereits eine Entfeuchtung im CVSF.</td></tr>
+      <tr><td>Wasser gegen Ethanol</td><td>In Paper V wird die schwierigere Entfernung von Wasser gegenüber Ethanol auf den höheren Kapillardruck und den niedrigeren Dampfdruck des Wassers zurückgeführt. Der erste Teil ist <span class="m">γ</span> in <span class="m">p<sub>ce</sub></span>, der zweite gehört zur Trocknung.</td></tr>
+      <tr><td>Gasdurchsatz und Vakuumpumpe</td><td>Oberhalb von <span class="m">p<sub>ce</sub></span> strömt Gas durch die entleerten Poren. Dieser Gasstrom bestimmt die Pumpenauslegung und ist die Grundlage der vakuuminduzierten konvektiven Trocknung im Trocknungsmodul.</td></tr>
+      <tr><td>Membranen</td><td>Bubble Point (Integritätstest) und Flüssigkeitseintrittsdruck sind derselbe Laplace-Druck, nur in entgegengesetzter Richtung (C·07).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>Rechnung mit deinen Fraktionen</h4>
+    <p>Mit den groben Fraktionsmitten aus A·07 (450 µm bei ε = 0,451 und 250 µm bei ε = 0,425), θ = 0° und Wakemans Koeffizient k = 4,6:</p>
+    <table style="margin:4px 0 12px">
+      <thead><tr><th>Fraktion</th><th><span class="m">p<sub>ce</sub></span> Wasser</th><th><span class="m">p<sub>ce</sub></span> Ethanol</th></tr></thead>
+      <tbody>
+        <tr><td>LP, 355–560 µm</td><td>≈ 9 mbar</td><td>≈ 2,7 mbar</td></tr>
+        <tr><td>SP, 160–355 µm</td><td>≈ 18 mbar</td><td>≈ 5,5 mbar</td></tr>
+        <tr><td>Zum Vergleich: 200 nm, ε = 0,4</td><td>≈ 25 bar</td><td>≈ 8 bar</td></tr>
+      </tbody>
+    </table>
+    <p>Bei deinen Kristallen liegt der Eintrittsdruck <strong>ein bis zwei Größenordnungen unter dem verfügbaren Vakuum</strong> von rund 800 mbar. Die Schwelle ist dort kein Thema; begrenzend sind die Kinetik, also die Verweilzeit, und die remanente Sättigung. Bei 200 nm kehrt sich das Verhältnis um: Das Vakuum liegt rund 30-fach unter der Schwelle.</p>
+  </div>
+</section>
+
+<!-- ============ C·05 ============ -->
+<section id="c05">
+  <div class="shead"><span class="snum">C·05</span><h2>Die Kapillardruckkurve</h2></div>
+  <p class="lede">Der Zusammenhang zwischen angelegtem Gasdifferenzdruck und Gleichgewichtssättigung. Sie ist die Zustandsgleichung der mechanischen Entfeuchtung.</p>
+
+  <p>Bis zum Eintrittsdruck bleibt <span class="m">S = 1</span>. Danach fällt die Sättigung ab und nähert sich der <strong>remanenten Sättigung</strong> <span class="m">S<sub>∞</sub></span>: Flüssigkeit in den Zwickeln an den Kontaktstellen der Partikel und in Sackporen, die durch Gasdurchströmung nicht mehr entfernt werden kann, sondern nur thermisch. Für den abfallenden Ast ist der Ansatz nach Brooks und Corey (1964) gebräuchlich:</p>
+
+  <div class="eq center">
+    <span class="tag">Reduzierte Sättigung</span>
+    <span class="m">S<sub>R</sub> =
+      <span class="fr"><span class="n">S − S<sub>∞</sub></span><span class="d">1 − S<sub>∞</sub></span></span>
+      =
+      <span class="fr"><span class="n">p<sub>ce</sub></span><span class="d">p<sub>k</sub></span></span><sup><span class="hot">λ</span></sup>
+      &nbsp;&nbsp;für&nbsp; p<sub>k</sub> ≥ p<sub>ce</sub>
+    </span>
+  </div>
+
+  <p>Der <strong>Porengrößenverteilungsindex</strong> <span class="m">λ</span> beschreibt, wie steil die Kurve abfällt: Eine enge Porengrößenverteilung (enge Partikelgrößenverteilung) ergibt ein großes <span class="m">λ</span> und einen scharfen Knick, eine breite Verteilung einen flachen Abfall. Aus der Sättigung folgt die massenbezogene Restfeuchte, wie sie in der Dissertation gemessen wird:</p>
+
+  <div class="eq center">
+    <span class="tag">Sättigungsgrad ↔ Restfeuchte</span>
+    <span class="m">X<sub>RF</sub> =
+      <span class="fr"><span class="n">S · ε · ρ<sub>L</sub></span><span class="d">S · ε · ρ<sub>L</sub> + (1 − ε) · ρ<sub>S</sub></span></span>
+    </span>
+  </div>
+
+  <div class="fig" id="pc-widget">
+    <p class="figtitle">Interaktiv · Kapillardruckkurve und Gleichgewichtssättigung</p>
+    <div class="presets">
+      <button type="button" data-preset="lp">LP-Fraktion 450 µm</button>
+      <button type="button" data-preset="sp">SP-Fraktion 250 µm</button>
+      <button type="button" data-preset="d20">20 µm Vergleich</button>
+      <button type="button" data-preset="nano">Nano 200 nm</button>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="pc-liq"><span>Flüssigkeit</span></label>
+        <select id="pc-liq">
+          <option value="water">Wasser · γ 72 mN/m</option>
+          <option value="ethanol">Ethanol · γ 22 mN/m</option>
+          <option value="acetone">Aceton · γ 23 mN/m</option>
+          <option value="ipa">Isopropanol · γ 21,7 mN/m</option>
+        </select></div>
+      <div class="ctrl"><label for="pc-d"><span>Sauterdurchmesser d<sub>32</sub></span> <output id="pc-d-o"></output></label><input id="pc-d" type="range" min="0" max="1000" step="1"></div>
+      <div class="ctrl"><label for="pc-eps"><span>Porosität ε</span> <output id="pc-eps-o"></output></label><input id="pc-eps" type="range" min="0.25" max="0.65" step="0.005"></div>
+      <div class="ctrl"><label for="pc-th"><span>Randwinkel θ</span> <output id="pc-th-o"></output></label><input id="pc-th" type="range" min="0" max="85" step="1"></div>
+      <div class="ctrl"><label for="pc-dp"><span>Gasdifferenzdruck Δp</span> <output id="pc-dp-o"></output></label><input id="pc-dp" type="range" min="0" max="1000" step="1"></div>
+      <div class="ctrl"><label for="pc-lam"><span>Verteilungsindex λ</span> <output id="pc-lam-o"></output></label><input id="pc-lam" type="range" min="0.5" max="8" step="0.1"></div>
+      <div class="ctrl"><label for="pc-sinf"><span>Remanente Sättigung S<sub>∞</sub></span> <output id="pc-sinf-o"></output></label><input id="pc-sinf" type="range" min="0" max="0.4" step="0.01"></div>
+      <div class="ctrl"><label for="pc-rhos"><span>Feststoffdichte ρ<sub>S</sub></span> <output id="pc-rhos-o"></output></label><input id="pc-rhos" type="range" min="1000" max="3000" step="10"></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="tl">Eintrittsdruck p<sub>ce</sub></span><span class="tv" id="pc-t-pce"></span><span class="ts">k = 4,6 nach Wakeman</span></div>
+      <div class="tile"><span class="tl">Δp ⁄ p<sub>ce</sub></span><span class="tv" id="pc-t-ratio"></span><span class="ts" id="pc-t-ratio-s"></span></div>
+      <div class="tile"><span class="tl">Gleichgewicht S</span><span class="tv" id="pc-t-s"></span><span class="ts">nach unendlicher Zeit</span></div>
+      <div class="tile"><span class="tl">Restfeuchte</span><span class="tv" id="pc-t-x"></span><span class="ts" id="pc-t-x-s"></span></div>
+    </div>
+    <div class="verdict" id="pc-verdict"><span class="ic"></span><span class="tx"></span></div>
+    <div class="legend"><span><i style="border-color:var(--c1)"></i>Kapillardruckkurve S(p<sub>k</sub>)</span><span><i class="dash" style="border-color:var(--c2)"></i>angelegtes Δp</span><span><i class="dash" style="border-color:var(--ink-soft)"></i>p<sub>ce</sub></span></div>
+    <svg id="pc-chart" viewBox="0 0 680 300" role="img" aria-label="Sättigungsgrad über Kapillardruck, logarithmisch"></svg>
+    <p class="figcap">Die Kurve ist eine Gleichgewichtskurve. Mit begrenzter Verweilzeit, wie im CVSF, liegt die tatsächliche Sättigung darüber. λ und S<sub>∞</sub> sind Modellparameter, die für ein reales System aus einer gemessenen Kapillardruckkurve angepasst werden.</p>
+  </div>
+</section>
+
+<!-- ============ C·06 ============ -->
+<section id="c06">
+  <div class="shead"><span class="snum">C·06</span><h2>Porenhals oder Porentaille: die Hysterese der Kapillardruckkurve</h2></div>
+  <p class="lede">Reale Poren sind keine Zylinder. Enge Porenhälse verbinden weite Porenräume. Welcher Durchmesser den Kapillardruck bestimmt, hängt davon ab, in welche Richtung sich der Meniskus bewegt.</p>
+
+  <div class="fig">
+    <p class="figtitle">Porenhals-Porentaille-Modell (Tintenfass-Pore)</p>
+    <svg viewBox="0 0 680 360" role="img" aria-label="Zwei gleiche Poren mit engem Hals und weitem Bauch. Links Entfeuchtung: Gas von oben, der Meniskus sitzt im engen Porenhals. Rechts Befeuchtung: Flüssigkeit von unten, der Meniskus sitzt im weiten Porenbauch.">
+      <defs>
+        <clipPath id="cav-a"><path d="M150 40 L150 92 C150 108 115 108 115 128 L115 186 C115 206 150 206 150 222 L150 290 L190 290 L190 222 C190 206 225 206 225 186 L225 128 C225 108 190 108 190 92 L190 40 Z"/></clipPath>
+        <clipPath id="cav-b"><path d="M490 40 L490 92 C490 108 455 108 455 128 L455 186 C455 206 490 206 490 222 L490 290 L530 290 L530 222 C530 206 565 206 565 186 L565 128 C565 108 530 108 530 92 L530 40 Z"/></clipPath>
+        <marker id="hk-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#16232B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        <marker id="hk-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0C447C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      </defs>
+      <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+        <text x="170" y="22" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#16232B">ENTFEUCHTUNG (DRAINAGE)</text>
+        <text x="510" y="22" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.2" fill="#16232B">BEFEUCHTUNG (IMBIBITION)</text>
+
+        <rect x="80" y="40" width="180" height="250" fill="#C3CDD3"/>
+        <path d="M150 40 L150 92 C150 108 115 108 115 128 L115 186 C115 206 150 206 150 222 L150 290 L190 290 L190 222 C190 206 225 206 225 186 L225 128 C225 108 190 108 190 92 L190 40 Z" fill="#F7F9FA" stroke="#4C6070" stroke-width="0.8"/>
+        <g clip-path="url(#cav-a)"><path d="M100 76 L150 76 A28.3 28.3 0 0 0 190 76 L240 76 L240 300 L100 300 Z" fill="#BFD6E6"/></g>
+        <path d="M150 76 A28.3 28.3 0 0 0 190 76" fill="none" stroke="#2E75A8" stroke-width="2.5"/>
+        <line x1="170" y1="44" x2="170" y2="68" stroke="#16232B" stroke-width="1.6" marker-end="url(#hk-ink)"/>
+        <line x1="152" y1="89" x2="188" y2="89" stroke="#0C447C" stroke-width="1" marker-start="url(#hk-blue)" marker-end="url(#hk-blue)"/>
+        <line x1="192" y1="89" x2="264" y2="89" stroke="#4C6070" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <text x="270" y="93" font-size="13" fill="#0C447C">d<tspan dy="4" font-size="10">Hals</tspan></text>
+
+        <rect x="420" y="40" width="180" height="250" fill="#C3CDD3"/>
+        <path d="M490 40 L490 92 C490 108 455 108 455 128 L455 186 C455 206 490 206 490 222 L490 290 L530 290 L530 222 C530 206 565 206 565 186 L565 128 C565 108 530 108 530 92 L530 40 Z" fill="#F7F9FA" stroke="#4C6070" stroke-width="0.8"/>
+        <g clip-path="url(#cav-b)"><path d="M440 160 L455 160 A78 78 0 0 0 565 160 L580 160 L580 300 L440 300 Z" fill="#BFD6E6"/></g>
+        <path d="M455 160 A78 78 0 0 0 565 160" fill="none" stroke="#2E75A8" stroke-width="2.5"/>
+        <line x1="510" y1="286" x2="510" y2="262" stroke="#0C447C" stroke-width="1.6" marker-end="url(#hk-blue)"/>
+        <line x1="457" y1="150" x2="563" y2="150" stroke="#0C447C" stroke-width="1" marker-start="url(#hk-blue)" marker-end="url(#hk-blue)"/>
+        <line x1="565" y1="150" x2="608" y2="150" stroke="#4C6070" stroke-width="0.8" stroke-dasharray="3 3"/>
+        <text x="612" y="154" font-size="13" fill="#0C447C">d<tspan dy="4" font-size="10">Taille</tspan></text>
+
+        <text x="170" y="318" text-anchor="middle" font-size="13" fill="#16232B">Gas muss durch die Engstelle</text>
+        <text x="170" y="340" text-anchor="middle" font-size="15" fill="#B8323F" font-family="Georgia, serif" font-style="italic">p<tspan dy="4" font-size="11">ce</tspan><tspan dy="-4"> = 4 γ cos θ</tspan><tspan dy="4" font-size="11">r</tspan><tspan dy="-4"> ⁄ d</tspan><tspan dy="4" font-size="11">Hals</tspan></text>
+        <text x="510" y="318" text-anchor="middle" font-size="13" fill="#16232B">Flüssigkeit füllt erst die Weitstelle</text>
+        <text x="510" y="340" text-anchor="middle" font-size="15" fill="#2E75A8" font-family="Georgia, serif" font-style="italic">p<tspan dy="4" font-size="11">ci</tspan><tspan dy="-4"> = 4 γ cos θ</tspan><tspan dy="4" font-size="11">a</tspan><tspan dy="-4"> ⁄ d</tspan><tspan dy="4" font-size="11">Taille</tspan></text>
+      </g>
+    </svg>
+    <p class="figcap">Links: Gas drückt von oben, der Meniskus sitzt im engen Porenhals. Sobald er die Engstelle passiert, entleert sich der weite Porenbauch schlagartig (Haines-Sprung), weil dort ein kleinerer Druck genügt. Rechts: Flüssigkeit steigt von unten auf, der Meniskus bleibt am Übergang zum weiten Porenbauch hängen. Der Bauch füllt sich erst, wenn der Kapillardruck unter den Wert der Taille gesunken ist.</p>
+  </div>
+
+  <table>
+    <caption>Welcher Durchmesser maßgeblich ist</caption>
+    <thead><tr><th>Vorgang</th><th>Maßgeblicher Durchmesser</th><th>Randwinkel</th><th>Kennwert</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Entfeuchtung</strong> (Drainage): Gas verdrängt die benetzende Flüssigkeit</td><td><strong>Porenhals</strong>, die engste Stelle. Der Meniskus muss sie passieren; danach entleert sich der Porenbauch von selbst.</td><td>zurückweichend, <span class="m">θ<sub>r</sub></span></td><td>kapillarer Eintrittsdruck <span class="m">p<sub>ce</sub></span></td></tr>
+      <tr><td><strong>Befeuchtung</strong> (Imbibition): Flüssigkeit verdrängt Gas</td><td><strong>Porentaille</strong>, die weiteste Stelle. Der Meniskus stockt beim Übergang in den Porenbauch.</td><td>vorrückend, <span class="m">θ<sub>a</sub></span></td><td>kapillarer Saugdruck <span class="m">p<sub>ci</sub></span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="eq center">
+    <span class="tag">Verhältnis der beiden Schwellen</span>
+    <span class="m">
+      <span class="fr"><span class="n">p<sub>ci</sub></span><span class="d">p<sub>ce</sub></span></span>
+      =
+      <span class="fr"><span class="n">d<sub>Hals</sub></span><span class="d">d<sub>Taille</sub></span></span>
+      ·
+      <span class="fr"><span class="n">cos θ<sub>a</sub></span><span class="d">cos θ<sub>r</sub></span></span>
+      &nbsp;&lt; 1
+    </span>
+  </div>
+  <p>Beide Faktoren sind kleiner als eins: Die Taille ist weiter als der Hals, und der vorrückende Randwinkel ist größer als der zurückweichende. Deshalb liegt die Befeuchtungsschwelle <strong>immer unter</strong> der Entfeuchtungsschwelle.</p>
+
+  <div class="note">
+    <h4>Bubble Point, Eintrittsdruck und Durchbruchsdruck</h4>
+    <p>Der Bubble Point und der kapillare Eintrittsdruck sind die <strong>Entfeuchtungsseite</strong> dieser Betrachtung. Sie gehören zum Porenhals, und zwar zu den größten Porenhälsen des Systems, weil dort der Gasdruck zuerst ausreicht.</p>
+    <p>Streng genommen unterscheidet man zwei Werte. Der <strong>Eintrittsdruck</strong> gilt für die erste, größte Pore an der Oberfläche. Der <strong>Durchbruchsdruck</strong> gilt für den ersten durchgehenden Gaspfad durch die ganze Schicht, und ab ihm strömt Gas. Bei enger Porengrößenverteilung, etwa in einer Packung gleich großer Kugeln, fallen beide zusammen. Bei breiten Verteilungen kann der Durchbruchsdruck deutlich höher liegen, weil ein großer Porenhals an der Oberfläche allein noch keinen Pfad öffnet.</p>
+  </div>
+
+  <div class="fig" id="hy-widget">
+    <p class="figtitle">Interaktiv · Entfeuchtungsdiagramm mit Hysterese</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="hy-dr"><span>Halsverhältnis d<sub>Hals</sub> ⁄ d<sub>Taille</sub></span><output id="hy-dr-o"></output></label><input id="hy-dr" type="range" min="0.3" max="1" step="0.01" value="0.6"></div>
+      <div class="ctrl"><label for="hy-thr"><span>Zurückweichender Randwinkel θ<sub>r</sub></span><output id="hy-thr-o"></output></label><input id="hy-thr" type="range" min="0" max="80" step="1" value="10"></div>
+      <div class="ctrl"><label for="hy-tha"><span>Vorrückender Randwinkel θ<sub>a</sub></span><output id="hy-tha-o"></output></label><input id="hy-tha" type="range" min="0" max="85" step="1" value="30"></div>
+      <div class="ctrl"><label for="hy-sg"><span>Eingeschlossenes Gas S<sub>g,r</sub></span><output id="hy-sg-o"></output></label><input id="hy-sg" type="range" min="0" max="0.3" step="0.01" value="0.1"></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="tl">p<sub>ci</sub> ⁄ p<sub>ce</sub></span><span class="tv" id="hy-t-r"></span><span class="ts">Abstand der beiden Schwellen</span></div>
+      <div class="tile"><span class="tl">Davon Geometrie</span><span class="tv" id="hy-t-g"></span><span class="ts">d<sub>Hals</sub> ⁄ d<sub>Taille</sub></span></div>
+      <div class="tile"><span class="tl">Davon Benetzung</span><span class="tv" id="hy-t-w"></span><span class="ts">cos θ<sub>a</sub> ⁄ cos θ<sub>r</sub></span></div>
+      <div class="tile"><span class="tl">Max. Wiederbefeuchtung</span><span class="tv" id="hy-t-s"></span><span class="ts">S bei p<sub>k</sub> = 0</span></div>
+    </div>
+    <div class="legend"><span><i style="border-color:var(--c2)"></i>Entfeuchtung (Drainage)</span><span><i class="dash" style="border-color:var(--c1)"></i>Befeuchtung (Imbibition)</span><span><i style="border-color:#E5C27A;border-top-width:8px"></i>Hysteresefläche</span></div>
+    <svg id="hy-chart" viewBox="0 0 680 330" role="img" aria-label="Kapillardruck über Sättigungsgrad mit Entfeuchtungs- und Befeuchtungsast und der Hysteresefläche dazwischen"></svg>
+    <p class="figcap">Schema mit Brooks-Corey-Verlauf (λ = 3, S<sub>∞</sub> = 0,15), Kapillardruck bezogen auf p<sub>ce</sub>. Gelesen wird die Entfeuchtung von rechts unten nach links oben, die Befeuchtung zurück von links oben nach rechts unten. Bei d<sub>Hals</sub> = d<sub>Taille</sub>, θ<sub>a</sub> = θ<sub>r</sub> und ohne eingeschlossenes Gas fallen beide Äste zusammen.</p>
+  </div>
+
+  <div class="note">
+    <h4>Das Entfeuchtungsdiagramm lesen</h4>
+    <p><strong>Entfeuchtungsast (rot).</strong> Er startet bei S = 1 und p<sub>k</sub> = 0. Bis zum Eintrittsdruck p<sub>ce</sub> steigt nur der Druck, die Sättigung bleibt bei 1: Das ist die senkrechte Linie rechts. Oberhalb von p<sub>ce</sub> entleeren sich die Poren, zuerst die mit den größten Hälsen, und die Kurve läuft nach links oben auf die remanente Sättigung S<sub>∞</sub> zu.</p>
+    <p><strong>Befeuchtungsast (blau).</strong> Senkt man den Druck wieder, nimmt der Kuchen Flüssigkeit auf, aber auf einem tieferen Druckniveau. Der steile Anstieg erfolgt erst bei p<sub>ci</sub> &lt; p<sub>ce</sub>. Bei p<sub>k</sub> = 0 erreicht die Sättigung nicht wieder 1, sondern nur 1 − S<sub>g,r</sub>, weil Gasblasen in Porenbäuchen eingeschlossen bleiben.</p>
+    <p><strong>Die Fläche dazwischen ist die Hysterese.</strong> Zum selben Kapillardruck gehören zwei Sättigungen, je nachdem, ob der Kuchen gerade entfeuchtet oder befeuchtet wird. Kehrt man die Richtung mitten im Vorgang um, verläuft die Sättigung auf Zwischenkurven (scanning curves) innerhalb der Schleife. Der Zustand hängt also von der Vorgeschichte ab.</p>
+  </div>
+
+  <table>
+    <caption>Vier Ursachen der Hysterese</caption>
+    <thead><tr><th>Ursache</th><th>Mechanismus</th></tr></thead>
+    <tbody>
+      <tr><td>Porengeometrie (Tintenfass-Effekt)</td><td>Entfeuchten über den Porenhals, Befeuchten über die Porentaille. In der Regel der größte Beitrag.</td></tr>
+      <tr><td>Randwinkelhysterese</td><td><span class="m">θ<sub>a</sub> &gt; θ<sub>r</sub></span> durch Oberflächenrauheit und chemische Inhomogenität. Beim Befeuchten wirkt der kleinere Faktor cos θ<sub>a</sub>.</td></tr>
+      <tr><td>Eingeschlossenes Gas</td><td>Beim Befeuchten werden Gasblasen in Porenbäuchen abgeschnitten. Die Restgassättigung verhindert eine vollständige Wiederbefeuchtung.</td></tr>
+      <tr><td>Haines-Sprünge</td><td>Poren entleeren und füllen sich schlagartig, nicht stetig. Dabei wird Energie dissipiert, der Vorgang ist irreversibel.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>Bedeutung für Waschen und den CVSF</h4>
+    <p>Liegt das Vakuum über p<sub>ce</sub>, ist der Kuchen beim Aufbringen der Waschflüssigkeit bereits teilentfeuchtet. Steenweg et al. (2021) berichten für L-Alanin nach dem Filtrationsmodul einen Sättigungsgrad von 37–58 %. Die Waschflüssigkeit trifft dann auf einen Kuchen, der sich auf dem <strong>Befeuchtungsast</strong> bewegt.</p>
+    <p>Daraus folgt: Der Kuchen wird durch die Waschflüssigkeit nicht wieder vollständig gesättigt. Eingeschlossenes Gas blockiert Teile des Porenraums, und die Waschflüssigkeit strömt bevorzugt durch bereits gefüllte, gut durchströmte Bahnen. Das ist eine physikalische Begründung dafür, warum eine Wäsche auf einen teilentsättigten Kuchen ungleichmäßiger verlaufen kann als auf einen gesättigten.</p>
+    <p>Die gemessene Kapillardruckkurve in C·05 und der Rechner dort zeigen nur den Entfeuchtungsast. Für die Wäsche nach einer Zwischenentfeuchtung wäre der Befeuchtungsast die maßgebliche Kurve.</p>
+  </div>
+</section>
+
+<!-- ============ C·07 ============ -->
+<section id="c07">
+  <div class="shead"><span class="snum">C·07</span><h2>Membranen: Flüssigkeitseintrittsdruck und Bubble Point</h2></div>
+  <p class="lede">Dieselbe Gleichung, zwei Richtungen. Das Vorzeichen von cos θ entscheidet, ob Gas oder Flüssigkeit in die Pore gedrückt werden muss.</p>
+
+  <p>Wasser lässt sich durch eine hydrophobe PTFE-Membran mit Vakuum nicht filtrieren, weil der Laplace-Druck in der Pore dem Eindringen entgegenwirkt. Bei θ &gt; 90° ist cos θ negativ: Die Pore saugt nicht an, die Flüssigkeit muss mit einem Mindestdruck hineingedrückt werden, dem <strong>Flüssigkeitseintrittsdruck</strong> (liquid entry pressure, LEP):</p>
+
+  <div class="eq center">
+    <span class="m">LEP = −
+      <span class="fr"><span class="n">4 γ cos θ</span><span class="d">d<sub>Pore</sub></span></span>
+      &nbsp;&nbsp;&nbsp;&nbsp;
+      Bubble Point = +
+      <span class="fr"><span class="n">4 γ cos θ</span><span class="d">d<sub>Pore,max</sub></span></span>
+    </span>
+  </div>
+
+  <p>Mit γ = 72 mN m<sup>−1</sup> und θ ≈ 115° (Wasser auf PTFE) ergeben sich etwa 6 bar für 0,2 µm und etwa 12 bar für 0,1 µm. Reale Membranen liegen wegen unregelmäßiger Poren meist etwas darunter, aber immer bei mehreren bar.</p>
+
+  <div class="fig" id="men-widget">
+    <p class="figtitle">Interaktiv · Meniskus in einer Pore</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="men-th"><span>Randwinkel θ</span> <output id="men-th-o"></output></label><input id="men-th" type="range" min="0" max="160" step="1" value="40"></div>
+      <div class="ctrl"><label for="men-d"><span>Porendurchmesser</span> <output id="men-d-o"></output></label><input id="men-d" type="range" min="0" max="1000" step="1"></div>
+      <div class="ctrl"><label for="men-liq"><span>Flüssigkeit</span></label>
+        <select id="men-liq">
+          <option value="water">Wasser · γ 72 mN/m</option>
+          <option value="ethanol">Ethanol · γ 22 mN/m</option>
+          <option value="acetone">Aceton · γ 23 mN/m</option>
+          <option value="ipa">Isopropanol · γ 21,7 mN/m</option>
+        </select></div>
+    </div>
+    <div class="two" style="align-items:center">
+      <svg id="men-svg" viewBox="0 0 400 300" role="img" aria-label="Pore mit Flüssigkeitsmeniskus, Krümmung abhängig vom Randwinkel"></svg>
+      <div>
+        <div class="tiles" style="grid-template-columns:1fr 1fr">
+          <div class="tile"><span class="tl">cos θ</span><span class="tv" id="men-cos"></span></div>
+          <div class="tile"><span class="tl">4 γ |cos θ| ⁄ d</span><span class="tv" id="men-p"></span></div>
+        </div>
+        <div class="verdict" id="men-verdict"><span class="ic"></span><span class="tx"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>Membran</th><th>Verhalten</th><th>Einsatz</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Hydrophob</strong>, θ &gt; 90°</td><td>sperrt Flüssigkeit bis zum LEP, lässt Gas durch</td><td>Belüftungsfilter, Membrandestillation</td></tr>
+      <tr><td><strong>Hydrophil, benetzt</strong>, θ &lt; 90°</td><td>lässt Flüssigkeit durch, sperrt Gas bis zum Bubble Point. Kein Luftdurchbruch, aber auch kein Gasdurchtritt zur Entfeuchtung</td><td>Flüssigkeitsfiltration, Sterilfiltration</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Abhilfe bei hydrophoben Membranen:</strong> Vorbenetzen mit Ethanol oder Isopropanol (γ ≈ 22 mN m<sup>−1</sup>) und anschließender Austausch gegen Wasser. Das hält nur, solange kein Gas in die Poren gelangt. Alternativ hydrophilisiertes PTFE.</p>
+
+  <div class="note">
+    <h4>Bubble-Point-Test und warum „0,2 µm“ kein Porendurchmesser ist</h4>
+    <p>Beim Integritätstest von Sterilfiltern wird die benetzte Membran mit Gas beaufschlagt und der Druck gesucht, bei dem ein kontinuierlicher Gasstrom einsetzt. Er gehört zur <em>größten</em> Pore, deshalb <span class="m">d<sub>Pore,max</sub></span>. Rechnerisch ergäbe eine zylindrische 0,2-µm-Pore mit Wasser rund 14 bar; gemessene Bubble Points solcher Membranen liegen bei einigen bar. Der Grund sind die unregelmäßige Porengeometrie und die Tatsache, dass die Nennweite eine Rückhaltebewertung ist.</p>
+    <p><strong>Der kapillare Eintrittsdruck eines Kuchens ist genau dieser Bubble Point</strong> — nur dass die Poren nicht gefertigt, sondern von den Partikeln gebildet werden und sich über <span class="m">S<sub>v</sub></span> und <span class="m">ε</span> berechnen lassen.</p>
+  </div>
+</section>
+
+<!-- ============ C·08 ============ -->
+<section id="c08">
+  <div class="shead"><span class="snum">C·08</span><h2>Merkanker Teil C</h2></div>
+  <ul class="hooks">
+    <li><strong>„Der Eintrittsdruck ist der Bubble Point des Kuchens.“</strong><span>Gleiche Physik, Poren aus Partikeln statt aus der Fertigung.</span></li>
+    <li><strong>Widerstand quadratisch, Kapillardruck linear</strong><span><span class="m">r<sub>c</sub> ∝ 1⁄d<sup>2</sup></span>, <span class="m">p<sub>ce</sub> ∝ 1⁄d</span>. Beide aus demselben <span class="m">r<sub>h</sub></span>, einmal quadriert, einmal nicht.</span></li>
+    <li><strong>Schwelle ist Statik, Entfeuchtungszeit ist Kinetik</strong><span><span class="m">γ, θ, ε, S<sub>v</sub></span> setzen die Schwelle; <span class="m">η, h<sub>c</sub>, k</span> bestimmen die Geschwindigkeit.</span></li>
+    <li><strong>cos θ entscheidet die Richtung</strong><span>θ &lt; 90°: Gas braucht Druck (Bubble Point, <span class="m">p<sub>ce</sub></span>). θ &gt; 90°: Flüssigkeit braucht Druck (LEP).</span></li>
+    <li><strong>k = 6 aus der Geometrie, 4,6 aus Wakemans Messung</strong><span>Ein empirischer Koeffizient wie K = 5 bei Carman-Kozeny. Literaturwerte reichen je nach System von unter 1 bis über 14.</span></li>
+    <li><strong>Entfeuchten über den Hals, Befeuchten über die Taille</strong><span><span class="m">p<sub>ci</sub> &lt; p<sub>ce</sub></span>, deshalb Hysterese. Der Bubble Point gehört zum größten Porenhals.</span></li>
+    <li><strong>90° ist die Vorzeichengrenze</strong><span>Unter 30° ist θ fast egal, ab 60° deutlich, zwischen 70° und 110° kann es kippen. Bei der Entfeuchtung zählt der zurückweichende Randwinkel.</span></li>
+  </ul>
+</section>
+
+<!-- =====================================================================
+     TEIL D
+     ===================================================================== -->
+<div class="part" id="teil-d">
+  <p class="pl">Teil D</p>
+  <h2>Fallstudie: Nanopartikel 100–300 nm im CVSF</h2>
+  <p>Anwendung von Teil A bis C auf eine reale Trennaufgabe. Ergebnis: Das Filtermedium lässt sich lösen, der Filterkuchen nicht.</p>
+</div>
+
+<!-- ============ D·01 ============ -->
+<section id="d01">
+  <div class="shead"><span class="snum">D·01</span><h2>Das Ergebnis vorab</h2></div>
+  <p class="lede">Für Partikel von 100–300 nm ist die Vakuumfiltration im CVSF als vollständige Isolierung mit Waschen und Entfeuchtung nicht tragfähig.</p>
+
+  <div class="verdict ok"><span class="ic">lösbar</span><span class="tx"><strong>Filtermedium.</strong> Eine Mikrofiltrationsmembran (0,05–0,2 µm) anstelle der Glasfritte hält die Partikel zurück und ist mit Vakuum betreibbar.</span></div>
+  <div class="verdict no"><span class="ic">zu gering</span><span class="tx"><strong>Filtrationsgeschwindigkeit.</strong> Die Kuchenpermeabilität sinkt mit d². Bei 200 nm und 1 mm Kuchenhöhe ergeben sich nur rund 11 L m<sup>−2</sup> h<sup>−1</sup>. Für 5–10 mL min<sup>−1</sup> wären etwa 0,03–0,05 m² Filterfläche nötig, bei 100 nm etwa das Vierfache.</span></div>
+  <div class="verdict no"><span class="ic">unmöglich</span><span class="tx"><strong>Entfeuchtung.</strong> Der kapillare Eintrittsdruck liegt bei 200 nm in Wasser bei rund 25 bar. Mit weniger als 1 bar Vakuum bleibt der Kuchen vollständig gesättigt und verlässt den Apparat als Paste.</span></div>
+  <div class="verdict warn"><span class="ic">Hürden</span><span class="tx"><strong>Weiteres.</strong> Gelöste Stabilisatoren, kompressible Kuchen, Verblockung und das Risiko irreversibler Agglomeration.</span></div>
+
+  <p style="margin-top:16px"><strong>Daraus folgt:</strong> Eine Fest-Flüssig-Trennung dieser Partikel ohne vorherige Agglomeration braucht eine Triebkraft, die nicht vom Kuchenwiderstand begrenzt wird. Das spricht für die Zentrifugation (B·01, D·07).</p>
+</section>
+
+<!-- ============ D·02 ============ -->
+<section id="d02">
+  <div class="shead"><span class="snum">D·02</span><h2>Ausgangslage und Trennaufgabe</h2></div>
+  <p class="lede">Geprüft wurde, ob der CVSF Nanopartikel kontinuierlich isolieren kann. Bisher werden diese Partikel per Zentrifugation abgetrennt.</p>
+
+  <table>
+    <thead><tr><th>Größe</th><th>Wert</th></tr></thead>
+    <tbody>
+      <tr><td>Partikelgröße</td><td>100–300 nm</td></tr>
+      <tr><td>Suspensionsvolumenstrom</td><td>5–10 mL min<sup>−1</sup> (0,3–0,6 L h<sup>−1</sup>)</td></tr>
+      <tr><td>Feststoffgehalt</td><td>ca. 1 Gew.-%</td></tr>
+      <tr><td>Feststoffstrom</td><td>ca. 3–6 g h<sup>−1</sup></td></tr>
+      <tr><td>Betriebsweise</td><td>vollständig kontinuierlich, auch der Feststoffaustrag</td></tr>
+      <tr><td>Triebkraft im CVSF</td><td>Vakuum, maximal ca. 0,8–0,9 bar Druckdifferenz</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <h4>Keine Sedimentation</h4>
+    <div class="eq center" style="border-left-color:var(--oxblood)">
+      <span class="m">v<sub>s</sub> =
+        <span class="fr"><span class="n">Δρ · g · d<sup>2</sup></span><span class="d">18 · η</span></span>
+        = <span class="fr"><span class="n">300 · 9,81 · (2 · 10<sup>−7</sup>)<sup>2</sup></span><span class="d">18 · 10<sup>−3</sup></span></span>
+        ≈ 6,5 · 10<sup>−9</sup> m s<sup>−1</sup>
+      </span>
+    </div>
+    <p>Bei 1 g liegt die Sinkgeschwindigkeit im Bereich 100–300 nm in der Größenordnung 10<sup>−9</sup> bis 10<sup>−8</sup> m s<sup>−1</sup>, also unter einem Millimeter pro Tag. Die Partikel folgen vollständig der Strömung; ein Sedimentationsbeitrag zur Kuchenbildung entfällt. Δρ = 300 kg m<sup>−3</sup> ist eine Annahme.</p>
+  </div>
+</section>
+
+<!-- ============ D·03 ============ -->
+<section id="d03">
+  <div class="shead"><span class="snum">D·03</span><h2>Limitierung 1: Filtrationsgeschwindigkeit</h2></div>
+  <p class="lede">Halbe Partikelgröße bedeutet bei gleichem Druck und gleicher Kuchenhöhe nur noch ein Viertel des Filtratflusses. Grundlage sind Carman-Kozeny (A·03) für die Permeabilität und Darcy (A·02) für den Fluss.</p>
+
+  <div class="eq center">
+    <span class="m">k =
+      <span class="fr"><span class="n">ε<sup>3</sup> · d<sup>2</sup></span><span class="d">180 · (1 − ε)<sup>2</sup></span></span>
+      &nbsp;&nbsp;&nbsp;&nbsp;
+      v =
+      <span class="fr"><span class="n">k · Δp</span><span class="d">η · h<sub>c</sub></span></span>
+      &nbsp;&nbsp;&nbsp;&nbsp;
+      A<sub>erf</sub> =
+      <span class="fr"><span class="n">Q</span><span class="d">v</span></span>
+    </span>
+  </div>
+
+  <p>Abschätzung für Wasser (η = 1 mPa s), ε = 0,4, Δp = 0,8 bar und <span class="m">h<sub>c</sub></span> = 1 mm Kuchenhöhe; die erforderliche Fläche bezieht sich auf 10 mL min<sup>−1</sup>:</p>
+
+  <table>
+    <thead><tr><th>Partikelgröße <span class="m">d</span></th><th>Permeabilität <span class="m">k</span></th><th>Filtratfluss</th><th>Erforderliche Fläche</th></tr></thead>
+    <tbody>
+      <tr><td>100 nm</td><td>1,0 · 10<sup>−17</sup> m²</td><td>ca. 3 L m<sup>−2</sup> h<sup>−1</sup></td><td>ca. 0,21 m²</td></tr>
+      <tr><td>200 nm</td><td>4,0 · 10<sup>−17</sup> m²</td><td>ca. 11 L m<sup>−2</sup> h<sup>−1</sup></td><td>ca. 0,05 m²</td></tr>
+      <tr><td>300 nm</td><td>8,9 · 10<sup>−17</sup> m²</td><td>ca. 26 L m<sup>−2</sup> h<sup>−1</sup></td><td>ca. 0,02 m²</td></tr>
+      <tr><td>20 µm (Vergleich)</td><td>4,0 · 10<sup>−13</sup> m²</td><td>ca. 110 000 L m<sup>−2</sup> h<sup>−1</sup></td><td>vernachlässigbar</td></tr>
+    </tbody>
+  </table>
+
+  <p>Zwischen 20 µm und 200 nm liegen vier Größenordnungen in der Permeabilität — das ist das Quadrat der zwei Größenordnungen in der Partikelgröße. Die realen Werte sind voraussichtlich noch ungünstiger:</p>
+  <ul>
+    <li>Nanopartikelkuchen packen oft dichter (kleineres ε) und sind kompressibel. Wegen <span class="m">ε<sup>−4,6</sup></span> (A·06) wirkt schon eine kleine Porositätsabnahme stark.</li>
+    <li>Gelöste Stabilisatoren erhöhen die Viskosität und verblocken Kuchen und Medium.</li>
+  </ul>
+  <p><strong>Gegenargument für den CVSF:</strong> Die Schnecke trägt den Kuchen kontinuierlich ab und hält ihn dünn, ähnlich einer scherunterstützten Filtration. Ein dünnerer Kuchen erhöht den Fluss proportional, löst aber das Entfeuchtungsproblem nicht.</p>
+
+  <div class="note">
+    <h4>Zwei Widerstandsbegriffe, eine Größe</h4>
+    <p>In Teil A steht der <strong>volumenbezogene</strong> Kuchenwiderstand <span class="m">r<sub>c</sub> = 1⁄k</span> in m<sup>−2</sup>. In der Filtrationspraxis und nach VDI 2762 wird oft der <strong>massenbezogene</strong> spezifische Kuchenwiderstand <span class="m">α</span> in m kg<sup>−1</sup> verwendet. Beide hängen über die Feststoffmasse je Kuchenvolumen zusammen:</p>
+    <div class="eq center" style="border-left-color:var(--oxblood)">
+      <span class="m">α = <span class="fr"><span class="n">r<sub>c</sub></span><span class="d">ρ<sub>S</sub> · (1 − ε)</span></span>
+        &nbsp;&nbsp;⟺&nbsp;&nbsp; R<sub>c</sub> = r<sub>c</sub> · h<sub>c</sub> = α · w</span>
+    </div>
+    <p>mit <span class="m">w</span> als abgeschiedener Feststoffmasse je Filterfläche. Beide skalieren mit <span class="m">1⁄d<sup>2</sup></span>. In der Verteidigung den Begriff einmal festlegen und dabei bleiben.</p>
+  </div>
+</section>
+
+<!-- ============ D·04 ============ -->
+<section id="d04">
+  <div class="shead"><span class="snum">D·04</span><h2>Limitierung 2: Eintrittsdruck und Entfeuchtung</h2></div>
+  <p class="lede">Unterhalb des kapillaren Eintrittsdrucks findet keine Entfeuchtung statt. Definitionen, Herleitung und Einflussgrößen: C·01 bis C·03.</p>
+
+  <div class="eq center">
+    <span class="tag">Wakeman (1976), k = 4,6</span>
+    <span class="m">p<sub>ce</sub> ≈ 4,6 ·
+      <span class="fr"><span class="n">1 − ε</span><span class="d">ε</span></span> ·
+      <span class="fr"><span class="n">γ · cos θ</span><span class="d">d</span></span>
+    </span>
+  </div>
+
+  <p>Abschätzung für ε = 0,4 und vollständige Benetzung (θ = 0°):</p>
+  <table>
+    <thead><tr><th>Partikelgröße <span class="m">d</span></th><th><span class="m">p<sub>ce</sub></span> Wasser (<span class="m">γ</span> = 72 mN m<sup>−1</sup>)</th><th><span class="m">p<sub>ce</sub></span> Ethanol (<span class="m">γ</span> = 22 mN m<sup>−1</sup>)</th></tr></thead>
+    <tbody>
+      <tr><td>100 nm</td><td>ca. 50 bar</td><td>ca. 15 bar</td></tr>
+      <tr><td>200 nm</td><td>ca. 25 bar</td><td>ca. 8 bar</td></tr>
+      <tr><td>300 nm</td><td>ca. 17 bar</td><td>ca. 5 bar</td></tr>
+      <tr><td>20 µm (Vergleich)</td><td>ca. 0,25 bar</td><td>ca. 0,08 bar</td></tr>
+    </tbody>
+  </table>
+  <p>Bei 20 µm liegt <span class="m">p<sub>ce</sub></span> unter dem verfügbaren Vakuum, deshalb funktioniert die Entfeuchtung im bisherigen CVSF. Bei 100–300 nm liegt er um eine bis zwei Größenordnungen darüber.</p>
+
+  <div class="note">
+    <h4>Die kritische Partikelgröße für Vakuum</h4>
+    <p>Setzt man <span class="m">p<sub>ce</sub> = Δp</span> und löst nach <span class="m">d</span> auf, erhält man die kleinste Partikelgröße, bei der Vakuum überhaupt noch Gas in den Kuchen drückt:</p>
+    <div class="eq center" style="border-left-color:var(--oxblood)">
+      <span class="m">d<sub>krit</sub> = 4,6 ·
+        <span class="fr"><span class="n">1 − ε</span><span class="d">ε</span></span> ·
+        <span class="fr"><span class="n">γ · cos θ</span><span class="d">Δp</span></span>
+        ≈ 6 µm &nbsp;<span class="up">(Wasser, ε = 0,4, Δp = 0,8 bar)</span>
+      </span>
+    </div>
+    <p><strong>Unterhalb von rund 6 µm entfeuchtet ein wasserfeuchter Kuchen unter Vakuum gar nicht mehr</strong>, mit Ethanol liegt die Grenze bei etwa 2 µm. Für eine nennenswerte Entsättigung muss Δp deutlich über <span class="m">p<sub>ce</sub></span> liegen, die praktische Grenze liegt also noch höher. Die Zahl lässt sich im Rechner in D·05 nachvollziehen.</p>
+  </div>
+
+  <p>Über die übrigen Einflussgrößen lässt sich das kaum ausgleichen:</p>
+  <ul>
+    <li><strong>Oberflächenspannung senken:</strong> Eine Verdrängungswäsche mit Ethanol oder Aceton senkt <span class="m">p<sub>ce</sub></span> etwa um den Faktor 3. Das reicht für Vakuum nicht.</li>
+    <li><strong>Randwinkel:</strong> Schlecht benetzbare Wirkstoffe senken <span class="m">p<sub>ce</sub></span> real etwas; die Abschätzung mit θ = 0° ist der ungünstigste Fall.</li>
+    <li><strong>Auspressen statt Durchgasen:</strong> Eine mechanische Verdichtung kompressibler Kuchen, etwa in der Membranfilterpresse, umgeht den Kapillardruck. Im CVSF ist das nicht vorgesehen.</li>
+  </ul>
+  <p><strong>Was trotzdem geht:</strong> Eine Verdrängungswäsche im gesättigten Kuchen ist grundsätzlich möglich, wegen der geringen Permeabilität aber sehr langsam. Trocknung ist nur thermisch möglich (Vakuum plus Wärme), nicht konvektiv durch den Kuchen, denn ohne entleerte Poren strömt kein Gas.</p>
+</section>
+
+<!-- ============ D·05 ============ -->
+<section id="d05">
+  <div class="shead"><span class="snum">D·05</span><h2>Skalierungsrechner: von 50 nm bis 100 µm</h2></div>
+  <p class="lede">Beide Limitierungen in einem Rechner. Schiebe die Partikelgröße und beobachte, dass die Fläche quadratisch, der Eintrittsdruck nur linear reagiert.</p>
+
+  <div class="fig" id="nano-widget">
+    <p class="figtitle">Interaktiv · Filterfläche und Eintrittsdruck über der Partikelgröße</p>
+    <div class="presets">
+      <button type="button" data-preset="n100">100 nm</button>
+      <button type="button" data-preset="n200">200 nm</button>
+      <button type="button" data-preset="n300">300 nm</button>
+      <button type="button" data-preset="u20">20 µm</button>
+      <button type="button" data-preset="lp">LP-Fraktion 450 µm</button>
+    </div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="nw-d"><span>Partikelgröße d<sub>32</sub></span> <output id="nw-d-o"></output></label><input id="nw-d" type="range" min="0" max="1000" step="1"></div>
+      <div class="ctrl"><label for="nw-eps"><span>Porosität ε</span> <output id="nw-eps-o"></output></label><input id="nw-eps" type="range" min="0.25" max="0.6" step="0.005"></div>
+      <div class="ctrl"><label for="nw-dp"><span>Druckdifferenz Δp</span> <output id="nw-dp-o"></output></label><input id="nw-dp" type="range" min="0" max="1000" step="1"></div>
+      <div class="ctrl"><label for="nw-h"><span>Kuchenhöhe h<sub>c</sub></span> <output id="nw-h-o"></output></label><input id="nw-h" type="range" min="0" max="1000" step="1"></div>
+      <div class="ctrl"><label for="nw-eta"><span>Viskosität η</span> <output id="nw-eta-o"></output></label><input id="nw-eta" type="range" min="0.3" max="10" step="0.1"></div>
+      <div class="ctrl"><label for="nw-q"><span>Suspensionsstrom Q</span> <output id="nw-q-o"></output></label><input id="nw-q" type="range" min="1" max="20" step="0.5"></div>
+      <div class="ctrl"><label for="nw-a"><span>Verfügbare Filterfläche</span> <output id="nw-a-o"></output></label><input id="nw-a" type="range" min="1" max="200" step="1"></div>
+      <div class="ctrl"><label for="nw-liq"><span>Flüssigkeit (für p<sub>ce</sub>)</span></label>
+        <select id="nw-liq">
+          <option value="water">Wasser · γ 72 mN/m</option>
+          <option value="ethanol">Ethanol · γ 22 mN/m</option>
+          <option value="acetone">Aceton · γ 23 mN/m</option>
+          <option value="ipa">Isopropanol · γ 21,7 mN/m</option>
+        </select></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="tl">Permeabilität k</span><span class="tv" id="nw-t-k"></span><span class="ts">K = 5, Kugeln</span></div>
+      <div class="tile"><span class="tl">Filtratfluss</span><span class="tv" id="nw-t-v"></span><span class="ts">L m⁻² h⁻¹</span></div>
+      <div class="tile"><span class="tl">Erforderliche Fläche</span><span class="tv" id="nw-t-a"></span><span class="ts" id="nw-t-a-s"></span></div>
+      <div class="tile"><span class="tl">Eintrittsdruck p<sub>ce</sub></span><span class="tv" id="nw-t-p"></span><span class="ts" id="nw-t-p-s"></span></div>
+      <div class="tile"><span class="tl">Kritische Größe d<sub>krit</sub></span><span class="tv" id="nw-t-dk"></span><span class="ts">p<sub>ce</sub> = Δp</span></div>
+    </div>
+    <div class="verdict" id="nw-v1"><span class="ic"></span><span class="tx"></span></div>
+    <div class="verdict" id="nw-v2"><span class="ic"></span><span class="tx"></span></div>
+
+    <div class="two" style="margin-top:14px">
+      <div>
+        <div class="legend"><span><i style="border-color:var(--c1)"></i>erforderliche Fläche</span><span><i class="dash" style="border-color:var(--c2)"></i>verfügbare Fläche</span></div>
+        <svg id="nw-chart-a" viewBox="0 0 440 290" role="img" aria-label="Erforderliche Filterfläche über Partikelgröße, doppelt logarithmisch"></svg>
+      </div>
+      <div>
+        <div class="legend"><span><i style="border-color:var(--c1)"></i>Eintrittsdruck p<sub>ce</sub></span><span><i class="dash" style="border-color:var(--c2)"></i>angelegtes Δp</span></div>
+        <svg id="nw-chart-p" viewBox="0 0 440 290" role="img" aria-label="Kapillarer Eintrittsdruck über Partikelgröße, doppelt logarithmisch"></svg>
+      </div>
+    </div>
+    <p class="figcap">Idealisierte Annahmen: monodisperse Kugeln, inkompressibler Kuchen, reine Flüssigkeit, θ = 0°, Filtermediumwiderstand vernachlässigt. Die Steigung links ist −2 (eine Dekade in d, zwei Dekaden in der Fläche), rechts −1. Die verfügbare Fläche des CVSF-Moduls ist als Regler angelegt; dort den tatsächlichen Wert einsetzen.</p>
+  </div>
+</section>
+
+<!-- ============ D·06 ============ -->
+<section id="d06">
+  <div class="shead"><span class="snum">D·06</span><h2>Weitere Limitierungen für Nanopartikel</h2></div>
+  <table>
+    <thead><tr><th>Effekt</th><th>Wirkung</th></tr></thead>
+    <tbody>
+      <tr><td>Gelöste Stabilisatoren (HPMC, PVP, Poloxamer, SDS)</td><td>erhöhen die Viskosität, adsorbieren an Membran und Kuchen und fördern Verblockung. Beides senkt den Fluss zusätzlich.</td></tr>
+      <tr><td>Kompressibilität</td><td>Nanopartikelkuchen verdichten unter Druck. Höheres Vakuum bringt dann unterproportional mehr Fluss.</td></tr>
+      <tr><td>Agglomeration und Redispergierbarkeit</td><td>Pharmazeutische Nanosuspensionen sind meist darauf ausgelegt, nicht zu agglomerieren. Wird ein dichter Kuchen gebildet, droht irreversible Agglomeration und damit der Verlust des Nanoeffekts.</td></tr>
+      <tr><td>Keine Sedimentation</td><td>Die Kuchenbildung ist rein filtrativ; es gibt keine Vorklassierung oder Vorkonzentration durch Absetzen.</td></tr>
+      <tr><td>Produktform</td><td>Ohne Entfeuchtung verlässt der Feststoff den Apparat als gesättigte Paste. Ein Kernargument des CVSF, die integrierte Entfeuchtung, entfällt.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ D·07 ============ -->
+<section id="d07">
+  <div class="shead"><span class="snum">D·07</span><h2>Zentrifugation und die Σ-Theorie</h2></div>
+  <p class="lede">Bei der Zentrifugation wirkt die Triebkraft direkt auf die Partikel. Es gibt keinen Kuchen, durch den die Flüssigkeit muss (B·01).</p>
+
+  <p>Die Σ-Theorie beschreibt eine Zentrifuge durch eine äquivalente Klärfläche <span class="m">Σ</span>: die Fläche eines Absetzbeckens bei 1 g, das dieselbe Trennleistung hätte. Ein Partikel wird abgeschieden, wenn seine Sinkgeschwindigkeit bei 1 g mindestens <span class="m">Q ⁄ Σ</span> beträgt.</p>
+
+  <div class="eq center">
+    <span class="m">Q = v<sub>g</sub> · Σ
+      &nbsp;&nbsp;⟹&nbsp;&nbsp; Σ<sub>erf</sub> =
+      <span class="fr"><span class="n">Q</span><span class="d">v<sub>g</sub></span></span>
+      =
+      <span class="fr"><span class="n">18 · η · Q</span><span class="d">Δρ · g · d<sup>2</sup></span></span>
+    </span>
+  </div>
+
+  <p>Für 10 mL min<sup>−1</sup> und Δρ = 300 kg m<sup>−3</sup> ergeben sich rund <strong>100 m² Klärfläche für 100 nm</strong> und rund <strong>11 m² für 300 nm</strong>. Für eine Röhrenzentrifuge gilt näherungsweise</p>
+
+  <div class="eq center">
+    <span class="m">Σ<sub>Röhre</sub> ≈
+      <span class="fr"><span class="n">π · L · ω<sup>2</sup> · (3 r<sub>2</sub><sup>2</sup> + r<sub>1</sub><sup>2</sup>)</span><span class="d">2 · g</span></span>
+    </span>
+  </div>
+
+  <p>mit Trommellänge <span class="m">L</span>, Trommelradius <span class="m">r<sub>2</sub></span> und Radius der Flüssigkeitsoberfläche <span class="m">r<sub>1</sub></span>. Eine Beispielgeometrie mit <span class="m">L</span> = 200 mm, <span class="m">r<sub>2</sub></span> = 22,5 mm, <span class="m">r<sub>1</sub></span> = 15 mm und 40 000 min<sup>−1</sup> (rund 40 000 g an der Wand) erreicht etwa 1000 m². Solche Werte erreichen Laborzentrifugen mit hohen g-Zahlen. Σ ist eine ideale Kennzahl; für reale Abscheidegrade ist ein Sicherheitsfaktor einzuplanen.</p>
+
+  <div class="note">
+    <h4>Warum die Zentrifuge gewinnt, obwohl auch sie mit d² skaliert</h4>
+    <p>Stokes skaliert ebenfalls mit <span class="m">d<sup>2</sup></span>. Der Unterschied ist, was man dagegen aufbieten kann: Bei der Zentrifuge wächst <span class="m">Σ</span> mit <span class="m">ω<sup>2</sup></span> und ist eine Apparateeigenschaft. Bei der Filtration steht dem <span class="m">d<sup>2</sup></span> nur die Druckdifferenz gegenüber, und die ist beim Vakuum auf unter 1 bar gedeckelt. Hinzu kommt, dass der Kuchen mit jeder abgeschiedenen Partikel wächst.</p>
+    <p>Auch in der Zentrifuge bleibt das Sediment eine nasse Paste, denn der Eintrittsdruck verhindert dort ebenso jede mechanische Entfeuchtung.</p>
+  </div>
+</section>
+
+<!-- ============ D·08 ============ -->
+<section id="d08">
+  <div class="shead"><span class="snum">D·08</span><h2>Optionen und Konsequenz für das Projekt</h2></div>
+  <p class="lede">Vor jeder Verfahrenswahl ist das Produktziel zu klären: redispergierbares Trockenprodukt, Konzentrat oder bewusst agglomeriertes Produkt.</p>
+
+  <ol class="stack">
+    <li class="item">
+      <div class="head"><span class="year">Option 1</span><h3>Kontrollierte Agglomeration, dann CVSF</h3></div>
+      <p>pH-Shift, Salz oder Antisolvent überführen die Nanosuspension in µm-Agglomerate. Damit wäre der CVSF wieder voll nutzbar, eventuell sogar mit Glasfritte. Offen ist, ob das zur Produktanforderung passt.</p>
+    </li>
+    <li class="item">
+      <div class="head"><span class="year">Option 2</span><h3>CVSF mit Membran als Konzentrator</h3></div>
+      <p>Die Schnecke hält den Kuchen dünn und trägt eine gesättigte Paste kontinuierlich aus. Das ist vertretbar, aber kein Isolations- und Entfeuchtungsapparat mehr.</p>
+    </li>
+    <li class="item">
+      <div class="head"><span class="year">Option 3</span><h3>Crossflow-MF oder -UF, dann Sprühtrocknung</h3></div>
+      <p>Üblicher Weg für Nanosuspensionen und kontinuierlich möglich. Es wird allerdings die Suspension samt gelöster Bestandteile getrocknet, ohne Wäsche. <strong>Das ist der Benchmark, gegen den jedes andere Konzept argumentieren muss.</strong></p>
+    </li>
+    <li class="item">
+      <div class="head"><span class="year">Option 4</span><h3>Zentrifugation</h3></div>
+      <p>Die Triebkraft wirkt direkt auf die Partikel und wird nicht vom Kuchenwiderstand begrenzt (D·07). Kommerzielle Laborzentrifugen mit hoher g-Zahl tragen den Feststoff im Maßstab von 5–10 mL min<sup>−1</sup> aber nicht kontinuierlich aus; der vollständig kontinuierliche Feststoffaustrag ist eine offene Entwicklungsaufgabe.</p>
+    </li>
+  </ol>
+
+  <div class="note" style="margin-top:18px">
+    <h4>Folgerung und nächster Schritt</h4>
+    <p>Ohne vorherige Agglomeration ist für eine Fest-Flüssig-Trennung von 100–300 nm die Zentrifugation das einzige der betrachteten mechanischen Verfahren mit ausreichender Triebkraft.</p>
+    <p><strong>Nächster Schritt zur Klärung der Machbarkeit:</strong> Vakuum-Nutschenversuche mit der Zielsuspension auf 0,1- und 0,2-µm-Membranen, um den spezifischen Kuchenwiderstand α und die Kompressibilität zu bestimmen. Dabei zuerst mit der Hermia-Auftragung (B·01) prüfen, ob überhaupt Kuchenfiltration vorliegt, und die Kompressibilität aus Versuchen bei mehreren Drücken über <span class="m">α = α<sub>0</sub> · Δp<sup>n<sub>c</sub></sup></span> bestimmen (<span class="m">n<sub>c</sub></span> = 0: inkompressibel).</p>
+  </div>
+</section>
+
+<!-- ============ D·09 ============ -->
+<section id="d09">
+  <div class="shead"><span class="snum">D·09</span><h2>Mögliche Prüfungsfragen</h2></div>
+  <p class="lede">Erst selbst beantworten, dann aufklappen.</p>
+  <div class="qa">
+    <details>
+      <summary>Warum setzen Sie nicht einfach eine Membran statt der Fritte ein?</summary>
+      <div class="ans"><p>Das löst nur das Rückhalteproblem. Den Fluss begrenzt der Kuchen, nicht das Medium: Der Membranwiderstand liegt bei etwa 10<sup>10</sup> m<sup>−1</sup>, ein 1-mm-Kuchen aus 200-nm-Partikeln bei 2,5 · 10<sup>13</sup> m<sup>−1</sup>. Und die Entfeuchtung scheitert am Eintrittsdruck des Kuchens, der von der Membran unabhängig ist. <strong>Das Filtermedium lässt sich lösen, der Filterkuchen nicht.</strong></p></div>
+    </details>
+    <details>
+      <summary>Ist der CVSF mit Membran dann nicht ein Membranverfahren?</summary>
+      <div class="ans"><p>Nach der Porengröße ja, Mikrofiltration. Nach Wirkprinzip und Ziel nein: Der Kuchen wird bewusst gebildet und ist das Produkt; das ist Kuchenfiltration mit Mikrofiltrationsmembran als Filtermedium, also „dead-end microfiltration“. Physikalisch unterscheiden sich Kuchenfiltration, MF und UF ohnehin nicht, alle drei sind Porenströmung nach Darcy. Ein Wechsel der Physik tritt erst bei der Umkehrosmose ein (B·02).</p></div>
+    </details>
+    <details>
+      <summary>Warum nicht Überdruck statt Vakuum?</summary>
+      <div class="ans"><p>Für den Fluss hilft das linear in Δp, bei kompressiblen Nanokuchen unterproportional. Für die Entfeuchtung müsste der Gasdruck über 25 bar liegen (200 nm, Wasser), für eine nennenswerte Entsättigung noch deutlich höher. Das überschreitet übliche Druckfilter, und der Kuchen würde dabei weiter verdichtet.</p></div>
+    </details>
+    <details>
+      <summary>Hilft eine Verdrängungswäsche mit Ethanol vor der Entfeuchtung?</summary>
+      <div class="ans"><p>Sie senkt <span class="m">p<sub>ce</sub></span> über <span class="m">γ</span> etwa um den Faktor 3, bei 200 nm von rund 25 auf rund 8 bar. Das liegt immer noch eine Größenordnung über dem Vakuum. Bei deinen Kristallen ist genau dieser Effekt dagegen nützlich, weil er die Entfernung der Restflüssigkeit erleichtert (Paper V).</p></div>
+    </details>
+    <details>
+      <summary>Bis zu welcher Partikelgröße kann der CVSF überhaupt entfeuchten?</summary>
+      <div class="ans"><p>Aus <span class="m">p<sub>ce</sub> = Δp</span> folgt für Wasser, ε = 0,4 und 0,8 bar eine kritische Größe von rund 6 µm, für Ethanol rund 2 µm. Darunter dringt kein Gas ein. Für eine praktisch nützliche Entsättigung liegt die Grenze höher, weil Δp deutlich über <span class="m">p<sub>ce</sub></span> liegen muss.</p></div>
+    </details>
+    <details>
+      <summary>Warum geht die Partikelgröße beim Widerstand quadratisch ein, beim Eintrittsdruck aber nur linear?</summary>
+      <div class="ans"><p>Beide hängen am hydraulischen Radius <span class="m">r<sub>h</sub> = ε ⁄ [S<sub>v</sub>(1 − ε)]</span>. Die Strömungsgeschwindigkeit in einer Pore skaliert mit <span class="m">r<sub>h</sub><sup>2</sup></span> (Hagen-Poiseuille), der Kapillardruck mit <span class="m">1 ⁄ r<sub>h</sub></span> (Young-Laplace). Anschaulich: Reibung ist Fläche mal Scherrate, zwei Faktoren <span class="m">1⁄d</span>; Kapillardruck ist Umfang durch Fläche, ein Faktor <span class="m">1⁄d</span>.</p></div>
+    </details>
+    <details>
+      <summary>Wie würden Sie den Kuchenwiderstand dieser Suspension bestimmen?</summary>
+      <div class="ans"><p>Nutschenversuch auf 0,1- und 0,2-µm-Membranen, Auftragung <span class="m">t ⁄ V</span> über <span class="m">V</span> nach VDI 2762-2. Aus der Steigung folgt α, aus dem Achsenabschnitt der Mediumwiderstand. Vorher mit der Hermia-Auftragung prüfen, ob der lineare Bereich wirklich Kuchenfiltration ist, und Versuche bei mehreren Drücken für die Kompressibilität fahren.</p></div>
+    </details>
+    <details>
+      <summary>Warum ist die Zentrifuge besser, wenn Stokes doch auch mit d² skaliert?</summary>
+      <div class="ans"><p>Weil der Zentrifuge eine Apparategröße gegenübersteht, die mit <span class="m">ω<sup>2</sup></span> wächst, und weil kein Kuchen entsteht, durch den die Flüssigkeit strömen muss. Bei der Vakuumfiltration ist die Triebkraft auf unter 1 bar gedeckelt und der Widerstand wächst mit jeder abgeschiedenen Partikel.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ D·10 ============ -->
+<section id="d10">
+  <div class="shead"><span class="snum">D·10</span><h2>Formelzeichen und Annahmen (Teil B–D)</h2></div>
+  <table>
+    <thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th><th>Verwendeter Wert</th></tr></thead>
+    <tbody>
+      <tr><td><span class="m">d, d<sub>32</sub></span></td><td>Partikelgröße (Sauterdurchmesser)</td><td>m</td><td>100–300 nm</td></tr>
+      <tr><td><span class="m">d<sub>Pore</sub></span></td><td>Porendurchmesser der Membran</td><td>m</td><td>0,1–0,2 µm</td></tr>
+      <tr><td><span class="m">ε</span></td><td>Kuchenporosität</td><td>–</td><td>0,4</td></tr>
+      <tr><td><span class="m">k</span></td><td>Permeabilität des Kuchens</td><td>m²</td><td>berechnet</td></tr>
+      <tr><td><span class="m">r<sub>c</sub></span></td><td>volumenbezogener Kuchenwiderstand, 1⁄k</td><td>m<sup>−2</sup></td><td>berechnet</td></tr>
+      <tr><td><span class="m">α</span></td><td>massenbezogener spezifischer Kuchenwiderstand</td><td>m kg<sup>−1</sup></td><td>∝ 1⁄d²</td></tr>
+      <tr><td><span class="m">R<sub>m</sub>, R<sub>c</sub></span></td><td>Widerstand des Mediums bzw. des Kuchens</td><td>m<sup>−1</sup></td><td>–</td></tr>
+      <tr><td><span class="m">v, J</span></td><td>Filtratfluss (Leerrohrgeschwindigkeit) bzw. Permeatfluss</td><td>m s<sup>−1</sup></td><td>berechnet</td></tr>
+      <tr><td><span class="m">Δp, TMP</span></td><td>Druckdifferenz über Kuchen bzw. Membran</td><td>Pa</td><td>0,8 bar</td></tr>
+      <tr><td><span class="m">h<sub>c</sub></span></td><td>Kuchenhöhe</td><td>m</td><td>1 mm</td></tr>
+      <tr><td><span class="m">η</span></td><td>dynamische Viskosität</td><td>Pa s</td><td>1 mPa s (Wasser)</td></tr>
+      <tr><td><span class="m">γ</span></td><td>Oberflächenspannung der Flüssigkeit gegen Gas (C·01)</td><td>N m<sup>−1</sup></td><td>72 mN m<sup>−1</sup> (Wasser), 22 mN m<sup>−1</sup> (Ethanol)</td></tr>
+      <tr><td><span class="m">θ</span></td><td>Randwinkel bzw. Benetzungswinkel, gemessen durch die Flüssigkeit; Vorzeichenwechsel von cos θ bei 90° (C·01)</td><td>°</td><td>0° (Kuchen), 115° (Wasser auf PTFE)</td></tr>
+      <tr><td><span class="m">p<sub>ce</sub></span></td><td>kapillarer Eintrittsdruck</td><td>Pa</td><td>berechnet</td></tr>
+      <tr><td><span class="m">k</span></td><td>Eintrittsdruckkoeffizient (6 Theorie, 4,6 nach Wakeman 1976)</td><td>–</td><td>4,6</td></tr>
+      <tr><td><span class="m">LEP</span></td><td>Flüssigkeitseintrittsdruck einer Membran</td><td>Pa</td><td>berechnet</td></tr>
+      <tr><td><span class="m">S, S<sub>∞</sub>, S<sub>R</sub></span></td><td>Sättigungsgrad, remanente und reduzierte Sättigung</td><td>–</td><td>S = 1 unterhalb p<sub>ce</sub></td></tr>
+      <tr><td><span class="m">λ</span></td><td>Porengrößenverteilungsindex (Brooks-Corey)</td><td>–</td><td>Modellparameter</td></tr>
+      <tr><td><span class="m">Δρ</span></td><td>Dichtedifferenz Feststoff–Flüssigkeit</td><td>kg m<sup>−3</sup></td><td>300 (Annahme)</td></tr>
+      <tr><td><span class="m">Σ</span></td><td>äquivalente Klärfläche einer Zentrifuge</td><td>m²</td><td>berechnet</td></tr>
+    </tbody>
+  </table>
+  <p class="lede">Alle Zahlen sind Abschätzungen mit idealisierten Annahmen (monodisperse Kugeln, inkompressibler Kuchen, reine Flüssigkeit). Sie zeigen Größenordnungen und ersetzen keine Messung von α, Kompressibilität und Kapillardruckkurve.</p>
+</section>
+
+<!-- =====================================================================
+     AUSBAU
+     ===================================================================== -->
+<div class="part" id="ausbau">
+  <p class="pl">Ausbauplan</p>
+  <h2>Was als Nächstes dazukommt</h2>
+  <p>Die folgenden Teile werden schrittweise ergänzt, jeweils mit Herleitung, Einflussgrößen und interaktiven Grafiken.</p>
+</div>
+<section>
+  <ol class="roadmap">
+    <li><span class="rl">Teil E</span><div><strong>Filtergleichung und Kompressibilität</strong><span>Ruth-Gleichung aus Darcy, Auswertung t⁄V über V nach VDI 2762-2, Mediumwiderstand, kompressible Kuchen.</span></div></li>
+    <li><span class="rl">Teil F</span><div><strong>Kinetik der mechanischen Entfeuchtung</strong><span>Entfeuchtungskurven, Kapillarzahl, remanente Sättigung, Gasdurchsatz, Schrumpfrisse.</span></div></li>
+    <li><span class="rl">Teil G</span><div><strong>Waschtheorie</strong><span>Waschkurve und ihre Phänomenologie, Verdrängungs- und Dispersionsmodell, Verdünnungs- und Verdrängungswäsche, Mehrstufenwäsche, Waschverhältnis.</span></div></li>
+    <li><span class="rl">Teil H</span><div><strong>Trocknung</strong><span>Konvektive, konduktive und Strahlungstrocknung mit Vor- und Nachteilen; Trocknungsverlaufskurve mit erstem und zweitem Trocknungsabschnitt.</span></div></li>
+    <li><span class="rl">Teil I</span><div><strong>Statistik</strong><span>Standardabweichung, Wiederholbarkeit und Reproduzierbarkeit, Konfidenzintervall, Fehlerfortpflanzung.</span></div></li>
+  </ol>
+</section>
+
+<footer>
+  Solid Process Engineering · Lernblatt zur Promotionsprüfung · Rechnungen in A·07 und C·04 basieren auf den Porositäten aus Paper V, Teil D auf der Machbarkeitsbewertung „Nanopartikel (100–300 nm): Grenzen der Vakuumfiltration im CVSF“ vom 11.11.2026.
+</footer>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+var NS='http://www.w3.org/2000/svg';
+var C1='#2E75A8', C2='#B8323F', INK='#16232B', SOFT='#4C6070', RULE='#C3CDD3', WASH='#E2E9ED';
+var FONT='Helvetica Neue, Helvetica, Arial, sans-serif';
+var LIQ={
+  water:{g:0.072,rho:997,n:'Wasser'},
+  ethanol:{g:0.022,rho:789,n:'Ethanol'},
+  acetone:{g:0.023,rho:784,n:'Aceton'},
+  ipa:{g:0.0217,rho:786,n:'Isopropanol'}
+};
+
+/* ---------------- helpers ---------------- */
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs){e.setAttribute(k,attrs[k]);}if(parent){parent.appendChild(e);}return e;}
+function txt(parent,x,y,s,attrs){var a={x:x,y:y,'font-family':FONT,'font-size':11,fill:SOFT};if(attrs){for(var k in attrs){a[k]=attrs[k];}}var t=el('text',a,parent);richSvg(t,s);return t;}
+function richSvg(t,s){
+  var parts=String(s).split(/(_\{[^}]*\}|_[A-Za-z0-9∞]+)/),sub=false;
+  parts.forEach(function(p){if(!p){return;}
+    var ts=document.createElementNS(NS,'tspan');
+    if(p.charAt(0)==='_'){ts.textContent=p.slice(1).replace(/[{}]/g,'');ts.setAttribute('dy','0.32em');ts.setAttribute('font-size','0.78em');sub=true;}
+    else{ts.textContent=p;if(sub){ts.setAttribute('dy','-0.32em');sub=false;}}
+    t.appendChild(ts);});
+}
+function richHtml(node,s){
+  node.textContent='';
+  String(s).split(/(_\{[^}]*\}|_[A-Za-z0-9∞]+)/).forEach(function(p){if(!p){return;}
+    if(p.charAt(0)==='_'){var sb=document.createElement('sub');sb.textContent=p.slice(1).replace(/[{}]/g,'');node.appendChild(sb);}
+    else{node.appendChild(document.createTextNode(p));}});
+}
+function setVerdict(v,cls,ic,t){v.className='verdict '+cls;v.querySelector('.ic').textContent=ic;richHtml(v.querySelector('.tx'),t);}
+function clear(g){while(g.firstChild){g.removeChild(g.firstChild);}}
+function nf(x,dig){return x.toLocaleString('de-DE',{maximumSignificantDigits:dig||3});}
+var SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function sci(x){
+  if(!isFinite(x)||x===0){return '–';}
+  var e=Math.floor(Math.log10(Math.abs(x)));var m=x/Math.pow(10,e);
+  if(Math.round(m*10)/10>=10){m/=10;e+=1;}
+  return m.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' · 10'+String(e).split('').map(function(c){return SUP[c];}).join('');
+}
+function fmtLen(m){
+  if(m<1e-6){return nf(m*1e9,3)+' nm';}
+  if(m<1e-3){return nf(m*1e6,3)+' µm';}
+  return nf(m*1e3,3)+' mm';
+}
+function fmtP(pa){
+  if(pa>=1e5){return nf(pa/1e5,3)+' bar';}
+  return nf(pa/100,3)+' mbar';
+}
+function fmtA(m2){
+  if(m2<1e-6){return '< 0,01 cm²';}
+  if(m2<0.1){return nf(m2*1e4,2)+' cm²';}
+  return nf(m2,2)+' m²';
+}
+function logMap(v,lo,hi){var a=Math.log10(lo),b=Math.log10(hi);return Math.pow(10,a+(v/1000)*(b-a));}
+function logInv(x,lo,hi){var a=Math.log10(lo),b=Math.log10(hi);return Math.round((Math.log10(x)-a)/(b-a)*1000);}
+function logspace(lo,hi,n){var a=Math.log10(lo),b=Math.log10(hi),r=[];for(var i=0;i<n;i++){r.push(Math.pow(10,a+(b-a)*i/(n-1)));}return r;}
+
+/* ---------------- shared tooltip ---------------- */
+function tipFor(container){
+  var t=container.querySelector('.chart-tip');
+  if(!t){t=document.createElement('div');t.className='chart-tip';container.appendChild(t);}
+  return t;
+}
+function placeTip(tip,container,clientX,clientY){
+  var r=container.getBoundingClientRect();
+  var x=clientX-r.left+14,y=clientY-r.top-12;
+  tip.style.opacity='1';
+  var w=tip.offsetWidth;
+  if(x+w>r.width-6){x=clientX-r.left-w-14;}
+  tip.style.left=x+'px';tip.style.top=Math.max(4,y-tip.offsetHeight)+'px';
+}
+function tipRow(tip,color,value,label,dash){
+  var row=document.createElement('div');
+  if(color){var k=document.createElement('span');k.className='k';k.style.borderTopColor=color;if(dash){k.style.borderTopStyle='dashed';}row.appendChild(k);}
+  var b=document.createElement('b');richHtml(b,value);row.appendChild(b);
+  if(label){var sp=document.createElement('span');richHtml(sp,'  '+label);row.appendChild(sp);}
+  tip.appendChild(row);
+}
+
+/* ---------------- generic chart ---------------- */
+function Chart(svg,cfg){
+  var W=cfg.W,H=cfg.H,m=cfg.m,pw=W-m.l-m.r,ph=H-m.t-m.b;
+  function s(ax,v,len){
+    var f=ax.log?(Math.log10(v)-Math.log10(ax.min))/(Math.log10(ax.max)-Math.log10(ax.min)):(v-ax.min)/(ax.max-ax.min);
+    return f*len;
+  }
+  this.sx=function(v){return m.l+s(cfg.x,v,pw);};
+  this.sy=function(v){return m.t+ph-s(cfg.y,v,ph);};
+  this.ix=function(px){var f=(px-m.l)/pw;f=Math.min(1,Math.max(0,f));return cfg.x.log?Math.pow(10,Math.log10(cfg.x.min)+f*(Math.log10(cfg.x.max)-Math.log10(cfg.x.min))):cfg.x.min+f*(cfg.x.max-cfg.x.min);};
+  this.m=m;this.pw=pw;this.ph=ph;this.cfg=cfg;
+  var self=this;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  var id='clip'+Math.random().toString(36).slice(2,8);
+  var defs=el('defs',{},svg);var cp=el('clipPath',{id:id},defs);el('rect',{x:m.l,y:m.t-2,width:pw,height:ph+4},cp);
+  var grid=el('g',{},svg);
+  cfg.y.ticks.forEach(function(t){
+    var y=self.sy(t[0]);
+    el('line',{x1:m.l,x2:m.l+pw,y1:y,y2:y,stroke:RULE,'stroke-width':1,opacity:t[2]===false?0:0.7},grid);
+    txt(grid,m.l-8,y+4,t[1],{'text-anchor':'end'});
+  });
+  cfg.x.ticks.forEach(function(t){
+    var x=self.sx(t[0]);
+    el('line',{x1:x,x2:x,y1:m.t+ph,y2:m.t+ph+5,stroke:SOFT,'stroke-width':1},grid);
+    txt(grid,x,m.t+ph+18,t[1],{'text-anchor':'middle'});
+  });
+  el('line',{x1:m.l,x2:m.l+pw,y1:m.t+ph,y2:m.t+ph,stroke:SOFT,'stroke-width':1},grid);
+  if(cfg.xLabel){txt(grid,m.l+pw,H-4,cfg.xLabel,{'text-anchor':'end','font-weight':700,'font-size':10,'letter-spacing':1});}
+  if(cfg.yLabel){txt(grid,m.l,m.t-10,cfg.yLabel,{'text-anchor':'start','font-weight':700,'font-size':10,'letter-spacing':1});}
+  this.dyn=el('g',{'clip-path':'url(#'+id+')'},svg);
+  this.ann=el('g',{},svg);
+  this.hov=el('g',{'pointer-events':'none'},svg);
+  var hit=el('rect',{x:m.l,y:m.t,width:pw,height:ph,fill:'transparent',style:'cursor:crosshair'},svg);
+  var container=svg.closest('.fig');
+  var tip=tipFor(container);
+  function move(ev){
+    var pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
+    var loc=pt.matrixTransform(svg.getScreenCTM().inverse());
+    var xv=self.ix(loc.x);
+    clear(self.hov);
+    var px=self.sx(xv);
+    el('line',{x1:px,x2:px,y1:m.t,y2:m.t+ph,stroke:INK,'stroke-width':1,opacity:0.35},self.hov);
+    var info=cfg.hover(xv);
+    tip.textContent='';
+    info.rows.forEach(function(r){tipRow(tip,r[0],r[1],r[2],r[3]);});
+    info.pts.forEach(function(p){
+      var py=self.sy(p[1]);
+      if(py>=m.t-1&&py<=m.t+ph+1){el('circle',{cx:px,cy:py,r:4.5,fill:p[0],stroke:'#fff','stroke-width':2},self.hov);}
+    });
+    placeTip(tip,container,ev.clientX,ev.clientY);
+  }
+  hit.addEventListener('pointermove',move);
+  hit.addEventListener('pointerdown',move);
+  hit.addEventListener('pointerleave',function(){clear(self.hov);tip.style.opacity='0';});
+}
+Chart.prototype.path=function(xs,fn,attrs){
+  var self=this,d='';
+  xs.forEach(function(x,i){var y=fn(x);if(!isFinite(y)||y<=0&&self.cfg.y.log){return;}
+    var yy=self.sy(y);yy=Math.max(-2000,Math.min(4000,yy));d+=(d?'L':'M')+self.sx(x).toFixed(2)+','+yy.toFixed(2);});
+  var a={d:d,fill:'none',stroke:C1,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'};
+  for(var k in attrs){a[k]=attrs[k];}
+  return el('path',a,this.dyn);
+};
+Chart.prototype.vline=function(x,color,label,dy){
+  var px=this.sx(x);if(px<this.m.l-1||px>this.m.l+this.pw+1){return;}
+  el('line',{x1:px,x2:px,y1:this.m.t,y2:this.m.t+this.ph,stroke:color,'stroke-width':1.5,'stroke-dasharray':'5 4'},this.dyn);
+  if(label){
+    var right=px>this.m.l+this.pw-60;
+    var t=txt(this.ann,px+(right?-5:5),this.m.t+12+(dy||0),label,{'text-anchor':right?'end':'start',fill:INK,'font-size':11,'font-weight':700});
+  }
+};
+Chart.prototype.hline=function(y,color,label,below){
+  var py=this.sy(y);if(py<this.m.t-1||py>this.m.t+this.ph+1){return;}
+  el('line',{x1:this.m.l,x2:this.m.l+this.pw,y1:py,y2:py,stroke:color,'stroke-width':1.5,'stroke-dasharray':'5 4'},this.dyn);
+  if(label){txt(this.ann,this.m.l+this.pw-4,py+(below?14:-6),label,{'text-anchor':'end',fill:INK,'font-size':11,'font-weight':700});}
+};
+Chart.prototype.dot=function(x,y,color){
+  var px=this.sx(x),py=this.sy(y);
+  if(py<this.m.t-1||py>this.m.t+this.ph+1||px<this.m.l-1||px>this.m.l+this.pw+1){return;}
+  el('circle',{cx:px,cy:py,r:5.5,fill:color,stroke:'#fff','stroke-width':2},this.ann);
+};
+Chart.prototype.reset=function(){clear(this.dyn);clear(this.ann);};
+
+var P_TICKS=[[1e2,'1 mbar'],[1e3,'10 mbar'],[1e4,'100 mbar'],[1e5,'1 bar'],[1e6,'10 bar'],[1e7,'100 bar'],[1e8,'1000 bar']];
+var D_TICKS=[[1e-7,'100 nm'],[1e-6,'1 µm'],[1e-5,'10 µm'],[1e-4,'100 µm']];
+
+/* ---------------- Trennspektrum ---------------- */
+function drawSpectrum(){
+  var svg=$('spectrum');if(!svg){return;}
+  var x0=128,x1=742,lo=-10,hi=-3;
+  function X(m){return x0+(Math.log10(m)-lo)/(hi-lo)*(x1-x0);}
+  var fig=svg.closest('.fig'),tip=tipFor(fig);
+  function hover(node,lines){
+    node.style.cursor='default';
+    node.addEventListener('pointermove',function(ev){tip.textContent='';lines.forEach(function(l,i){tipRow(tip,null,i===0?l:'',i===0?'':l);});placeTip(tip,fig,ev.clientX,ev.clientY);});
+    node.addEventListener('pointerleave',function(){tip.style.opacity='0';});
+  }
+  // highlight columns
+  var cols=[[1e-7,3e-7,'Nanoprojekt'],[1.6e-4,5.6e-4,'CVSF-Fraktionen']];
+  cols.forEach(function(c){
+    el('rect',{x:X(c[0]),y:20,width:X(c[1])-X(c[0]),height:300,fill:C2,opacity:0.09},svg);
+    el('line',{x1:X(c[0]),x2:X(c[0]),y1:20,y2:320,stroke:C2,'stroke-width':1,'stroke-dasharray':'3 3'},svg);
+    el('line',{x1:X(c[1]),x2:X(c[1]),y1:20,y2:320,stroke:C2,'stroke-width':1,'stroke-dasharray':'3 3'},svg);
+    txt(svg,(X(c[0])+X(c[1]))/2,14,c[2],{'text-anchor':'middle',fill:C2,'font-weight':700,'font-size':10.5});
+  });
+  // decade grid
+  for(var e=lo;e<=hi;e++){el('line',{x1:X(Math.pow(10,e)),x2:X(Math.pow(10,e)),y1:20,y2:320,stroke:RULE,'stroke-width':1,opacity:0.6},svg);}
+  txt(svg,0,30,'TRIEBKRAFT AUF FLÜSSIGKEIT',{'font-size':9,'font-weight':700,'letter-spacing':1});
+  var bands=[
+    ['Umkehrosmose',1e-10,1e-9,['Umkehrosmose (RO)','< 1 nm, dichte Membran','Lösungs-Diffusion','10–100 bar']],
+    ['Nanofiltration',1e-9,1e-8,['Nanofiltration (NF)','ca. 1 nm, MWCO 200–1000 Da','Sieb- und Ladungseffekt','5–40 bar']],
+    ['Ultrafiltration',2e-9,1e-7,['Ultrafiltration (UF)','ca. 2–100 nm, MWCO 1–1000 kDa','Siebeffekt, Porenströmung','1–10 bar']],
+    ['Mikrofiltration',1e-7,1e-5,['Mikrofiltration (MF)','ca. 0,1–10 µm','Siebeffekt, Porenströmung','0,1–2 bar']],
+    ['Kuchenfiltration',1e-6,1e-3,['Kuchenfiltration','ab ca. 1 µm, praktisch meist > 5–10 µm','Kuchen trennt, Porenströmung','Vakuum bis über 10 bar']]
+  ];
+  bands.forEach(function(b,i){
+    var y=38+i*26;
+    txt(svg,0,y+14,b[0],{fill:INK,'font-size':11.5});
+    var r=el('rect',{x:X(b[1]),y:y,width:X(b[2])-X(b[1]),height:19,fill:i===4?'#1F4E6B':C1,rx:2},svg);
+    hover(r,b[3]);
+  });
+  txt(svg,0,186,'TRIEBKRAFT AUF PARTIKEL',{'font-size':9,'font-weight':700,'letter-spacing':1});
+  txt(svg,0,208,'Zentrifugation',{fill:INK,'font-size':11.5});
+  var zr=el('rect',{x:X(1e-7),y:194,width:X(1e-3)-X(1e-7),height:19,fill:'#7F98A8',rx:2},svg);
+  hover(zr,['Zentrifugation','ab ca. 0,1 µm bei hohen g-Zahlen','Sedimentation im Zentrifugalfeld (Stokes)','Ultrazentrifugen auch darunter']);
+  // species
+  txt(svg,0,248,'BEISPIELE',{'font-size':9,'font-weight':700,'letter-spacing':1});
+  var sp=[
+    ['Ionen',1.5e-10,8e-10,0],['Proteine',3e-9,2e-8,0],['Bakterien',3e-7,1e-5,0],
+    ['kl. Moleküle',6e-10,2.5e-9,1],['Viren',2e-8,3e-7,1],['API-Kristalle',1e-5,1e-3,1]
+  ];
+  sp.forEach(function(s){
+    var y=s[3]===0?262:296;
+    el('rect',{x:X(s[1]),y:y,width:X(s[2])-X(s[1]),height:7,fill:'#9FB3C0',rx:3.5},svg);
+    txt(svg,X(s[1]),y-4,s[0],{fill:INK,'font-size':10.5});
+  });
+  // axis
+  el('line',{x1:x0,x2:x1,y1:322,y2:322,stroke:SOFT,'stroke-width':1},svg);
+  var lab=['0,1 nm','1 nm','10 nm','100 nm','1 µm','10 µm','100 µm','1 mm'];
+  for(var k=0;k<lab.length;k++){
+    var xx=X(Math.pow(10,lo+k));
+    el('line',{x1:xx,x2:xx,y1:322,y2:327,stroke:SOFT},svg);
+    txt(svg,xx,341,lab[k],{'text-anchor':k===0?'start':(k===lab.length-1?'end':'middle')});
+  }
+  txt(svg,x1,357,'GRÖSSE DER ZURÜCKGEHALTENEN SPEZIES',{'text-anchor':'end','font-size':9,'font-weight':700,'letter-spacing':1});
+}
+
+/* ---------------- Kapillardruckkurve ---------------- */
+function pcWidget(){
+  var root=$('pc-widget');if(!root){return;}
+  var D_LO=5e-8,D_HI=1e-3,P_LO=1e2,P_HI=1e7;
+  var st={liq:'water',d:450e-6,eps:0.451,th:0,dp:8e4,lam:3,sinf:0.15,rhos:1420};
+  var presets={
+    lp:{liq:'water',d:450e-6,eps:0.451,dp:8e4},
+    sp:{liq:'water',d:250e-6,eps:0.425,dp:8e4},
+    d20:{liq:'water',d:20e-6,eps:0.40,dp:8e4},
+    nano:{liq:'water',d:200e-9,eps:0.40,dp:8e4}
+  };
+  var chart=new Chart($('pc-chart'),{W:680,H:300,m:{l:52,r:18,t:26,b:40},
+    x:{min:1e2,max:1e8,log:true,ticks:P_TICKS},
+    y:{min:0,max:1,log:false,ticks:[[0,'0'],[0.25,'0,25'],[0.5,'0,5'],[0.75,'0,75'],[1,'1']]},
+    xLabel:'KAPILLARDRUCK p_k (LOG)',yLabel:'SÄTTIGUNG S',
+    hover:function(p){var pce=calc().pce;var S=sat(p,pce);return{rows:[[C1,'S = '+nf(S,3),'bei p_k = '+fmtP(p)]],pts:[[C1,S]]};}
+  });
+  function sat(p,pce){return p<=pce?1:st.sinf+(1-st.sinf)*Math.pow(pce/p,st.lam);}
+  function calc(){var L=LIQ[st.liq];var pce=4.6*(1-st.eps)/st.eps*L.g*Math.cos(st.th*Math.PI/180)/st.d;return{pce:pce,L:L};}
+  function rm(S,L){var a=S*st.eps*L.rho;return a/(a+(1-st.eps)*st.rhos);}
+  function sync(){
+    $('pc-liq').value=st.liq;
+    $('pc-d').value=logInv(st.d,D_LO,D_HI);
+    $('pc-eps').value=st.eps;$('pc-th').value=st.th;
+    $('pc-dp').value=logInv(st.dp,P_LO,P_HI);
+    $('pc-lam').value=st.lam;$('pc-sinf').value=st.sinf;$('pc-rhos').value=st.rhos;
+  }
+  function render(){
+    var c=calc(),pce=c.pce,S=sat(st.dp,pce);
+    $('pc-d-o').textContent=fmtLen(st.d);
+    $('pc-eps-o').textContent=nf(st.eps,3);
+    $('pc-th-o').textContent=st.th+'°';
+    $('pc-dp-o').textContent=fmtP(st.dp);
+    $('pc-lam-o').textContent=nf(st.lam,2);
+    $('pc-sinf-o').textContent=nf(st.sinf,2);
+    $('pc-rhos-o').textContent=nf(st.rhos,4)+' kg/m³';
+    $('pc-t-pce').textContent=fmtP(pce);
+    var ratio=st.dp/pce;
+    $('pc-t-ratio').textContent=ratio>=100?nf(ratio,2)+'×':nf(ratio,2);
+    $('pc-t-ratio-s').textContent=ratio<1?'Vakuum unter der Schwelle':'Δp über der Schwelle';
+    $('pc-t-s').textContent=nf(S,2);
+    $('pc-t-x').textContent=nf(rm(S,c.L)*100,3)+' %';
+    $('pc-t-x-s').textContent='bei S = 1: '+nf(rm(1,c.L)*100,3)+' %';
+    var v=$('pc-verdict');
+    if(ratio<1){setVerdict(v,'no','keine','Δp liegt unter dem Eintrittsdruck. Gas dringt nicht ein, der Kuchen bleibt vollständig gesättigt (S = 1) und verlässt den Apparat als Paste.');}
+    else if(ratio<2){setVerdict(v,'warn','knapp','Δp liegt nur knapp über dem Eintrittsdruck. Gas dringt in die größten Poren ein, die Gleichgewichtssättigung bleibt hoch.');}
+    else{setVerdict(v,'ok','möglich','Entfeuchtung bis S ≈ '+nf(S,2)+' im Gleichgewicht. Darunter liegt nur noch die remanente Sättigung; begrenzend sind Kinetik und Verweilzeit.');}
+    chart.reset();
+    var xs=logspace(1e2,1e8,320);
+    chart.path(xs,function(p){return sat(p,pce);});
+    var near=Math.abs(Math.log10(st.dp/pce))<0.45;
+    chart.vline(pce,SOFT,'p_ce',0);
+    chart.vline(st.dp,C2,'Δp',near?16:0);
+    chart.dot(st.dp,S,C2);
+  }
+  function bind(id,key,map){
+    $(id).addEventListener('input',function(e){st[key]=map(e.target.value);render();});
+  }
+  bind('pc-liq','liq',function(v){return v;});
+  bind('pc-d','d',function(v){return logMap(+v,D_LO,D_HI);});
+  bind('pc-eps','eps',function(v){return +v;});
+  bind('pc-th','th',function(v){return +v;});
+  bind('pc-dp','dp',function(v){return logMap(+v,P_LO,P_HI);});
+  bind('pc-lam','lam',function(v){return +v;});
+  bind('pc-sinf','sinf',function(v){return +v;});
+  bind('pc-rhos','rhos',function(v){return +v;});
+  root.querySelectorAll('[data-preset]').forEach(function(b){
+    b.addEventListener('click',function(){var p=presets[b.getAttribute('data-preset')];for(var k in p){st[k]=p[k];}st.th=0;sync();render();});
+  });
+  sync();render();
+}
+
+/* ---------------- Meniskus ---------------- */
+function menWidget(){
+  var svg=$('men-svg');if(!svg){return;}
+  var D_LO=5e-8,D_HI=1e-5;
+  var st={th:40,d:2e-7,liq:'water'};
+  var g=el('g',{},svg);
+  function render(){
+    clear(g);
+    var th=st.th*Math.PI/180,c=Math.cos(th),L=LIQ[st.liq];
+    var xl=150,xr=250,a=(xr-xl)/2,ye=150,yb=280;
+    // gas region tint
+    el('rect',{x:xl,y:20,width:xr-xl,height:yb-20,fill:'#F7F9FA'},g);
+    // liquid
+    var R=Math.abs(c)<1e-4?1e6:a/Math.abs(c);
+    var sweep=c>0?0:1;
+    var dpath='M'+xl+','+yb+' L'+xl+','+ye+' A'+R.toFixed(2)+','+R.toFixed(2)+' 0 0 '+sweep+' '+xr+','+ye+' L'+xr+','+yb+' Z';
+    el('path',{d:dpath,fill:'#BFD6E6'},g);
+    el('path',{d:'M'+xl+','+ye+' A'+R.toFixed(2)+','+R.toFixed(2)+' 0 0 '+sweep+' '+xr+','+ye,fill:'none',stroke:C1,'stroke-width':2.5},g);
+    // walls
+    el('rect',{x:60,y:20,width:xl-60,height:yb-20,fill:'#9FB3C0'},g);
+    el('rect',{x:xr,y:20,width:340-xr,height:yb-20,fill:'#9FB3C0'},g);
+    txt(g,105,40,'Wand',{'text-anchor':'middle',fill:INK});
+    txt(g,295,40,'Wand',{'text-anchor':'middle',fill:INK});
+    txt(g,200,40,'Gas',{'text-anchor':'middle',fill:SOFT});
+    txt(g,200,yb-12,'Flüssigkeit',{'text-anchor':'middle',fill:INK});
+    // contact angle at left wall: tangent t=(sin th, cos th)
+    var tx=Math.sin(th),ty=c,r=26;
+    el('line',{x1:xl,y1:ye,x2:xl+52*tx,y2:ye+52*ty,stroke:INK,'stroke-width':1.2},g);
+    var large=st.th>180?1:0;
+    el('path',{d:'M'+xl+','+(ye+r)+' A'+r+','+r+' 0 '+large+' 0 '+(xl+r*tx).toFixed(2)+','+(ye+r*ty).toFixed(2),fill:'none',stroke:C2,'stroke-width':1.6},g);
+    var hx=Math.sin(th/2),hy=Math.cos(th/2);
+    txt(g,xl+(r+12)*hx-4,ye+(r+12)*hy+4,'θ',{fill:C2,'font-size':14,'font-weight':700,'font-family':'Georgia, serif'});
+    // arrow for capillary action
+    var up=c>0.02,down=c<-0.02;
+    if(up||down){
+      var ax=365,y1=up?220:110,y2=up?110:220;
+      el('line',{x1:ax,y1:y1,x2:ax,y2:y2,stroke:up?C1:C2,'stroke-width':2.5},g);
+      el('path',{d:up?'M'+(ax-6)+','+(y2+10)+' L'+ax+','+y2+' L'+(ax+6)+','+(y2+10):'M'+(ax-6)+','+(y2-10)+' L'+ax+','+y2+' L'+(ax+6)+','+(y2-10),fill:'none',stroke:up?C1:C2,'stroke-width':2.5},g);
+      txt(g,ax,up?240:96,up?'Sog':'Abstoßung',{'text-anchor':'middle',fill:up?C1:C2,'font-size':10.5,'font-weight':700});
+    }
+    var p=4*L.g*Math.abs(c)/st.d;
+    $('men-th-o').textContent=st.th+'°';
+    $('men-d-o').textContent=fmtLen(st.d);
+    $('men-cos').textContent=nf(c,2);
+    $('men-p').textContent=Math.abs(c)<0.02?'≈ 0':fmtP(p);
+    var v=$('men-verdict');
+    if(up){setVerdict(v,'ok','benetzt','θ < 90°: Die Pore saugt die Flüssigkeit an. Gas braucht mindestens '+fmtP(p)+', um den Meniskus zurückzudrängen. Das ist der Bubble Point, beim Kuchen der kapillare Eintrittsdruck.');}
+    else if(down){setVerdict(v,'no','sperrt','θ > 90°: Die Pore stößt die Flüssigkeit ab. Die Flüssigkeit braucht mindestens '+fmtP(p)+', um einzudringen. Das ist der Flüssigkeitseintrittsdruck (LEP); Gas passiert frei.');}
+    else{setVerdict(v,'warn','neutral','θ ≈ 90°: ebener Meniskus, kein Kapillardruck. Weder Gas noch Flüssigkeit werden gesperrt.');}
+  }
+  $('men-d').value=logInv(st.d,D_LO,D_HI);$('men-th').value=st.th;$('men-liq').value=st.liq;
+  $('men-th').addEventListener('input',function(e){st.th=+e.target.value;render();});
+  $('men-d').addEventListener('input',function(e){st.d=logMap(+e.target.value,D_LO,D_HI);render();});
+  $('men-liq').addEventListener('input',function(e){st.liq=e.target.value;render();});
+  render();
+}
+
+/* ---------------- Skalierungsrechner ---------------- */
+function nanoWidget(){
+  var root=$('nano-widget');if(!root){return;}
+  var D_LO=5e-8,D_HI=1e-4,DP_LO=1e3,DP_HI=1e6,H_LO=1e-4,H_HI=1e-2;
+  var st={d:200e-9,eps:0.40,dp:8e4,h:1e-3,eta:1,q:10,aav:20,liq:'water'};
+  var presets={n100:{d:100e-9,eps:0.40},n200:{d:200e-9,eps:0.40},n300:{d:300e-9,eps:0.40},u20:{d:20e-6,eps:0.40},lp:{d:450e-6,eps:0.451}};
+  function k(d){return Math.pow(st.eps,3)*d*d/(180*Math.pow(1-st.eps,2));}
+  function v(d){return k(d)*st.dp/(st.eta*1e-3*st.h);}
+  function Q(){return st.q*1e-6/60;}
+  function areq(d){return Q()/v(d);}
+  function pce(d){return 4.6*(1-st.eps)/st.eps*LIQ[st.liq].g/d;}
+  function dkrit(){return 4.6*(1-st.eps)/st.eps*LIQ[st.liq].g/st.dp;}
+  var cA=new Chart($('nw-chart-a'),{W:440,H:290,m:{l:62,r:14,t:26,b:40},
+    x:{min:D_LO,max:D_HI,log:true,ticks:D_TICKS},
+    y:{min:1e-7,max:1e3,log:true,ticks:[[1e-6,'0,01 cm²'],[1e-4,'1 cm²'],[1e-2,'100 cm²'],[1,'1 m²'],[1e2,'100 m²']]},
+    xLabel:'PARTIKELGRÖSSE',yLabel:'ERFORDERLICHE FLÄCHE',
+    hover:function(d){var a=areq(d);return{rows:[[C1,fmtA(a),'bei d = '+fmtLen(d)],[C2,fmtA(st.aav*1e-4),'verfügbar',true]],pts:[[C1,a]]};}
+  });
+  var cP=new Chart($('nw-chart-p'),{W:440,H:290,m:{l:62,r:14,t:26,b:40},
+    x:{min:D_LO,max:D_HI,log:true,ticks:D_TICKS},
+    y:{min:1e2,max:1e8,log:true,ticks:P_TICKS},
+    xLabel:'PARTIKELGRÖSSE',yLabel:'EINTRITTSDRUCK',
+    hover:function(d){var p=pce(d);return{rows:[[C1,fmtP(p),'p_ce bei d = '+fmtLen(d)],[C2,fmtP(st.dp),'angelegt',true]],pts:[[C1,p]]};}
+  });
+  function sync(){
+    $('nw-d').value=logInv(st.d,D_LO,D_HI);$('nw-eps').value=st.eps;
+    $('nw-dp').value=logInv(st.dp,DP_LO,DP_HI);$('nw-h').value=logInv(st.h,H_LO,H_HI);
+    $('nw-eta').value=st.eta;$('nw-q').value=st.q;$('nw-a').value=st.aav;$('nw-liq').value=st.liq;
+  }
+  function verdict(id,cls,ic,t){setVerdict($(id),cls,ic,t);}
+  function render(){
+    $('nw-d-o').textContent=fmtLen(st.d);
+    $('nw-eps-o').textContent=nf(st.eps,3);
+    $('nw-dp-o').textContent=fmtP(st.dp);
+    $('nw-h-o').textContent=fmtLen(st.h);
+    $('nw-eta-o').textContent=nf(st.eta,2)+' mPa s';
+    $('nw-q-o').textContent=nf(st.q,3)+' mL/min';
+    $('nw-a-o').textContent=st.aav+' cm²';
+    var kk=k(st.d),vv=v(st.d),a=areq(st.d),p=pce(st.d),dk=dkrit(),aav=st.aav*1e-4;
+    $('nw-t-k').textContent=sci(kk)+' m²';
+    $('nw-t-v').textContent=vv*3.6e6>=1000?nf(vv*3.6e6,3):nf(vv*3.6e6,2);
+    $('nw-t-a').textContent=fmtA(a);
+    $('nw-t-a-s').textContent='für '+nf(st.q,3)+' mL/min';
+    $('nw-t-p').textContent=fmtP(p);
+    $('nw-t-p-s').textContent=LIQ[st.liq].n+', θ = 0°';
+    $('nw-t-dk').textContent=fmtLen(dk);
+    if(a<=aav){verdict('nw-v1','ok','Fläche','Die verfügbare Filterfläche reicht: erforderlich '+fmtA(a)+', verfügbar '+fmtA(aav)+'.');}
+    else{verdict('nw-v1','no','Fläche','Die Filterfläche reicht nicht: Es wird das '+nf(a/aav,2)+'-Fache der verfügbaren '+fmtA(aav)+' benötigt.');}
+    if(st.dp>p){verdict('nw-v2','ok','Entfeuchtung','Δp = '+fmtP(st.dp)+' liegt über p_ce = '+fmtP(p)+'. Gas kann in den Kuchen eindringen.');}
+    else{verdict('nw-v2','no','Entfeuchtung','Δp = '+fmtP(st.dp)+' liegt unter p_ce = '+fmtP(p)+', Faktor '+nf(p/st.dp,2)+'. Der Kuchen bleibt gesättigt. Mit diesen Parametern entfeuchtet erst ein Kuchen aus Partikeln oberhalb von d_krit = '+fmtLen(dk)+'.');}
+    var xs=logspace(D_LO,D_HI,200);
+    cA.reset();cA.path(xs,areq);cA.hline(aav,C2,'verfügbar',false);cA.vline(st.d,INK,null);cA.dot(st.d,a,C1);
+    cP.reset();cP.path(xs,pce);cP.hline(st.dp,C2,'Δp',false);cP.vline(st.d,INK,null);cP.dot(st.d,p,C1);
+    if(dk>D_LO&&dk<D_HI){var px=cP.sx(dk),py=cP.sy(st.dp);
+      el('circle',{cx:px,cy:py,r:4,fill:'#fff',stroke:C2,'stroke-width':2},cP.ann);
+      txt(cP.ann,px+6,py+16,'d_krit',{fill:C2,'font-size':11,'font-weight':700});}
+  }
+  function bind(id,key,map){$(id).addEventListener('input',function(e){st[key]=map(e.target.value);render();});}
+  bind('nw-d','d',function(v){return logMap(+v,D_LO,D_HI);});
+  bind('nw-eps','eps',function(v){return +v;});
+  bind('nw-dp','dp',function(v){return logMap(+v,DP_LO,DP_HI);});
+  bind('nw-h','h',function(v){return logMap(+v,H_LO,H_HI);});
+  bind('nw-eta','eta',function(v){return +v;});
+  bind('nw-q','q',function(v){return +v;});
+  bind('nw-a','aav',function(v){return +v;});
+  bind('nw-liq','liq',function(v){return v;});
+  root.querySelectorAll('[data-preset]').forEach(function(b){
+    b.addEventListener('click',function(){var p=presets[b.getAttribute('data-preset')];for(var kk in p){st[kk]=p[kk];}sync();render();});
+  });
+  sync();render();
+}
+
+/* ---------------- cos θ ---------------- */
+function cosWidget(){
+  var svg=$('cos-chart');if(!svg){return;}
+  var ch=new Chart(svg,{W:680,H:260,m:{l:52,r:18,t:26,b:40},
+    x:{min:0,max:180,log:false,ticks:[[0,'0°'],[30,'30°'],[60,'60°'],[90,'90°'],[120,'120°'],[150,'150°'],[180,'180°']]},
+    y:{min:-1,max:1,log:false,ticks:[[-1,'−1'],[-0.5,'−0,5'],[0,'0'],[0.5,'0,5'],[1,'1']]},
+    xLabel:'RANDWINKEL θ',yLabel:'cos θ',
+    hover:function(t){var c=Math.cos(t*Math.PI/180);
+      var w=Math.abs(c)<0.03?'neutral, kein Kapillardruck':(c>0?'benetzend: Gas braucht Druck':'nicht benetzend: Flüssigkeit braucht Druck');
+      return{rows:[[C1,'cos '+Math.round(t)+'° = '+nf(c,2),''],[null,w,'']],pts:[[C1,c]]};}
+  });
+  var x0=ch.sx(0),x9=ch.sx(90),x18=ch.sx(180),yt=ch.m.t,ph=ch.ph;
+  el('rect',{x:x0,y:yt,width:x9-x0,height:ph,fill:C1,opacity:0.07},ch.dyn);
+  el('rect',{x:x9,y:yt,width:x18-x9,height:ph,fill:C2,opacity:0.07},ch.dyn);
+  el('line',{x1:x0,x2:x18,y1:ch.sy(0),y2:ch.sy(0),stroke:SOFT,'stroke-width':1},ch.dyn);
+  ch.vline(90,SOFT,null);
+  var xs=[];for(var i=0;i<=180;i++){xs.push(i);}
+  ch.path(xs,function(t){return Math.cos(t*Math.PI/180);});
+  txt(ch.ann,x0+8,ch.sy(-0.75),'Gas braucht Druck',{fill:C1,'font-weight':700,'font-size':11.5});
+  txt(ch.ann,x0+8,ch.sy(-0.75)+15,'(p_ce, Bubble Point)',{fill:SOFT,'font-size':11});
+  txt(ch.ann,x18-8,ch.sy(0.8),'Flüssigkeit braucht Druck',{fill:C2,'font-weight':700,'font-size':11.5,'text-anchor':'end'});
+  txt(ch.ann,x18-8,ch.sy(0.8)+15,'(LEP, Hg-Porosimetrie)',{fill:SOFT,'font-size':11,'text-anchor':'end'});
+  [[115,'Wasser auf PTFE ≈ 115°',0.35],[140,'Quecksilber ≈ 140°',0.12]].forEach(function(p){
+    var cy=Math.cos(p[0]*Math.PI/180),px=ch.sx(p[0]);
+    el('line',{x1:px,x2:px,y1:ch.sy(cy)-6,y2:ch.sy(p[2])+4,stroke:SOFT,'stroke-width':0.8,'stroke-dasharray':'3 3'},ch.ann);
+    ch.dot(p[0],cy,C2);
+    txt(ch.ann,px+6,ch.sy(p[2]),p[1],{fill:INK,'font-size':11});
+  });
+}
+
+/* ---------------- Hysterese ---------------- */
+function hyWidget(){
+  var svg=$('hy-chart');if(!svg){return;}
+  var SINF=0.15,LAM=3,YMAX=5;
+  var st={dr:0.6,thr:10,tha:30,sg:0.1};
+  function ratio(){return st.dr*Math.cos(st.tha*Math.PI/180)/Math.cos(st.thr*Math.PI/180);}
+  function smax(){return 1-st.sg;}
+  function pD(S){if(S>=1){return 1;}return Math.pow((S-SINF)/(1-SINF),-1/LAM);}
+  function pI(S){var sm=smax();if(S>=sm){return ratio();}return ratio()*Math.pow((S-SINF)/(sm-SINF),-1/LAM);}
+  var ch=new Chart(svg,{W:680,H:330,m:{l:52,r:18,t:28,b:40},
+    x:{min:0,max:1,log:false,ticks:[[0,'0'],[0.25,'0,25'],[0.5,'0,5'],[0.75,'0,75'],[1,'1']]},
+    y:{min:0,max:YMAX,log:false,ticks:[[0,'0'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']]},
+    xLabel:'SÄTTIGUNGSGRAD S',yLabel:'p_k ⁄ p_ce',
+    hover:function(S){
+      if(S<=SINF+0.002){return{rows:[[null,'S < S_∞','nicht mechanisch entfernbar']],pts:[]};}
+      var d=pD(S),i=pI(S),sm=smax();
+      return{rows:[[C2,S>=1?'0 … 1':nf(d,3),'Entfeuchtung, S = '+nf(S,2)],[C1,S>=sm?'0 … '+nf(ratio(),2):nf(i,3),'Befeuchtung',true]],
+        pts:[[C2,Math.min(d,YMAX+1)],[C1,Math.min(i,YMAX+1)]]};}
+  });
+  function pts(fn,s0,s1,n){var r=[];for(var k=0;k<=n;k++){var S=s0+(s1-s0)*k/n;r.push([S,fn(S)]);}return r;}
+  function d(list){return list.map(function(p,i){var y=Math.max(-50,Math.min(400,ch.sy(Math.min(p[1],YMAX*3))));return (i?'L':'M')+ch.sx(p[0]).toFixed(1)+','+y.toFixed(1);}).join('');}
+  function render(){
+    if(st.tha<st.thr){st.tha=st.thr;$('hy-tha').value=st.tha;}
+    var r=ratio(),sm=smax(),lo=SINF+0.004;
+    $('hy-dr-o').textContent=nf(st.dr,2);
+    $('hy-thr-o').textContent=st.thr+'°';
+    $('hy-tha-o').textContent=st.tha+'°';
+    $('hy-sg-o').textContent=nf(st.sg,2);
+    $('hy-t-r').textContent=nf(r,2);
+    $('hy-t-g').textContent=nf(st.dr,2);
+    $('hy-t-w').textContent=nf(Math.cos(st.tha*Math.PI/180)/Math.cos(st.thr*Math.PI/180),2);
+    $('hy-t-s').textContent=nf(sm,2);
+    ch.reset();
+    var dr=[[1,0],[1,1]].concat(pts(pD,0.9999,lo,240));
+    var im=[[sm,0],[sm,r]].concat(pts(pI,sm-0.0001,lo,240));
+    var area=dr.concat(im.slice().reverse());
+    el('path',{d:d(area)+'Z',fill:'#E5C27A',opacity:0.35,stroke:'none'},ch.dyn);
+    var x0=ch.sx(SINF);
+    el('line',{x1:x0,x2:x0,y1:ch.m.t,y2:ch.m.t+ch.ph,stroke:SOFT,'stroke-width':1,'stroke-dasharray':'4 4'},ch.dyn);
+    el('path',{d:d(dr),fill:'none',stroke:C2,'stroke-width':2.2,'stroke-linejoin':'round'},ch.dyn);
+    el('path',{d:d(im),fill:'none',stroke:C1,'stroke-width':2.2,'stroke-dasharray':'7 4','stroke-linejoin':'round'},ch.dyn);
+    txt(ch.ann,x0-6,ch.m.t+12,'S_∞',{fill:INK,'font-weight':700,'text-anchor':'end'});
+    ch.dot(1,1,C2);
+    txt(ch.ann,ch.sx(1)-8,ch.sy(1)-8,'p_ce',{fill:C2,'font-weight':700,'text-anchor':'end'});
+    if(r<YMAX){ch.dot(sm,r,C1);
+      txt(ch.ann,ch.sx(sm)-8,ch.sy(r)-8,'p_ci',{fill:C1,'font-weight':700,'text-anchor':'end'});}
+    if(st.sg>=0.03){
+      var yb=ch.sy(0.2),xa=ch.sx(sm),xb=ch.sx(1);
+      el('line',{x1:xa,x2:xb,y1:yb,y2:yb,stroke:INK,'stroke-width':1},ch.ann);
+      el('line',{x1:xa,x2:xa,y1:yb-4,y2:yb+4,stroke:INK,'stroke-width':1},ch.ann);
+      el('line',{x1:xb,x2:xb,y1:yb-4,y2:yb+4,stroke:INK,'stroke-width':1},ch.ann);
+      txt(ch.ann,(xa+xb)/2,yb-7,'S_{g,r}',{fill:INK,'text-anchor':'middle'});
+    }
+    var sl=0.36;
+    txt(ch.ann,ch.sx(sl)+6,ch.sy(Math.min(pD(sl),YMAX))-10,'Entfeuchtung ↑',{fill:C2,'font-weight':700});
+    var sl2=0.62,yi=Math.min(pI(sl2),YMAX);
+    txt(ch.ann,ch.sx(sl2)-4,ch.sy(yi)+20,'Befeuchtung ↓',{fill:C1,'font-weight':700,'text-anchor':'end'});
+  }
+  function bind(id,key){$(id).addEventListener('input',function(e){st[key]=+e.target.value;render();});}
+  bind('hy-dr','dr');bind('hy-thr','thr');bind('hy-tha','tha');bind('hy-sg','sg');
+  render();
+}
+
+/* ---------------- Tabellen mobil + Navigation ---------------- */
+function labelTables(){
+  document.querySelectorAll('table').forEach(function(t){
+    var ths=t.querySelectorAll('thead th');if(!ths.length){return;}
+    var labels=Array.prototype.map.call(ths,function(th){return th.textContent.trim();});
+    t.querySelectorAll('tbody tr').forEach(function(tr){
+      Array.prototype.forEach.call(tr.children,function(td,i){if(labels[i]){td.setAttribute('data-l',labels[i]);}});
+    });
+  });
+}
+function navSpy(){
+  var links=document.querySelectorAll('.topnav a[data-part]');
+  var parts=Array.prototype.map.call(links,function(a){return $(a.getAttribute('data-part'));});
+  function upd(){
+    var y=window.scrollY+120,cur=-1;
+    parts.forEach(function(p,i){if(p&&p.offsetTop<=y){cur=i;}});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+}
+
+function init(){
+  labelTables();navSpy();
+  try{drawSpectrum();}catch(e){console.error(e);}
+  try{pcWidget();}catch(e){console.error(e);}
+  try{menWidget();}catch(e){console.error(e);}
+  try{cosWidget();}catch(e){console.error(e);}
+  try{hyWidget();}catch(e){console.error(e);}
+  try{nanoWidget();}catch(e){console.error(e);}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+
+</script>
+</body>
+</html>
