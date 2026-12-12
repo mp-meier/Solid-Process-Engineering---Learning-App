@@ -345,6 +345,8 @@
     <a href="#teil-k" data-part="teil-k">K · Wärme</a>
     <a href="#teil-l" data-part="teil-l">L · Stofftransport</a>
     <a href="#teil-m" data-part="teil-m">M · Verweilzeit</a>
+    <a href="#teil-n" data-part="teil-n">N · Eigene Arbeit</a>
+    <a href="#teil-o" data-part="teil-o">O · Prüfer</a>
     <a href="#ausbau" data-part="ausbau">Ausbau</a>
   </div>
 </nav>
@@ -370,7 +372,8 @@
     <a href="#teil-k"><span class="pl">Teil K</span><span class="pt">Wärme und Energiebilanz</span><span class="pd">offenes System, Fourier, Wärmeübergang, Wärmedurchgang</span></a>
     <a href="#teil-l"><span class="pl">Teil L</span><span class="pt">Stofftransport</span><span class="pd">Fick, Zwei-Film-Theorie, Analogie Sh und Nu</span></a>
     <a href="#teil-m"><span class="pl">Teil M</span><span class="pt">Verweilzeitverteilung</span><span class="pd">E(t), F(t), Momente, Dispersionsmodell, Bo per Nullstellensuche</span></a>
-    <a href="#ausbau" class="soon"><span class="pl">Teil N–O · geplant</span><span class="pt">Eigene Arbeit und Prüferbezug</span><span class="pd">nur aus gelieferten Inhalten</span></a>
+    <a href="#teil-n"><span class="pl">Teil N</span><span class="pt">Eigene Arbeit: CVSF</span><span class="pd">Dissertation und Paper I–V: Füllgrad, Verweilzeit, Schneckendesign, Waschen, Trocknungsmodul</span></a>
+    <a href="#teil-o"><span class="pl">Teil O</span><span class="pt">Prüferbezug</span><span class="pd">Forschungsschwerpunkte Torsten Stelzer, Brücken zur eigenen Arbeit</span></a>
   </nav>
 </header>
 
@@ -3056,22 +3059,382 @@
 </section>
 
 <!-- =====================================================================
+     TEIL N
+     ===================================================================== -->
+<div class="part" id="teil-n">
+  <p class="pl">Teil N</p>
+  <h2>Eigene Arbeit: der kontinuierliche Vakuumschraubenfilter</h2>
+  <p>Zusammenfassung der Dissertation „Advancement of the Continuous Vacuum Screw Filter for Processing Crystal Suspensions“ (TU Dortmund, 2026) und der Paper I–V, paraphrasiert. Zahlen stammen aus der Dissertation; wo die Paper abweichende Werte nennen, gilt die Dissertation als letzter Stand.</p>
+</div>
+
+<section id="n01">
+  <div class="shead"><span class="snum">N·01</span><h2>Motivation: kontinuierliche Kristallprozesskette im kleinen Maßstab</h2></div>
+  <p class="lede">Die Partikelisolierung ist der Engpass einer durchgängig kontinuierlichen Wirkstoffherstellung im kleinen Maßstab.</p>
+  <div class="two">
+    <div>
+      <h3>Warum kontinuierlich</h3>
+      <ul>
+        <li>Batch: sequentielle Grundoperationen, An- und Abfahren, Reinigung, Endproduktprüfung, Batch-zu-Batch-Schwankungen.</li>
+        <li>Kontinuierlich (continuous manufacturing, CM): höhere Raum-Zeit-Ausbeute, gleichbleibende Qualität über PAT und Echtzeitregelung (Quality by Design: CMA, CPP, CQA), kleinere Anlagen, flexiblere Lieferkette.</li>
+        <li>In der Dissertation zitierte Fallstudie (Schaber et al. 2011): Gesamtkosten etwa 9–40 % niedriger, Investitionen bis zu 20–76 % niedriger, Wasser etwa 61 % und Lösungsmittel etwa 21 % weniger. Betriebskosten können aber auch steigen, daher Einzelfallprüfung.</li>
+        <li>Regulatorisch: ICH Q13 als gemeinsame Grundlage. Laut FDA (Stand Mai 2026, in der Dissertation zitiert) 17 zugelassene Arzneimittel mit CM.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Warum klein</h3>
+      <ul>
+        <li>Viele hochwertige Wirkstoffe brauchen nur <strong>250–1000 kg a<sup>−1</sup></strong> (hoher Produktwert, Marktsegmentierung, frühe Entwicklung).</li>
+        <li>Gleiche Anlage für Entwicklung und Produktion, Suspensionsströme <strong>&lt; 100 mL min<sup>−1</sup></strong>.</li>
+        <li>Über <strong>90 %</strong> der niedermolekularen Wirkstoffe sind kristallin, deshalb braucht CM eine durchgängige Kristallprozesskette (crystal process chain, CPC): Kristallisation → Fest-Flüssig-Trennung → Waschen → Trocknen.</li>
+        <li>Kontinuierliche Kristallisatoren gibt es: MSMPR, Rohr-Pfropfenstrom, Hybride wie Taylor-Couette- und Ringspaltkristallisator. Kontinuierliche Isolierung im kleinen Maßstab ist dagegen selten.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="figcap">Quelle: Dissertation Meier, Kap. 1.1, mit den dort zitierten Arbeiten.</p>
+</section>
+
+<section id="n02">
+  <div class="shead"><span class="snum">N·02</span><h2>Technologielandschaft der kontinuierlichen Partikelisolierung</h2></div>
+  <p class="lede">Fünf Konzepte im kleinen Maßstab, zwei davon nur semi-kontinuierlich.</p>
+  <table>
+    <thead><tr><th>Technologie</th><th>Prinzip</th><th>Stärken</th><th>Offene Punkte</th></tr></thead>
+    <tbody>
+      <tr><td><strong>CFC</strong> Continuous Filter Carousel (Alconbury Weston), semi-kontinuierlich</td><td>Karussell mit fünf Kammern; Filtration, Waschen, Entfeuchten, Trocknen und Austrag batchweise mit fester Taktzeit</td><td>gut charakterisiert; mechanistisches Modell (Destro et al.), Simulator, Regelung</td><td>Batch-Charakter in jeder Kammer</td></tr>
+      <tr><td><strong>QCFBC</strong> Quasi-Continuous Filter Belt Crystallizer (TU Dortmund, Apparatedesign), semi-kontinuierlich</td><td>fünf Behälter auf einem Filterband; vier zur Kühlkristallisation, im letzten Filtration, Waschen, Trocknen</td><td>Kristallisation integriert; 14 h Dauerbetrieb mit Saccharose/Wasser</td><td>quasi-kontinuierlich</td></tr>
+      <tr><td><strong>CRPF</strong> Continuous Rotary Plate Filter (CONTINUUS Pharmaceuticals)</td><td>rotierende Filterplatte mit festen Positionen für Filtration, Waschen, Austrag, Reinigung</td><td>Wu et al.: über 99,9 % Verunreinigung entfernt bei Waschverhältnis 0,22</td><td>keine Trocknung; wenige Stoffsysteme untersucht</td></tr>
+      <tr><td><strong>CHBF</strong> Continuous Horizontal Belt Filter (BME Budapest, H-ION)</td><td>Filterband mit vier Vakuumzonen, drei Waschdüsen (auch zum Trocknen mit Druckluft)</td><td>an MSMPR und Pfropfenstrom-Kristallisator gekoppelt</td><td>Verblocken des Bands durch Fällung; Waschen und Trocknen nicht optimiert; Restfeuchte stark lösungsmittelabhängig</td></tr>
+      <tr><td><strong>CVSF</strong> Continuous Vacuum Screw Filter (TU Dortmund, Anlagen- und Prozessdesign, Patent 2021)</td><td>Schnecke fördert den Kuchen durch modulare Rohrabschnitte für Filtration, Waschen, Trocknen</td><td>voll kontinuierlich, modular, schonend, alle Schritte in einem Apparat</td><td>Gegenstand dieser Arbeit: Flexibilität, Robustheit, Ressourcenbedarf</td></tr>
+    </tbody>
+  </table>
+  <p>Anforderungen an jede kontinuierliche Isolierung: reine, trockene, rieselfähige Partikel, Erhalt der Partikelgrößenverteilung (PSD) und <strong>Rückverfolgbarkeit der Feststoffphase</strong>.</p>
+  <p class="figcap">Quelle: Dissertation Meier, Kap. 1.2; Paper II, Einleitung.</p>
+</section>
+
+<section id="n03">
+  <div class="shead"><span class="snum">N·03</span><h2>Aufbau, Modellsystem und Qualitätsziele</h2></div>
+  <p class="lede">Ein Rohr aus 14 cm langen Modulen, darin eine PTFE-Schnecke, unten ein Filtermedium unter Vakuum.</p>
+  <div class="two">
+    <div>
+      <h3>Apparat</h3>
+      <ul>
+        <li>Module: Filtration (F), Waschen 1 (W), Waschen 2 (W), Trocknen (D). Konfigurationen F, FW, FWW, FWWD, dazu ein integriertes Waschmodul F(WW)D.</li>
+        <li>Schnecke aus PTFE: <span class="m">d<sub>o</sub> = 25 mm</span>, Länge 380 mm (drei Module), Blattbreite 1 mm; Modulinnendurchmesser 25,2 mm.</li>
+        <li>Filtermedium Glasfritte, Porengröße 40–100 µm; Vakuum bis Δp = 400 mbar.</li>
+        <li>Vorwärmer vor dem Filter: Suspension um 3 K erwärmen, damit Restübersättigung aus der Kristallisation nicht auf dem Filtermedium auskristallisiert und es verblockt.</li>
+        <li>Waschflüssigkeiten: Ethanol/Wasser 4:1 (v/v) in Waschstufe 1, absolutes Ethanol in Waschstufe 2.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Modellsystem L-Alanin/Wasser</h3>
+      <ul>
+        <li>preiswert, ungefährlich, API-ähnliche Eigenschaften; ρ<sub>s</sub> = 1420 kg m<sup>−3</sup>, bipyramidal.</li>
+        <li>Grobe Fraktion 355–560 µm (ε = 45,1 %), moderat feine Fraktion 160–355 µm (ε = 42,5 %).</li>
+        <li>Löslichkeit in Wasser: <span class="m">c* = 0,11238 · exp(9,0849·10<sup>−3</sup> · ϑ)</span> in g g<sup>−1</sup>, ϑ in °C.</li>
+        <li>Wasser ist Lösungsmittel, Ethanol Antisolvens.</li>
+      </ul>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Qualitätsziel (CQA)</th><th>Kriterium</th><th>Messung</th></tr></thead>
+    <tbody>
+      <tr><td>Reinheit</td><td>Restbeladung Brillantblau (BB) &lt; 5 ppm, entspricht <span class="m">X*<sub>BB</sub> = X<sub>BB</sub> ⁄ X<sub>BB,0</sub> ≤ 0,03 %</span> bei X<sub>BB,0</sub> ≈ 15 000 ppm</td><td>BB als künstliche Verunreinigung in der Mutterlauge, offline UV-Vis</td></tr>
+      <tr><td>Restfeuchte</td><td>&lt; 1 % (trocken, rieselfähig)</td><td>Chromotrop (CH) als Farbstoff in Waschflüssigkeit 1, UV-Vis</td></tr>
+      <tr><td>PSD-Erhalt</td><td>PSD<sub>in</sub> ≈ PSD<sub>out</sub>: d<sub>50,3</sub>, d<sub>90−10,3</sub>, Agglomerationsgrad Ag<sub>3</sub></td><td>dynamische Bildanalyse; Ag<sub>3</sub> = Volumen nicht-einzelner Partikel ⁄ Gesamtvolumen</td></tr>
+      <tr><td>Rückverfolgbarkeit</td><td>Pfropfenströmung, <span class="m">N<sub>ax</sub> &gt; 25</span></td><td>PVC-Tracer, Impulsmethode (<a class="xref" href="#n05">N·05</a>)</td></tr>
+    </tbody>
+  </table>
+  <p>Ag<sub>3</sub> unterscheidet nicht zwischen Agglomeraten (feste Brücken) und Aggregaten (lose Haftung). Die Farbstoffe machen beide Waschfronten von der Seite sichtbar: blau → rot in Waschstufe 1, rot → farblos in Waschstufe 2. Scharfe Farbübergänge zeigen, dass es weder Totzonen noch Rückströmung gibt.</p>
+  <p class="figcap">Quelle: Dissertation Meier, Kap. 2.1, 4.1, 5.2.3.1; Paper II–V, Methodenteile.</p>
+</section>
+
+<section id="n04">
+  <div class="shead"><span class="snum">N·04</span><h2>Füllgrad und Verweilzeit</h2></div>
+  <p class="lede">Beide sind kritische Prozessparameter. Bei gegebener Schnecke hängen beide nur an der Drehzahl, das ist das Kernproblem der Arbeit.</p>
+  <div class="eq center">
+    <span class="tag">Füllgrad</span>
+    <span class="m">α = <span class="fr"><span class="n">V<sub>FC</sub></span><span class="d">V<sub>coil</sub></span></span> = <span class="fr"><span class="n">Q<sub>FC</sub>(Q<sub>susp</sub>, w<sub>solid</sub>, ε)</span><span class="d"><span class="hot">n<sub>screw</sub></span> · V<sub>coil</sub>(d<sub>o</sub>, d<sub>i</sub>, P, w<sub>blade</sub>, N<sub>flight</sub>)</span></span></span>
+  </div>
+  <div class="eq center">
+    <span class="tag">Hydrodynamische Verweilzeit</span>
+    <span class="m">τ = <span class="fr"><span class="n">N<sub>coil</sub></span><span class="d">n<sub>screw</sub></span></span> = <span class="fr"><span class="n">L<sub>screw</sub></span><span class="d">P · <span class="hot">n<sub>screw</sub></span></span></span></span>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Kuchenvolumenstrom</h3>
+      <div class="eq"><span class="m">Q<sub>FC</sub> = <span class="fr"><span class="n">ṁ<sub>solid</sub></span><span class="d">(1 − ε) · ρ<sub>solid</sub></span></span></span></div>
+      <div class="eq"><span class="m">ṁ<sub>solid</sub> = Q<sub>susp</sub> · <span class="op">(</span><span class="fr"><span class="n">1</span><span class="d">ρ<sub>solid</sub></span></span> + <span class="fr"><span class="n">1 − w<sub>solid</sub></span><span class="d">w<sub>solid</sub> · ρ<sub>ML</sub></span></span><span class="op">)</span><sup>−1</sup></span></div>
+    </div>
+    <div>
+      <h3>Windungsvolumen</h3>
+      <div class="eq"><span class="m">V<sub>coil</sub> = <span class="fr"><span class="n">π</span><span class="d">4</span></span> (d<sub>o</sub><sup>2</sup> − d<sub>i</sub><sup>2</sup>) P − N<sub>flight</sub> V<sub>flight</sub></span></div>
+      <div class="eq"><span class="m">V<sub>flight</sub> = w<sub>blade</sub> (A<sub>o</sub> − A<sub>i</sub>)</span></div>
+      <div class="eq"><span class="m">A = 0,25 · d · (P + √(π<sup>2</sup> d<sup>2</sup> + P<sup>2</sup>))</span></div>
+      <p>Flügelvolumen nach DIN 15261-1.</p>
+    </div>
+  </div>
+  <div class="note">
+    <h4>Betriebsfenster aus Steenwegs Vorarbeiten</h4>
+    <p>Unter etwa 30 % Füllgrad wird der Austrag ungleichmäßig, die Verweilzeitverteilung breit, und die Luft strömt über den Kuchen hinweg statt hindurch. Über 70 % droht Kompression mit Agglomeration oder Bruch. Zielwert: <strong>α = 50 %</strong>.</p>
+  </div>
+  <p><strong>Die Kopplung:</strong> Q<sub>susp</sub> und w<sub>solid</sub> gibt der Kristallisator vor. Für ein festes Schneckendesign legt n<sub>screw</sub> dann α und τ gleichzeitig fest. Ein hoher Füllgrad verlangt eine kleine Drehzahl, also eine lange Verweilzeit, und umgekehrt. <strong>Die Lösung der Arbeit:</strong> Über d<sub>i</sub>, P und N<sub>flight</sub> stellt man V<sub>coil</sub> so ein, dass α = 50 % bei der Drehzahl erreicht wird, die die gewünschte Verweilzeit liefert. P wirkt direkt auf τ.</p>
+
+  <div class="fig" id="cvsf-widget">
+    <p class="figtitle">Rechner: Füllgrad und Verweilzeit der Schnecke</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="cv-di"><span>Wellendurchmesser d<sub>i</sub> in mm</span> <output id="cv-di-o"></output></label><input id="cv-di" type="range" min="12" max="23" step="0.5" value="16"></div>
+      <div class="ctrl"><label for="cv-p"><span>Steigung P in mm</span> <output id="cv-p-o"></output></label><input id="cv-p" type="range" min="5" max="30" step="0.5" value="12"></div>
+      <div class="ctrl"><label for="cv-nf"><span>Gänge N<sub>flight</sub></span> <output id="cv-nf-o"></output></label><input id="cv-nf" type="range" min="1" max="3" step="1" value="1"></div>
+      <div class="ctrl"><label for="cv-n"><span>Drehzahl n in rpm</span> <output id="cv-n-o"></output></label><input id="cv-n" type="range" min="0.5" max="6" step="0.5" value="1"></div>
+      <div class="ctrl"><label for="cv-q"><span>Kuchenstrom Q<sub>FC</sub> in cm³ min<sup>−1</sup></span> <output id="cv-q-o"></output></label><input id="cv-q" type="range" min="0.4" max="5" step="0.05" value="1.6"></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="tl">V<sub>coil</sub></span><span class="tv" id="cv-t-v"></span><span class="ts">cm³ je Windung</span></div>
+      <div class="tile"><span class="tl">Füllgrad α</span><span class="tv" id="cv-t-a"></span><span class="ts">Ziel 50 %</span></div>
+      <div class="tile"><span class="tl">τ (380 mm)</span><span class="tv" id="cv-t-t"></span><span class="ts">min, drei Module</span></div>
+      <div class="tile"><span class="tl">n für α = 50 %</span><span class="tv" id="cv-t-n"></span><span class="ts">rpm</span></div>
+    </div>
+    <p class="figcap">d<sub>o</sub> = 25 mm, w<sub>blade</sub> = 1 mm, L<sub>screw</sub> = 380 mm. Q<sub>FC</sub> ≈ 1,6 cm³ min<sup>−1</sup> entspricht dem Standardpunkt (20 mL min<sup>−1</sup>, 6 Gew.-%, grob): Aus Waschverhältnis 4,1 bei 3 mL min<sup>−1</sup> folgt Q<sub>pore</sub> ≈ 0,73 mL min<sup>−1</sup> und mit ε = 0,451 Q<sub>FC</sub> ≈ 1,6 cm³ min<sup>−1</sup>. Die Rechnung gibt die hydrodynamische Verweilzeit; gemessen ist sie wegen Rückgleiten 20–60 % länger.</p>
+  </div>
+  <p class="figcap">Quelle: Dissertation Meier, Gl. (1.1), (1.2), (2.1)–(2.7).</p>
+</section>
+
+<section id="n05">
+  <div class="shead"><span class="snum">N·05</span><h2>Rückverfolgbarkeit: Verweilzeitverteilung des Feststoffs</h2></div>
+  <p class="lede">Die Anwendung von Teil M auf die eigene Messung.</p>
+  <ul>
+    <li><strong>Tracer:</strong> PVC-Partikel derselben Siebfraktion, gleiche Feststoffdichte (1420 kg m<sup>−3</sup>), ähnliche Schüttdichte (760 statt 780 kg m<sup>−3</sup>), wasserunlöslich. 0,55 g, damit der Impuls in eine einzige Windung passt (kleinstes V<sub>coil</sub> = 1,58 cm³ fasst etwa 0,6 g).</li>
+    <li><strong>Probenahme:</strong> 3τ in 20 Intervalle geteilt, dicht zwischen τ und 2τ. L-Alanin mit Wasser weglösen, PVC trocknen und wiegen.</li>
+    <li><strong>Auswertung:</strong> F(t<sub>i</sub>) = Σ m<sub>i</sub> ⁄ m<sub>ges</sub>, E = dF ⁄ dt, τ<sub>m</sub> und σ² als Momente (<a class="xref" href="#m02">M·02</a>), normierte Zeit θ = t ⁄ τ.</li>
+    <li><strong>Dispersionsmodell</strong> mit geschlossen-geschlossenen Randbedingungen, N<sub>ax</sub> = u L ⁄ D<sub>ax</sub> implizit aus der Varianz (<a class="xref" href="#m05">M·05</a>):</li>
+  </ul>
+  <div class="eq center">
+    <span class="tag">Implizite Bestimmung von N<sub>ax</sub></span>
+    <span class="m"><span class="fr"><span class="n">σ<sup>2</sup></span><span class="d">τ<sub>m</sub><sup>2</sup></span></span> = <span class="fr"><span class="n">2</span><span class="d">N<sub>ax</sub></span></span> − <span class="fr"><span class="n">2</span><span class="d">N<sub>ax</sub><sup>2</sup></span></span> · <span class="op">(</span>1 − e<sup>−N<sub>ax</sub></sup><span class="op">)</span></span>
+  </div>
+  <p>Kriterium für Einzelschneckenförderer: <strong>N<sub>ax</sub> &gt; 25</strong> bedeutet Pfropfenströmung, die Partikel sind rückverfolgbar. N<sub>ax</sub> → 0 entspricht vollständiger Rückvermischung.</p>
+  <div class="note">
+    <h4>Rückgleiten (particle backslip)</h4>
+    <p>Δτ = (τ<sub>m</sub> − τ) ⁄ τ misst, wie stark Partikel auf der Schneckenflanke zurückrutschen. Eine große Steigung P bedeutet eine flache Flanke und damit mehr Rückgleiten. Entscheidend ist aber nicht Δτ selbst, sondern dass das Rückgleiten <strong>reproduzierbar</strong> ist. Dann bleibt N<sub>ax</sub> hoch, und die Verweilzeit lässt sich einplanen.</p>
+  </div>
+  <p class="figcap">Quelle: Dissertation Meier, Kap. 2.1.3.2, Gl. (2.20)–(2.27).</p>
+</section>
+
+<section id="n06">
+  <div class="shead"><span class="snum">N·06</span><h2>Ausgangspunkt: Vorarbeiten Steenweg und Paper I</h2></div>
+  <p class="lede">Der CVSF erfüllte die Qualitätsziele, war aber unflexibel.</p>
+  <table>
+    <thead><tr><th>Studie</th><th>Kernergebnis</th></tr></thead>
+    <tbody>
+      <tr><td>Steenweg, Filtration (DoE: Q<sub>susp</sub> 20–60 mL min<sup>−1</sup>, w 2–6 %, n 3–7 rpm)</td><td>Restfeuchte nach reiner Filtration 22,0 ± 3,7 %; PSD unbeeinflusst; Rückverfolgbarkeit hängt von allen drei Faktoren ab. Engste Verweilzeitverteilung bei α ≈ 51 %, breiteste bei 2,5 %. Mehr als 8 h Filtration ohne Verblocken.</td></tr>
+      <tr><td>Steenweg, Waschen (Flachstrahldüsen, je 35 mL min<sup>−1</sup>)</td><td>Einstufig: Restfeuchte 5–6 %, aber Agglomerationsgrad +27 %, weil L-Alanin in Ethanol/Wasser noch löslich ist (2,83 g kg<sup>−1</sup> bei 25 °C) und beim Entfeuchten Brücken bildet. Zweistufig: in Ethanol nur 0,18 g kg<sup>−1</sup>; PSD erhalten, Restfeuchte 1,0 ± 0,2 %.</td></tr>
+      <tr><td>Steenweg, Füllgrad und Verweilzeit</td><td>Höherer Füllgrad zwingt die Luft durch den Kuchen und senkt die Restfeuchte (einstufig 15 → 5 % bei α 20 → 62 %). Bei τ &gt; 11 min erreicht die zweistufige Wäsche etwa 1 %. Darunter fällt die Restfeuchte linear mit τ, die Trocknung ist also kinetisch begrenzt (Verdunstung der Kapillarflüssigkeit, 1. Trocknungsabschnitt, <a class="xref" href="#h02">H·02</a>).</td></tr>
+      <tr><td>Steenweg, Quader (AR ≈ 2) und Nadeln (AR ≈ 3–4)</td><td>Partikel schonend gefördert, aber nach zweistufiger Wäsche 11,6 % (Quader) bzw. 24,9 % (Nadeln) Restfeuchte. Erst ein Trocknungsmodul (Doppelmantel 60 °C plus angesaugte Luft) erreicht 0,56 bzw. 0,81 %. Größenmaß: Achslängenverteilung statt Äquivalentdurchmesser.</td></tr>
+      <tr><td>Steenweg, Kopplung an Slug-Flow-Kristallisator (SFC, geimpft)</td><td>Vorwärmer gegen Restübersättigung. PSD erhalten, im CVSF Deagglomeration. Für τ = 15 min nur α = 6,3 bzw. 12,7 % möglich.</td></tr>
+      <tr><td><strong>Paper I</strong> (Kufner, Meier et al., Crystals 2023): Keimbildner + SFC + CVSF</td><td>Kontinuierliche In-situ-Antisolvens-Keimbildung im 3D-gedruckten T-Mischer (90°-Einlässe, Ethanol, 5 Gew.-% im Gemisch) ersetzt Impfkristalle. SFC: Relativausbeute etwa 87 %, d<sub>50,3</sub> ≈ 377 µm. CVSF bei 1 rpm: α nur 5 %, τ = 32 min, Restfeuchte 3,0 % statt &lt; 1 %. PSD erhalten. Erste durchgängige CPC bis zum rieselfähigen Produkt.</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <h4>Daraus die Zielsetzung (Kap. 1.4)</h4>
+    <p><strong>Robust</strong> heißt: alle CQAs für wechselnde Suspensions- und Partikeleigenschaften erfüllen. <strong>Flexibel</strong> heißt: Füllgrad und Verweilzeit unabhängig einstellen, damit der CVSF an verschiedene Kristallisatoren koppelbar ist. <strong>Ressourceneffizient</strong> heißt: Waschmittelbedarf von Waschverhältnis ≈ 20 auf industrieübliche Werte (1,5–4) senken. Kristallisatoren unterscheiden sich stark, ein Turmkristallisator etwa liefert nur 0,1–8 mL min<sup>−1</sup> bei rund 20 Gew.-%.</p>
+  </div>
+  <p class="figcap">Quelle: Dissertation Meier, Kap. 1.3–1.4; Paper I.</p>
+</section>
+
+<section id="n07">
+  <div class="shead"><span class="snum">N·07</span><h2>Paper II: Schneckendesign entkoppelt Füllgrad und Verweilzeit</h2></div>
+  <p class="lede">Bei α = 50 % lässt sich τ über d<sub>i</sub> und P zwischen 16 und 32 min einstellen. Alle CQAs bleiben erfüllt.</p>
+  <table>
+    <thead><tr><th>Design</th><th>d<sub>i</sub> in mm</th><th>P in mm</th><th>n in rpm</th><th>τ in min</th><th>τ<sub>m</sub> in min</th><th>Δτ</th></tr></thead>
+    <tbody>
+      <tr><td>(a) etabliert</td><td>16</td><td>12</td><td>1</td><td>32</td><td>41,5</td><td>≈ 30 %</td></tr>
+      <tr><td>(b) d<sub>i</sub> größer</td><td>21</td><td>12</td><td>2</td><td>16</td><td>21,9</td><td>≈ 37 %</td></tr>
+      <tr><td>(c) P kleiner</td><td>16</td><td>6,5</td><td>2</td><td>29</td><td>36,0</td><td>≈ 24 %</td></tr>
+      <tr><td>(d) d<sub>i</sub> und P größer</td><td>21</td><td>23</td><td>1</td><td>17</td><td>26,9</td><td>≈ 58 %</td></tr>
+    </tbody>
+  </table>
+  <p>Grob (355–560 µm), Q<sub>susp</sub> = 20 mL min<sup>−1</sup>, 6 Gew.-%, Hohlkegeldüsen 15 mL min<sup>−1</sup> je Waschstufe.</p>
+  <ul>
+    <li><strong>PSD:</strong> in FWW für alle Designs erhalten; Agglomerationsgrad sogar etwa 10 % niedriger (Deagglomeration durch die Wäsche).</li>
+    <li><strong>Reinheit:</strong> über 99,97 % BB entfernt, also &lt; 5 ppm für alle Designs. Design (d) erreicht &lt; 1 ppm: dünnerer Kuchen, geringerer Kuchenwiderstand und andere Luftströmung. Schon nach der Filtration ist mehr Mutterlauge entfernt.</li>
+    <li><strong>Restfeuchte:</strong> &lt; 1 % nach FWW für alle Designs, kein Trocknungsmodul nötig.</li>
+    <li><strong>Rückverfolgbarkeit:</strong> N<sub>ax</sub> &gt; 25 für alle Designs und Konfigurationen. τ<sub>m</sub> liegt 20–60 % über τ, am stärksten bei (d) wegen der flachen Flanke.</li>
+    <li>Hypothesen: (1) Verweilzeit bei konstantem Füllgrad einstellbar ✓, (2) α = 50 % erfüllt die Anforderungen für jedes Design ✓, (3) Filtration und Waschen hängen von der Kuchendicke ab ✓.</li>
+  </ul>
+  <p class="figcap">Quelle: Dissertation Meier, Kap. 2; Paper II (Powder Technol. 469 (2026) 121808). Paper II nennt für (d) eine Abweichung von etwa 70 %; die Dissertation gibt 58 % an.</p>
+</section>
+
+<section id="n08">
+  <div class="shead"><span class="snum">N·08</span><h2>Paper III: moderat feine Partikel und zweigängige Schnecke</h2></div>
+  <p class="lede">Feinere Partikel rutschen stärker zurück und filtrieren schlechter. Ein zweiter Gang stabilisiert den Transport, ein Trocknungsmodul ersetzt die fehlende Entfeuchtung.</p>
+  <table>
+    <thead><tr><th>Design</th><th>d<sub>i</sub> ⁄ P ⁄ N<sub>flight</sub></th><th>τ<sub>FWW</sub></th><th>Δτ fein</th></tr></thead>
+    <tbody>
+      <tr><td>(a) etabliert</td><td>16 ⁄ 12 ⁄ 1</td><td>32 min</td><td>≈ 30 %</td></tr>
+      <tr><td>(b)</td><td>21 ⁄ 23 ⁄ 1</td><td>17 min</td><td>≈ 60 %, Transport unruhig</td></tr>
+      <tr><td>(c) zweigängig</td><td>21 ⁄ 24 ⁄ 2</td><td>16 min</td><td>≈ 50 %, stabil</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Hypothese 1 bestätigt:</strong> Ein zusätzlicher Gang verringert das Rückgleiten und sichert die Rückverfolgbarkeit feiner Partikel bei großer Steigung.</li>
+    <li><strong>Hypothese 2 teilweise:</strong> Reinheit wird bei Waschverhältnis 22,7 je Stufe erreicht, die Restfeuchte &lt; 1 % mit keinem Design (geringere Filtrierbarkeit). Deshalb braucht es ein Trocknungsmodul.</li>
+    <li><strong>Luftwiderstand:</strong> Die Schneckenblätter bremsen die Luftströmung. Design (b) hat je Modullänge weniger Blätter, die Luft wird effizienter durch den Kuchen gezwungen, und Filtration und Entfeuchtung sind besser. Der zweite Gang von (c) hebt diesen Vorteil wieder auf. Das ist nicht direkt gemessen, sondern aus den Ergebnissen abgeleitet.</li>
+    <li><strong>Hypothese 3 bestätigt:</strong> Die Verweilzeit <em>zwischen</em> den Waschstufen muss kurz sein. Zwischen den Stufen verdunstet bevorzugt Ethanol, der Wasseranteil im Porenwasser steigt, L-Alanin löst sich an. Das Ethanol der zweiten Stufe übersättigt dann und bildet Agglomerate. (b) und (c) haben etwa 40 % kürzere Verweilzeit und erhalten die PSD am besten.</li>
+    <li><strong>Integriertes Waschmodul F(WW)D:</strong> beide Waschstufen direkt hintereinander, kürzester Abstand. Selbst mit der etablierten Schnecke bleibt die PSD erhalten. Nach Waschstufe 2 sind noch etwa 19 % Restfeuchte, nach dem Trocknungsmodul &lt; 1 %, BB etwa 1,5 ppm. Nachteil: Die Filtrate beider Stufen lassen sich nicht getrennt auffangen (Recycling).</li>
+  </ul>
+  <div class="note">
+    <h4>Grenze der Übertragbarkeit</h4>
+    <p>Die Anlösung zwischen den Stufen ist spezifisch für einen wasserlöslichen Stoff mit Ethanol als Antisolvens. Bei typischen schlecht wasserlöslichen APIs aus organischem Lösungsmittel kehren sich die Rollen um: Wasser ist dann Antisolvens und bleibt bevorzugt im Kuchen, das Anlöserisiko sinkt.</p>
+  </div>
+  <p class="figcap">Quelle: Dissertation Meier, Kap. 3; Paper III (Powder Technol. 485 (2026) 123022).</p>
+</section>
+
+<section id="n09">
+  <div class="shead"><span class="snum">N·09</span><h2>Paper IV: ressourceneffizientes Waschen</h2></div>
+  <p class="lede">Eine Kapillare mit rundem Auslass statt der Hohlkegeldüse senkt den Waschmittelbedarf um 80 %.</p>
+  <div class="eq center">
+    <span class="tag">Waschverhältnis im kontinuierlichen Betrieb</span>
+    <span class="m">WR = <span class="fr"><span class="n">V<sub>WL</sub></span><span class="d">V<sub>pore</sub></span></span> = <span class="fr"><span class="n">Q<sub>WL</sub></span><span class="d">Q<sub>pore</sub></span></span>,&nbsp;&nbsp; Q<sub>pore</sub> = ε · Q<sub>FC</sub></span>
+  </div>
+  <p>Kritisches Waschverhältnis WR<sub>crit</sub>: das kleinste WR, bei dem alle CQAs noch erfüllt sind. Im Waschkurvendiagramm (<a class="xref" href="#g01">G·01</a>) ist das der Schnittpunkt der Kurve mit X*<sub>crit</sub> = 0,03 %.</p>
+  <div class="two">
+    <div>
+      <h3>Waschstufe 1: Reinheit</h3>
+      <ul>
+        <li>Vier Dosiereinheiten: Hohlkegeldüse HC 0.54 (Auslass 0,20 mm, 60°; bisheriger Standard), HC 0.85 (0,25 mm, 80°), Kapillare mit ovalem Auslass CO (2,0 × 0,4 mm), Kapillare mit rundem Auslass CC (1,82 mm).</li>
+        <li>Methode: WR schrittweise senken, nach jeder Änderung 1,5 τ<sub>m</sub> warten; Waschmodul 2 bleibt aus.</li>
+        <li>Ergebnis: Kapillaren waschen deutlich effizienter, weil sie die Flüssigkeit sanfter aufbringen (Düsen wirbeln die Kuchenoberfläche auf). CC: WR<sub>crit,1</sub> = 4,1 bei 3 mL min<sup>−1</sup> statt ≈ 20 bei 15 mL min<sup>−1</sup>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Waschstufe 2: Restfeuchte und PSD</h3>
+      <ul>
+        <li>Aufgabe: Wasser aus dem Porenraum durch Ethanol verdrängen.</li>
+        <li>Die Restfeuchte über WR<sub>2</sub> hat ein <strong>Minimum</strong> bei 4,1. Bei höherem WR bleibt überschüssiges Ethanol zurück, weil die Zeit bis zum Austrag nicht reicht. Bei niedrigerem WR bleibt Wasser zurück: höhere Oberflächenspannung, bessere Benetzung, damit höherer Kapillardruck (<a class="xref" href="#c04">C·04</a>), und niedrigerer Dampfdruck.</li>
+        <li>Im Minimum ist auch Ag<sub>3,out</sub> am kleinsten und liegt unter Ag<sub>3,in</sub>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><span class="tl">Waschverhältnis</span><span class="tv">20 → 4</span><span class="ts">je Stufe</span></div>
+    <div class="tile"><span class="tl">Ethanol je kg</span><span class="tv">20 → 4 L</span><span class="ts">Wasser 2,5 → 0,5 L</span></div>
+    <div class="tile"><span class="tl">Einsparung</span><span class="tv">≈ 11 500 L</span><span class="ts">Ethanol pro Jahr, dazu ≈ 1300 L Wasser</span></div>
+  </div>
+  <p>Der nicht optimierte Prozess verfehlte Restfeuchte und PSD-Erhalt und hätte eine Trocknung gebraucht. Der optimierte erfüllt alle CQAs ohne Trocknungsmodul. <strong>Numbering-up statt Scale-up:</strong> Bei größerem Durchmesser wird die gleichmäßige Verteilung der Waschflüssigkeit schwierig. Mehrere gleiche Einheiten behalten Geometrie und lokale Hydrodynamik des validierten Systems bei.</p>
+  <p class="figcap">Quelle: Dissertation Meier, Kap. 4; Paper IV (Sep. Purif. Technol. 407 (2026) 139106).</p>
+</section>
+
+<section id="n10">
+  <div class="shead"><span class="snum">N·10</span><h2>Paper V: Übertragbarkeit, kritisches Waschverhältnis und Trocknungsmodul</h2></div>
+  <p class="lede">Die Partikelgröße ändert WR<sub>crit</sub> kaum. Höhere axiale Transportgeschwindigkeit erhöht WR<sub>crit</sub>. Die Verweilzeit wirkt gegenläufig auf PSD und Restfeuchte.</p>
+  <table>
+    <thead><tr><th>Betriebspunkt (fein, 160–355 µm)</th><th>Schnecke</th><th>Q<sub>susp</sub>, n</th><th>τ<sub>m</sub></th><th>WR<sub>crit,1</sub></th><th>WR<sub>crit,2</sub></th><th>Ergebnis</th></tr></thead>
+    <tbody>
+      <tr><td>grob, Kap. 4 (Referenz)</td><td>16 ⁄ 12 ⁄ 1</td><td>20, 1 rpm</td><td>–</td><td>4,1</td><td>4,1</td><td>alle CQAs</td></tr>
+      <tr><td>OP 1</td><td>16 ⁄ 12 ⁄ 1</td><td>20, 1 rpm</td><td>42,3 min</td><td>4,5</td><td>4,5</td><td>Restfeuchte &lt; 1 %, PSD nicht erhalten</td></tr>
+      <tr><td>OP 2</td><td>21 ⁄ 24 ⁄ 2</td><td>20, 1 rpm</td><td>23,8 min</td><td>6,0</td><td>4,5</td><td>Restfeuchte &lt; 1 %, PSD nicht erhalten</td></tr>
+      <tr><td>OP 3</td><td>21 ⁄ 24 ⁄ 2</td><td>60, 3 rpm</td><td>8,9 min</td><td>7,6</td><td>7,6</td><td>PSD erhalten, Restfeuchte ≈ 7 %</td></tr>
+      <tr><td>OP 3 + Trocknungsmodul (FWWD)</td><td>21 ⁄ 24 ⁄ 2</td><td>60, 3 rpm</td><td>12,2 min</td><td>7,6</td><td>7,6</td><td><strong>alle CQAs</strong>, Restfeuchte 0,33 %</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Hypothese 1</strong> (feine Partikel brauchen höheres WR<sub>crit</sub>): weder bestätigt noch widerlegt. Gleicher kritischer Volumenstrom 3 mL min<sup>−1</sup> für beide Fraktionen. Der Unterschied 4,1 zu 4,5 kommt nur von der kleineren Porosität im Nenner (Auflösung 1 mL min<sup>−1</sup>).</li>
+    <li><strong>Hypothese 2</strong> (WR<sub>crit</sub> unabhängig von Schnecke und Durchsatz): widerlegt. Höhere axiale Partikelgeschwindigkeit verteilt die Waschflüssigkeit ungleichmäßiger. Bei hohem Durchsatz braucht es für dasselbe WR mehr absoluten Volumenstrom (Austrittsgeschwindigkeit 0,02 → 0,03 → 0,10 m s<sup>−1</sup>), das kann die Kuchenoberfläche resuspendieren. Verunreinigte Porenflüssigkeit mischt sich dann vor der Verdrängung ins Waschmittel.</li>
+    <li><strong>Hypothese 3</strong> (Verweilzeit kritisch für PSD und Restfeuchte): bestätigt. Kurz <em>zwischen</em> den Waschstufen schützt die PSD (feine Partikel haben mehr spezifische Oberfläche und lösen sich stärker an). Lang genug <em>nach</em> Waschstufe 2 sichert die Restfeuchte.</li>
+    <li><strong>Trocknungsmodul</strong> (vakuumgestützt konvektiv, Umgebungsluft wird durch den Kuchen gesaugt) löst den Zielkonflikt. Mit WR<sub>2</sub> = 1,0 wird zwar trocken, aber grob und agglomeriert: Die zweite Waschstufe bleibt als Lösungsmittelaustausch nötig.</li>
+  </ul>
+  <p class="figcap">Quelle: Dissertation Meier, Kap. 5; Paper V (Chem. Eng. Sci. 342 (2027) 125756).</p>
+</section>
+
+<section id="n11">
+  <div class="shead"><span class="snum">N·11</span><h2>Gesamtfazit, Grenzen, Ausblick</h2></div>
+  <p class="lede">Der CVSF reagiert auf drei Ebenen auf wechselnde Eingangsgrößen.</p>
+  <ol>
+    <li><strong>Schneckendesign</strong> (d<sub>i</sub>, P, N<sub>flight</sub>): stellt τ bei α = 50 % ein und hebt damit die Kopplung auf. Je feiner die Partikel, desto mehr hilft ein weiterer Gang.</li>
+    <li><strong>Optimierte zweistufige Wäsche</strong>: WR<sub>crit</sub> ≈ 4, im Bereich industrieller Batch-Wäsche.</li>
+    <li><strong>Modulkonfiguration</strong>: Ein Trocknungsmodul sichert die Restfeuchte, wenn die Verweilzeit sonst nicht reicht.</li>
+  </ol>
+  <div class="two">
+    <div>
+      <h3>Grenzen</h3>
+      <ul>
+        <li>Ein Modellsystem (L-Alanin/Wasser/Ethanol), zwei Siebfraktionen ≥ 160 µm, bipyramidal.</li>
+        <li>BB ist eine künstliche Verunreinigung; reale Verunreinigungen adsorbieren oder lösen sich anders.</li>
+        <li>WR-Raster 1 mL min<sup>−1</sup>; Luftwiderstand und BB-Haftung nicht direkt gemessen; Ag<sub>3</sub> trennt nicht zwischen Agglomerat und Aggregat.</li>
+        <li>Konstante, niedrige Drehzahlen; der Einfluss höherer Drehzahlen auf das Rückgleiten ist offen.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ausblick</h3>
+      <ul>
+        <li>Pharmazeutisch relevante Größen &lt; 100 µm und Nadeln: geringere Permeabilität, gewundenere Poren. Die Gleichgewichtssättigung der mechanischen Entfeuchtung (<a class="xref" href="#f02">F·02</a>) liegt dann über dem Ziel, thermische Trocknung wird Pflicht.</li>
+        <li>Organische Lösungsmittelsysteme: Die zweite Wäsche bleibt als Lösungsmittelaustausch nötig. Das Waschmittel muss flüchtig sein und darf das Produkt nicht lösen; seine Auswahl wird zur Auslegungsaufgabe.</li>
+        <li>Mehr Gänge, angepasster Prototyp für feine Partikel, Waschmittelrückgewinnung, Numbering-up.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="figcap">Quelle: Dissertation Meier, Kap. 6.</p>
+</section>
+
+<!-- =====================================================================
+     TEIL O
+     ===================================================================== -->
+<div class="part" id="teil-o">
+  <p class="pl">Teil O</p>
+  <h2>Prüferbezug: Torsten Stelzer</h2>
+  <p>Kurzer Überblick über Forschungsschwerpunkte, recherchiert am 12.12.2026. Nur Titel mit Quelle; Inhalte der Paper sind nicht im Detail ausgewertet. Brücken zur eigenen Arbeit in O·02 sind eigene Überlegungen, keine Aussagen des Prüfers.</p>
+</div>
+
+<section id="o01">
+  <div class="shead"><span class="snum">O·01</span><h2>Forschungsschwerpunkte</h2></div>
+  <p class="lede">Pharmazeutische Kristallisation mit Schwerpunkt auf kontinuierlicher Herstellung im kleinen Maßstab.</p>
+  <p>Profil laut Recherche: Pharmazeutische Technologie an der University of Puerto Rico, Medical Sciences Campus; Mitautorschaften mit der Myerson-Gruppe am MIT. Aktualität der Position bitte selbst prüfen.</p>
+  <table>
+    <thead><tr><th>Schwerpunkt</th><th>Repräsentative Arbeit</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Miniaturisierte kontinuierliche Kristallisation</strong>: kompakte Anlagen, Suspensionstransfer zwischen Stufen</td><td>Cui, O’Mahony, Jaramillo, Stelzer, Myerson: Custom-Built Miniature Continuous Crystallization System with Pressure-Driven Suspension Transfer. <em>OPRD</em> 20 (2016), doi 10.1021/acs.oprd.6b00113</td><td>Autorenschaft geprüft</td></tr>
+      <tr><td><strong>Impfkristalle für Rohrkristallisatoren</strong> durch Kontakt-Sekundärkeimbildung</td><td>Cui, Jaramillo, Stelzer, Myerson: Statistical Design of Experiment on Contact Secondary Nucleation as a Means of Creating Seed Crystals for Continuous Tubular Crystallizers. <em>OPRD</em> 19 (2015), doi 10.1021/op500229a</td><td>Autorenschaft geprüft</td></tr>
+      <tr><td><strong>Prozessanalytik (PAT)</strong> für kleine Mehrzweckplattformen; Ultraschall zur gleichzeitigen Messung von Flüssig- und Feststoffphase</td><td>Stelzer et al.: Evaluation of PAT Methods for Potential Application in Small-Scale, Multipurpose Pharmaceutical Manufacturing Platforms. <em>OPRD</em> (2016), doi 10.1021/acs.oprd.6b00167 · Stelzer et al.: Ultrasonic crystallization monitoring technique … <em>J. Cryst. Growth</em> (2013)</td><td>aus Publikationsliste, bitte prüfen</td></tr>
+      <tr><td><strong>On-Demand- und End-to-End-Herstellung</strong>: integrierte Synthese, Kristallisation, Formulierung</td><td>Zhang et al.: Advanced Continuous Flow Platform for On-Demand Pharmaceutical Manufacturing. <em>Chem. Eur. J.</em> (2018), doi 10.1002/chem.201704716 · Monbaliu et al.: End-to-end production of lidocaine hydrochloride. <em>OPRD</em> (2016), doi 10.1021/acs.oprd.6b00165</td><td>aus Publikationsliste, bitte prüfen</td></tr>
+      <tr><td><strong>Löslichkeit und Polymorphie</strong> als Grundlage der Kristallisationsauslegung</td><td>Vázquez Marrero et al.: In the Context of Polymorphism: Accurate Measurement, and Validation of Solubility Data. <em>Cryst. Growth Des.</em> (2019), doi 10.1021/acs.cgd.9b00529 · Löslichkeit von 5-Fluoruracil, <em>J. Chem. Eng. Data</em> (2018)</td><td>aus Publikationsliste, bitte prüfen</td></tr>
+    </tbody>
+  </table>
+  <p class="figcap">Quellen: Publikationsseiten der ACS; Fakultätsprofil University of Puerto Rico; ORCID 0000-0003-3881-0183. Recherche über Perplexity, 12.12.2026.</p>
+</section>
+
+<section id="o02">
+  <div class="shead"><span class="snum">O·02</span><h2>Brücken zur eigenen Arbeit</h2></div>
+  <p class="lede">Eigene Vorbereitung: Wo sich Nachfragen aus Sicht der kontinuierlichen Kristallisation anbieten.</p>
+  <table>
+    <thead><tr><th>Thema des Prüfers</th><th>Anknüpfung im CVSF</th></tr></thead>
+    <tbody>
+      <tr><td>Kleine kontinuierliche Kristallisatoren, Suspensionstransfer</td><td>Kopplung an verschiedene Kristallisatoren ist der Zweck der Flexibilisierung: Q<sub>susp</sub> und w<sub>solid</sub> schwanken über Größenordnungen (<a class="xref" href="#n06">N·06</a>). Suspensionsförderung ohne Absetzen und Verblocken, Vorwärmer gegen Restübersättigung.</td></tr>
+      <tr><td>Impfkristalle, Sekundärkeimbildung, Rohrkristallisator</td><td>Paper I ersetzt Impfkristalle durch In-situ-Antisolvens-Keimbildung im T-Mischer vor dem Slug-Flow-Kristallisator.</td></tr>
+      <tr><td>PAT</td><td>Im CVSF bisher offline UV-Vis und Bildanalyse. Inline nur Dichte und Temperatur der Waschflüssigkeit über Coriolis-Messer. Offene Frage: inline Reinheit oder Restfeuchte am Austrag messen.</td></tr>
+      <tr><td>End-to-End, On-Demand</td><td>Die CPC bis zum rieselfähigen Partikel (Paper I), CQAs der Isolierung, Rückverfolgbarkeit für Chargendefinition und Ausschleusung (N<sub>ax</sub> &gt; 25).</td></tr>
+      <tr><td>Löslichkeit, Polymorphie</td><td>Löslichkeit in Ethanol/Wasser bestimmt Agglomeration zwischen den Waschstufen. Antisolvens-Wäsche kann Übersättigung erzeugen. Mögliche Nachfrage: Wie würde eine Polymorphumwandlung im feuchten Kuchen die Qualitätsziele beeinflussen?</td></tr>
+    </tbody>
+  </table>
+  <p class="figcap">Eigene Zuordnung, keine Aussage des Prüfers.</p>
+</section>
+
+
+<!-- =====================================================================
      AUSBAU
      ===================================================================== -->
 <div class="part" id="ausbau">
   <p class="pl">Ausbauplan</p>
   <h2>Was als Nächstes dazukommt</h2>
-  <p>Die Teile E–M sind recherchiert (Stand 12.12.2026) und noch nicht inhaltlich freigegeben. Offen sind:</p>
+  <p>Alle Teile A–O sind angelegt. Die Teile E–M (Recherche) sowie N und O (Stand 12.12.2026) sind noch nicht inhaltlich freigegeben. Offen sind:</p>
 </div>
 <section>
   <ol class="roadmap">
-    <li><span class="rl">Teil N</span><div><strong>Eigene Arbeit</strong><span>Paper I–V, CVSF-Aufbau und -Module, Ergebnisse, Grenzen. Wird aus dem Claude-Projekt geliefert.</span></div></li>
-    <li><span class="rl">Teil O</span><div><strong>Prüferbezug</strong><span>Inhalte aus Publikationen mit Beteiligung des Prüfers. Nur aus gelieferten Inhalten.</span></div></li>
+    <li><span class="rl">Teil N</span><div><strong>Eigene Arbeit prüfen</strong><span>Zahlen aus der Dissertation gegen die eigenen Daten abgleichen, Abbildungen ergänzen.</span></div></li>
+    <li><span class="rl">Teil O</span><div><strong>Prüferbezug vertiefen</strong><span>Die als „bitte prüfen“ markierten Titel verifizieren; weitere Schwerpunkte bei Bedarf.</span></div></li>
   </ol>
 </section>
 
 <footer>
-  Solid Process Engineering · Lernblatt zur Promotionsprüfung · Rechnungen in A·07 und C·04 basieren auf den Porositäten aus Paper V, Teil D auf der Machbarkeitsbewertung „Nanopartikel (100–300 nm): Grenzen der Vakuumfiltration im CVSF“ vom 11.11.2026. Teile E–M sind Literaturrecherche vom 12.12.2026, Quellen jeweils am Abschnittsende.
+  Solid Process Engineering · Lernblatt zur Promotionsprüfung · Rechnungen in A·07 und C·04 basieren auf den Porositäten aus Paper V, Teil D auf der Machbarkeitsbewertung „Nanopartikel (100–300 nm): Grenzen der Vakuumfiltration im CVSF“ vom 11.11.2026. Teile E–M sind Literaturrecherche vom 12.12.2026, Quellen jeweils am Abschnittsende. Teil N paraphrasiert die eigene Dissertation und Paper I–V, Teil O ist eine Kurzrecherche.
 </footer>
 
 </div>
@@ -3634,6 +3997,24 @@ function boWidget(){
   s.addEventListener('input',upd);upd();
 }
 
+function cvsfWidget(){
+  var di=$('cv-di');if(!di){return;}
+  var ids=['cv-di','cv-p','cv-nf','cv-n','cv-q'];
+  function area(d,P){return 0.25*d*(P+Math.sqrt(Math.PI*Math.PI*d*d+P*P));}
+  function upd(){
+    var d=parseFloat($('cv-di').value),P=parseFloat($('cv-p').value),N=parseFloat($('cv-nf').value),n=parseFloat($('cv-n').value),q=parseFloat($('cv-q').value);
+    var DO=25,W=1,L=380;
+    var vf=W*(area(DO,P)-area(d,P));
+    var vc=(Math.PI/4*(DO*DO-d*d)*P-N*vf)/1000; /* cm3 */
+    $('cv-di-o').textContent=nf(d,3);$('cv-p-o').textContent=nf(P,3);$('cv-nf-o').textContent=String(N);
+    $('cv-n-o').textContent=nf(n,2);$('cv-q-o').textContent=nf(q,3);
+    if(vc<=0){$('cv-t-v').textContent='–';$('cv-t-a').textContent='–';$('cv-t-n').textContent='–';}
+    else{$('cv-t-v').textContent=nf(vc,3);$('cv-t-a').textContent=nf(q/(n*vc)*100,3)+' %';$('cv-t-n').textContent=nf(q/(0.5*vc),2);}
+    $('cv-t-t').textContent=nf(L/(P*n),3);
+  }
+  ids.forEach(function(i){$(i).addEventListener('input',upd);});upd();
+}
+
 function init(){
   labelTables();navSpy();
   try{drawSpectrum();}catch(e){console.error(e);}
@@ -3643,6 +4024,7 @@ function init(){
   try{hyWidget();}catch(e){console.error(e);}
   try{nanoWidget();}catch(e){console.error(e);}
   try{boWidget();}catch(e){console.error(e);}
+  try{cvsfWidget();}catch(e){console.error(e);}
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();

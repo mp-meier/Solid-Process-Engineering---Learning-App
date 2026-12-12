@@ -222,7 +222,7 @@ Ablauf: Frage zeigen → Marc erklärt laut oder im Kopf → „Aufdecken“ →
 
 ## 7. Inhaltsmodule
 
-Status: ✅ im Lernblatt vorhanden · 🔎 recherchiert (12.12.2026, Fragen `draft`, Tag `recherche`) · 🔜 geplant
+Status: ✅ im Lernblatt vorhanden · 🔎 recherchiert (12.12.2026, Fragen `draft`, Tag `recherche`) · 📄 aus eigener Dissertation und Paper I–V (12.12.2026, Fragen `draft`, Tag `eigene-arbeit`) · 🔜 geplant
 
 | Modul | Inhalt |
 |---|---|
@@ -239,8 +239,8 @@ Status: ✅ im Lernblatt vorhanden · 🔎 recherchiert (12.12.2026, Fragen `dra
 | **K** 🔎 | Wärme und Energiebilanz: Energiebilanz offenes System, Q̇ = ṁ · c_p · ΔT bzw. ṁ · Δh, Wärmeleitung (Fourier), Wärmeübergang, Wärmedurchgang |
 | **L** 🔎 | Stofftransport: Fick’sches Gesetz 1 und 2, Diffusionskoeffizient, Zwei-Film-Theorie, Stoffübergangskoeffizienten, Analogie Wärme/Stoff (Sh, Sc, Re) |
 | **M** 🔎 | Verweilzeitverteilung: E(t), F(t), Momente τ_m und σ², σ_θ², Dispersionsmodell, geschlossen-geschlossene Randbedingungen (Danckwerts), implizite Varianzgleichung σ_θ² = 2/Bo − 2/Bo² · (1 − e^(−Bo)), Bestimmung von Bo durch numerische Nullstellensuche, Bezug zu Levenspiels D/(uL), Vergleich Rührkesselkaskade |
-| **N** 🔜 | Eigene Arbeit: Paper I–V, CVSF-Aufbau und -Module, Ergebnisse, Grenzen |
-| **O** 🔜 | Prüferbezug: Inhalte aus Publikationen mit Beteiligung des Prüfers (Tag `pruefer`). Nur aus gelieferten Inhalten, nie erfunden. |
+| **N** 📄 | Eigene Arbeit: Paper I–V und Dissertation, CVSF-Aufbau und -Module, Füllgrad und Verweilzeit, Schneckendesign, Waschoptimierung, Trocknungsmodul, Grenzen |
+| **O** 🔎 | Prüferbezug (Torsten Stelzer): Forschungsschwerpunkte als Kurzrecherche, Brücken zur eigenen Arbeit (Tag `pruefer`). Nur belegte Titel, keine Aussagen des Prüfers erfinden. |
 
 Module E–O werden als JSON aus dem Claude-Projekt geliefert. Das Lernblatt wird für jedes Modul um einen Teil erweitert.
 

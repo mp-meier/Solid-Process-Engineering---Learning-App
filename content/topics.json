@@ -12,6 +12,6 @@
   { "id": "K", "title": "Wärme und Energiebilanz", "status": "available" },
   { "id": "L", "title": "Stofftransport", "status": "available" },
   { "id": "M", "title": "Verweilzeitverteilung", "status": "available" },
-  { "id": "N", "title": "Eigene Arbeit", "status": "planned" },
-  { "id": "O", "title": "Prüferbezug", "status": "planned" }
+  { "id": "N", "title": "Eigene Arbeit", "status": "available" },
+  { "id": "O", "title": "Prüferbezug", "status": "available" }
 ]
